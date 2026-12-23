@@ -8,11 +8,11 @@
 \newcounter{unitproblem}
 \renewcommand{\theHunitproblem}{\thesection.\arabic{unitproblem}}
 \newcommand{\GuidePart}[1]{%
-  \par\vspace{2.5em}\Needspace{32\baselineskip}%
+  \par\vspace{2.5em}\Needspace{24\baselineskip}%
   \phantomsection\addcontentsline{toc}{part}{#1}%
   {\noindent\LARGE\bfseries #1\par}\nopagebreak\vspace{0.2em}}
 \NewDocumentCommand{\Unit}{ O{} m }{%
-  \Needspace{28\baselineskip}%
+  \Needspace{20\baselineskip}%
   \section{#2}%
   \setcounter{unitproblem}{0}%
   {\small\noindent\textit{Coverage:} #1\par}\nopagebreak\vspace{0.4em}}
@@ -30,7 +30,7 @@
   \addtocounter{unitproblem}{-1}\refstepcounter{unitproblem}%
   {\exampletext{#1}}}{}
 % Room for the heading, the idea and its sketch, so a heading never stands alone.
-\NewDocumentEnvironment{KnowledgePoint}{ m }{\Needspace{21\baselineskip}\subsection{#1}}{}
+\NewDocumentEnvironment{KnowledgePoint}{ m }{\Needspace{17\baselineskip}\subsection{#1}}{}
 \newcommand{\KPFormulas}{}
 \newcommand{\KPHeuristics}{}
 \newcommand{\KPProblems}{}

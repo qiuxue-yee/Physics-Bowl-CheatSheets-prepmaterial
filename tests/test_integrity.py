@@ -47,8 +47,8 @@ class MaterialIntegrityTests(unittest.TestCase):
                 self.assertIn(r"\begin{solutionbox}", example, unit)
             example_counts.append(starts)
         self.assertEqual(labels, {u["id"] for u in MAP["units"]})
-        self.assertEqual(point_count, 48)
-        self.assertEqual(example_counts, [10, 8, 6, 8, 8, 5, 7, 4, 4, 5, 4, 2])
+        self.assertEqual(point_count, 53)
+        self.assertEqual(example_counts, [10, 11, 6, 8, 10, 5, 11, 4, 4, 7, 6, 7])
 
     def test_all_questions_have_sources_and_match_recorded_answer_keys(self):
         problems = problem_blocks()

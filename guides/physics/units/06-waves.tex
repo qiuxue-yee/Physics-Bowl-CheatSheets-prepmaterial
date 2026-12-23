@@ -112,7 +112,7 @@
         \draw[faint] plot[domain=0:3,samples=60] (\x,{-0.33*sin(60*\n*\x)});
         \fill (0,0) circle (1.3pt) (3,0) circle (1.3pt); \node[left] at (-0.1,0) {$n=\n$};
       \end{scope}}
-    \node at (1.5,-2.75) {string, or fixed ends};
+    \node at (1.5,-2.75) {string fixed at both ends};
     \foreach \m/\s in {1/0,3/1.05,5/2.1} {
       \begin{scope}[shift={(5.4,-\s)}]
         \draw (3,-0.38) -- (0,-0.38) -- (0,0.38) -- (3,0.38);
