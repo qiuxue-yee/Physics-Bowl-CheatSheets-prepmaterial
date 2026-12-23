@@ -1,0 +1,152 @@
+% Problem 1
+\SolutionHead{1}
+\begin{answerbox}
+\finalanswer{(C) Object 2 since it is in the air for a longer time.}
+\end{answerbox}
+\begin{insightbox}
+Impulse $J=\int F\,dt=mgT$ (only weight acts). For the same launch speed $v_0$, the time in the air is $T=\tfrac{2v_0\sin\theta}{g}$, so $|\Delta\vec p|=mgT=2mv_0\sin\theta$ increases with $\sin\theta$.
+\end{insightbox}
+\begin{solutionbox}
+Gravity supplies impulse $\Delta\vec p=m\vec gT$. For a return to the launch height, $T=2v_0\sin\theta/g$, so
+\[
+ |\Delta\vec p|=mgT=2mv_0\sin\theta.
+\]
+Both objects have the same mass and launch speed, and $\sin60^\circ>\sin30^\circ$. Object 2 therefore has the greater momentum change.
+\end{solutionbox}
+
+% Problem 2
+\SolutionHead{2}
+\begin{answerbox}
+\finalanswer{(A) 6:1}
+\end{answerbox}
+\begin{insightbox}
+Distance 1: $V\cdot 3T/4$; distance 2: $(V/2)\cdot T/4$. Ratio is 6:1.
+\end{insightbox}
+\begin{solutionbox}
+
+Part one: $d_1=V\cdot (3T/4)=\tfrac{3}{4}VT$. Part two (uniform decel from $V$ to 0 over $T/4$): $\bar v = V/2$, so $d_2=\bar v\cdot (T/4)=\tfrac{1}{8}VT$. So $d_1:d_2=6:1$.
+\end{solutionbox}
+
+% Problem 3
+\SolutionHead{3}
+\begin{answerbox}
+\finalanswer{(B) 0.41t}
+\end{answerbox}
+\begin{insightbox}
+First half gives $h=gt^2$; total time is $\sqrt2 t$, so the remainder is $(\sqrt2-1)t\approx0.414t$.
+\end{insightbox}
+\begin{solutionbox}
+
+With $d=\tfrac{1}{2}gt^2$, first half: $h/2=\tfrac{1}{2}gt^2\Rightarrow h=gt^2$. Total time $t_{\text{tot}}$ satisfies $h=\tfrac{1}{2}g t_{\text{tot}}^2\Rightarrow t_{\text{tot}}=\sqrt{2}t$. Remaining time $t_{\text{rem}}=t_{\text{tot}}-t=(\sqrt{2}-1)t\approx 0.414t$.
+\end{solutionbox}
+
+% Problem 4
+\SolutionHead{4}
+\begin{answerbox}
+\finalanswer{(B) about $2.17$~m/s}
+\end{answerbox}
+\begin{insightbox}
+Average speed uses distance, and distance keeps growing after the object turns around. Find the turning point first, then add the two legs.
+\end{insightbox}
+\begin{solutionbox}
+The acceleration is $a=(-1.00-5.00)/3.00=-2.00\,\mathrm{m/s^2}$, so the object stops for an instant at $t=2.50$~s. The two legs are triangles under the velocity graph:
+\[ d_{\rm out}=\tfrac12(5.00)(2.50)=6.25\,\mathrm m,\qquad d_{\rm back}=\tfrac12(1.00)(0.50)=0.25\,\mathrm m. \]
+The average speed is $6.50/3.00=2.17$~m/s.
+
+\Trap{Averaging the two end velocities gives $2.00$~m/s. That is the average \emph{velocity}, which uses the displacement of $6.00$~m.}
+\end{solutionbox}
+
+% Problem 5
+\SolutionHead{5}
+\begin{answerbox}
+\finalanswer{(B) $5.93\,\text{m/s}$}
+\end{answerbox}
+\begin{insightbox}
+Subtract the car's velocity from the rain's velocity in both horizontal and vertical components.
+\end{insightbox}
+\begin{solutionbox}
+
+Take right and up as positive. The rain has $\vec v_{r/g}=(0,-12)$ and the car has $\vec v_{c/g}=(v_c\cos40^\circ,-v_c\sin40^\circ)$. Thus $\vec v_{r/c}=(-v_c\cos40^\circ,-12+v_c\sin40^\circ)$. The passenger's observation gives
+\[
+\tan29^\circ=\frac{v_c\cos40^\circ}{12-v_c\sin40^\circ}
+\quad\Rightarrow\quad
+v_c=\frac{12\tan29^\circ}{\cos40^\circ+\sin40^\circ\tan29^\circ}
+\approx5.93\,\mathrm{m/s}.
+\]
+\emph{Editorial note:} The earlier repository transcription contained conflicting directions. The slope and $29^\circ$ observation above follow the original 2015 problem.
+\end{solutionbox}
+
+% Problem 6
+\SolutionHead{6}
+\begin{answerbox}
+\finalanswer{(A) equal speeds, and P is ahead}
+\end{answerbox}
+\begin{insightbox}
+The area under an acceleration graph is the speed gained. Equal areas give equal final speeds. The car that gains its speed early uses it for longer.
+\end{insightbox}
+\begin{solutionbox}
+Each triangle has base $T$ and height $a_{\max}$, so both cars gain $\Delta v=\tfrac12a_{\max}T$ and $v_P=v_Q$ at time $T$. At every earlier moment the area collected by P is larger, so $v_P>v_Q$ during the whole trip. Position is the area under the velocity graph, so $x_P>x_Q$.
+
+\Trap{Do not stop after the first area. Equal final speeds do not mean equal distances.}
+\end{solutionbox}
+
+% Problem 7
+\SolutionHead{7}
+\begin{answerbox}
+\finalanswer{(C) $2.18\,\mathrm{s}$}
+\end{answerbox}
+\begin{insightbox}
+The angle of the position vector is found from $y/x$, not from the direction of velocity.
+\end{insightbox}
+\begin{solutionbox}
+Using $x=v_0\cos\theta_0\,t$ and $y=v_0\sin\theta_0\,t-\tfrac12gt^2$, the slope from the origin is
+\[
+\tan\theta_f=\frac{y}{x}=\tan\theta_0-\frac{g t}{2 v_0\cos\theta_0}.
+\]
+Solving for $t$ gives
+\[
+t=\frac{2 v_0 \cos\theta_0}{g}\,(\tan\theta_0-\tan\theta_f)=\frac{2\cdot30\cos40^\circ}{10}\,(\tan40^\circ-\tan20^\circ)\approx2.18\,\text{s}.
+\]
+\end{solutionbox}
+
+% Problem 8
+\SolutionHead{8}
+\begin{answerbox}
+\finalanswer{(A) 15.0 m/s}
+\end{answerbox}
+\begin{insightbox}
+Once both objects are in flight their accelerations match, so their relative velocity is constant.
+\end{insightbox}
+\begin{solutionbox}
+
+Downward speeds: $v_r=gt$, $v_b=36+g(t-2.10)$ for $t\ge2.10$. Relative speed $v_{rel}=v_b-v_r=36-g\cdot2.10\approx15.0\,\text{m/s}$ (using $g\approx10\,\text{m/s}^2$).
+\end{solutionbox}
+
+% Problem 9
+\SolutionHead{9}
+\begin{answerbox}
+\finalanswer{(B) 4.0 s}
+\end{answerbox}
+\begin{insightbox}
+Set $x_1=x_2$: $1.5t^2=6(t-2)^2$ and take the smallest $t\ge2$.
+\end{insightbox}
+\begin{solutionbox}
+
+Positions: $x_1=1.5t^2$, $x_2=6(t-2)^2$ for $t\ge2$. Solve $1.5t^2=6(t-2)^2 \Rightarrow t=4.0$ s.
+\end{solutionbox}
+
+% Problem 10
+\SolutionHead{10}
+\begin{answerbox}
+\finalanswer{(C) the landing angle does not depend on the launch speed}
+\end{answerbox}
+\begin{insightbox}
+Landing on the incline fixes the direction of the displacement. For a horizontal throw, the tangent of the velocity's angle is always twice the tangent of the displacement's angle.
+\end{insightbox}
+\begin{solutionbox}
+At the landing point the displacement lies along the slope:
+\[ \tan\theta=\frac{\frac12gt^2}{v_0t}=\frac{gt}{2v_0}. \]
+The velocity there points at an angle $\varphi$ below the horizontal with $\tan\varphi=gt/v_0=2\tan\theta$. So $\varphi$ depends only on $\theta$, and the angle with the surface, $\alpha=\varphi-\theta$, stays the same. The flight time $t=2v_0\tan\theta/g$ does triple.
+
+\Trap{The distance along the slope does not triple. Speed and time both triple, so the distance grows nine times.}
+\end{solutionbox}

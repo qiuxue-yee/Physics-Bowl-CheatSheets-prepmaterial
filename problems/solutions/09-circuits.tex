@@ -1,0 +1,145 @@
+% Problem 81
+\SolutionHead{81}
+\begin{answerbox}
+\finalanswer{(D) 2.2 V}
+\end{answerbox}
+\begin{insightbox}
+At steady state the capacitor branch is open; find node voltages by dividers and subtract them.
+\end{insightbox}
+\begin{solutionbox}
+
+After a long time, the capacitor branch is open. Two independent dividers yield $V_A = 6\,\text{V}\cdot\tfrac{3}{7+3} = 1.8\,\text{V}$ and $V_B = 6\,\text{V}\cdot\tfrac{12}{6+12} = 4.0\,\text{V}$. Thus $V_C = |V_B-V_A| = 2.2\,\text{V}$.
+\par\smallskip Equivalent node-voltage viewpoint: with the capacitor open, KCL at the top nodes gives the same divider values; the capacitor voltage is the node difference $|V_B-V_A|$.
+\end{solutionbox}
+
+% Problem 82
+\SolutionHead{82}
+\begin{answerbox}
+\finalanswer{(E) $6$~V, with point B higher}
+\end{answerbox}
+\begin{insightbox}
+The current in a coil cannot jump. Just after the switch opens, all of the old current must pass through the one resistor that is left.
+\end{insightbox}
+\begin{solutionbox}
+Before, the coil acts as a plain wire and carries $12/4.0+12/8.0=4.5$~A. Just after, $4.5$~A flows through $4.0\,\Omega$ and needs $18$~V. The battery gives $12$~V, so the coil adds $6$~V. It acts like a second battery in the direction of the current, so the end B, where the current leaves, is higher.
+
+\Trap{Using the new steady current of $3.0$~A gives a coil voltage of zero. That is the situation long after the switch opens, not just after.}
+\end{solutionbox}
+
+% Problem 83
+\SolutionHead{83}
+\begin{answerbox}
+\finalanswer{(D) Bulbs 1 and 3 only}
+\end{answerbox}
+\begin{insightbox}
+Shorting A to B bypasses bulb 4 and changes the currents in the remaining branches.
+\end{insightbox}
+\begin{solutionbox}
+
+Label the left node at the bottom of the source A and the right mid node B (see figure). Bulbs 1 and 3 are on the top branches left and right of the central vertical branch containing bulb 2; bulb 4 is on the right outer branch.
+
+Let the battery voltage be $V$. Initially bulb 1 is in series with bulb 2 in parallel with bulbs 3 and 4 in series. The equivalent resistance is $R+(R\parallel2R)=5R/3$. Thus $I_1=3V/(5R)$, $I_2=2V/(5R)$, and $I_3=I_4=V/(5R)$.
+
+After A and B are connected, bulb 4 is shorted. Bulb 1 is in series with bulbs 2 and 3 in parallel, giving $R_{\rm eq}=3R/2$. The new currents are $I_1=2V/(3R)$, $I_2=I_3=V/(3R)$, and $I_4=0$. Because $P=I^2R$ for identical bulbs, bulbs 1 and 3 brighten; bulb 2 dims and bulb 4 goes out.
+\end{solutionbox}
+
+% Problem 84
+\SolutionHead{84}
+\begin{answerbox}
+\finalanswer{(D) 7 volts}
+\end{answerbox}
+\begin{insightbox}
+KVL: $\mathcal E=V_R+V_C$. With $I$ known, find $V_R=IR$ then $V_C$.
+\end{insightbox}
+\begin{solutionbox}
+
+KVL: $\mathcal E - V_R - V_C = 0$. With $I=0.50\,\text{A}$ and $R=10.0\,\Omega$, $V_R=IR=5.0\,\text{V}$. Hence $V_C=\mathcal E - V_R = 12-5=7\,\text{V}$.
+\end{solutionbox}
+
+% Problem 85
+\SolutionHead{85}
+\begin{answerbox}
+\finalanswer{(A) $9.0\,\Omega$}
+\end{answerbox}
+\begin{insightbox}
+Keep bulb 1 current unchanged; equate open/closed currents in the equivalent circuits to solve $R'$.
+\end{insightbox}
+\begin{solutionbox}
+
+Open: $I_{1,\text{open}}=\tfrac{\mathcal E}{r+R_b+R}$. Closed: bulbs in parallel $R_p=R_b/2$, total $r+R_b/2+R'$, current splits equally so $I_{1,\text{closed}}=\tfrac{\mathcal E}{2r+R_b+2R'}$. Equate:
+\[
+r+R_b+R=2r+R_b+2R' \Rightarrow R' = \tfrac{R-r}{2} = \tfrac{26-8}{2}=9.0\,\Omega.
+\]
+\end{solutionbox}
+
+% Problem 86
+\SolutionHead{86}
+\begin{answerbox}
+\finalanswer{(A) it starts at $12$~mA and falls to a steady $3$~mA}
+\end{answerbox}
+\begin{insightbox}
+The closed switch carries two currents: one from the battery and one from the charged capacitor.
+\end{insightbox}
+\begin{solutionbox}
+Before, no current flows and the capacitor holds $9$~V. After closing there are two separate loops. The battery loop has a steady $9/3000=3$~mA. The capacitor loop starts at $9/1000=9$~mA and dies away. Both go through the switch in the same direction, so the total falls from $12$~mA to $3$~mA.
+
+\Trap{A charged capacitor acts as a source. Leaving it out gives a constant $3$~mA, choice (E).}
+\end{solutionbox}
+
+% Problem 87
+\SolutionHead{87}
+\begin{answerbox}
+\finalanswer{(E) both brighten, and Y becomes the brighter one}
+\end{answerbox}
+\begin{insightbox}
+In series the current is shared, so the larger resistance is brighter. In parallel the voltage is shared, so the order reverses.
+\end{insightbox}
+\begin{solutionbox}
+In series $P=I^2R$, so $R_X>R_Y$. In parallel $P=V^2/R$, so Y is brighter. Each bulb now gets the full battery voltage instead of a part of it, so both are brighter than before.
+
+\Trap{Brightness is not a fixed property of a bulb. It depends on the circuit.}
+\end{solutionbox}
+
+% Problem 88
+\SolutionHead{88}
+\begin{answerbox}
+\finalanswer{(D) $\tfrac59\xi$}
+\end{answerbox}
+\begin{insightbox}
+Once the capacitor is charged, no current enters it. What is left is one loop with two batteries that work against each other.
+\end{insightbox}
+\begin{solutionbox}
+The loop current is
+\[ I=\frac{\xi-\xi/3}{R+2R}=\frac{2\xi}{9R}. \]
+Along the branch with $\xi$, the capacitor voltage is $\xi-2RI=\tfrac59\xi$. Check with the other branch: $\tfrac13\xi+RI=\tfrac59\xi$.
+
+\Trap{Read the battery symbols first. If you take the batteries as working together, you get $\tfrac19\xi$, choice (B).}
+\end{solutionbox}
+
+% Problem 89
+\SolutionHead{89}
+\begin{answerbox}
+\finalanswer{(B) $24$~mA to the right}
+\end{answerbox}
+\begin{insightbox}
+At the first instant an uncharged capacitor behaves like a plain wire.
+\end{insightbox}
+\begin{solutionbox}
+The upper pair is in parallel, $80\,\Omega$, and so is the lower pair, $120\,\Omega$. The total is $200\,\Omega$, with $4.8$~V across the upper pair and $7.2$~V across the lower pair. On the left, $4.8/100=48$~mA comes in from above and $7.2/300=24$~mA goes on below. The other $24$~mA must cross to the right.
+
+\Trap{Treating the capacitor as a gap is correct only after a long time. That is the next question on the same circuit.}
+\end{solutionbox}
+
+% Problem 90
+\SolutionHead{90}
+\begin{answerbox}
+\finalanswer{(B) $\tfrac32P$}
+\end{answerbox}
+\begin{insightbox}
+Find the resistor that reaches its limit first. It sets the voltage for the whole network.
+\end{insightbox}
+\begin{solutionbox}
+The single resistor has the full voltage $V$, so it reaches the limit first: $V^2/R=P$. Each resistor in the pair has $V/2$ and uses $(V/2)^2/R=P/4$. The total is $P+2(P/4)=\tfrac32P$.
+
+\Trap{$3P$ would need all three to be at their limit together.}
+\end{solutionbox}

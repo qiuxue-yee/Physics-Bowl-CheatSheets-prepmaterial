@@ -4,7 +4,7 @@ from urllib.parse import quote, unquote
 
 import fitz
 
-NAMES = ('CheatSheets.pdf', 'Physics_Bowl_Initial_Version.pdf')
+NAMES = ('CheatSheets.pdf', 'SelectedProblems.pdf')
 ONLINE_BASE = 'https://qiuxue-yee.github.io/Physics-Bowl-CheatSheets-prepmaterial/'
 
 

@@ -1,0 +1,158 @@
+% Problem 11
+\SolutionHead{11}
+\begin{answerbox}
+\finalanswer{(D) 3mg}
+\end{answerbox}
+\begin{insightbox}
+Use energy to get $v^2=2gL$ at the bottom, then $T-mg=mv^2/L$.
+\end{insightbox}
+\begin{solutionbox}
+By conservation of energy from the side to the bottom:
+\begin{align*}
+E_i &= K_i + U_i = 0 + mgL = mgL \\
+E_f &= K_f + U_f = \tfrac{1}{2}mv^2 + 0
+\end{align*}
+Thus $mgL = \tfrac{1}{2}mv^2 \Rightarrow v^2 = 2gL$. At the bottom, radial (inward from the pivot) force balance yields
+\[
+T - mg = \frac{mv^2}{L} = \frac{m(2gL)}{L} = 2mg \Rightarrow T = 3mg.
+\]
+\\
+\emph{Used:} conservation of mechanical energy and $F_c=mv^2/r$.
+\end{solutionbox}
+
+% Problem 12
+\SolutionHead{12}
+\begin{answerbox}
+\finalanswer{(D) 4}
+\end{answerbox}
+\begin{insightbox}
+Ideal mechanical advantage equals the number of load-supporting rope segments: 4.
+\end{insightbox}
+\begin{solutionbox}
+
+The ideal mechanical advantage equals the number of rope segments supporting the load. Here the movable block is supported by 4 segments, so $\text{IMA}=4$.
+\\
+\emph{Reminder:} massless, frictionless rope $\Rightarrow$ equal tension in all supporting segments.
+\end{solutionbox}
+
+% Problem 13
+\SolutionHead{13}
+\begin{answerbox}
+\finalanswer{(C) $60$~N}
+\end{answerbox}
+\begin{insightbox}
+Static friction is only as large as it needs to be. A box that stays at rest needs exactly enough to cancel the push.
+\end{insightbox}
+\begin{solutionbox}
+The largest possible static friction is $\mu_smg=0.60(20.0)(10)=120$~N. The push is smaller, so the box does not slip. The net force is zero, so friction is $60$~N, opposite to the push.
+
+\Trap{$\mu_smg=120$~N is a limit, not the actual force. $\mu_kmg=40$~N applies only while the box slides.}
+\end{solutionbox}
+
+% Problem 14
+\SolutionHead{14}
+\begin{answerbox}
+\finalanswer{(A) $2:1$}
+\end{answerbox}
+\begin{insightbox}
+The bigger planet has more mass, which grows as $R^3$, but its surface is farther from the center, which costs $R^2$. One factor of $R$ is left.
+\end{insightbox}
+\begin{solutionbox}
+With $M=\rho\,\tfrac43\pi R^3$,
+\[ g=\frac{GM}{R^2}=\tfrac43\pi G\rho R . \]
+At equal density $g\propto R$, so $g_X:g_Y=2:1$.
+
+\Trap{Using only $1/R^2$ gives $1:4$. That would be correct for equal masses, but here planet X has eight times the mass.}
+\end{solutionbox}
+
+% Problem 15
+\SolutionHead{15}
+\begin{answerbox}
+\finalanswer{(C) Oriented at $90^\circ-\theta$ clockwise from +x}
+\end{answerbox}
+\begin{insightbox}
+Resolve the applied force along and perpendicular to the incline, then use its given magnitude.
+\end{insightbox}
+\begin{solutionbox}
+The force components needed for equilibrium are $F_{a,x}=mg\sin\theta$ and $F_{a,y}=mg(\cos\theta-1)$. Since $F_a=mg$, their squared magnitudes give $2(1-\cos\theta)=1$, hence $\theta=60^\circ$ for an incline. The applied force is therefore $30^\circ=90^\circ-\theta$ clockwise from the $+x$ axis. The stated equal-force condition itself fixes the incline angle.
+\end{solutionbox}
+
+% Problem 16
+\SolutionHead{16}
+\begin{answerbox}
+\finalanswer{(C) 27.4 N}
+\end{answerbox}
+\begin{insightbox}
+Use vertical equilibrium and horizontal centripetal acceleration, with the circular radius $r=L\sin\theta$.
+\end{insightbox}
+\begin{solutionbox}
+
+From $T\cos\theta=mg$ and $T\sin\theta=mv^2/(L\sin\theta)$, eliminate $\theta$:
+\[
+ T-\frac{(mg)^2}{T}=\frac{mv^2}{L}=12.8\,\mathrm N.
+\]
+The positive root of $T^2-12.8T-400=0$ is $T\approx27.4\,\mathrm N$.
+\end{solutionbox}
+
+% Problem 17
+\SolutionHead{17}
+\begin{answerbox}
+\finalanswer{(B) 0.322}
+\end{answerbox}
+\begin{insightbox}
+The initial kinetic energy becomes gravitational potential energy and thermal energy from friction.
+\end{insightbox}
+\begin{solutionbox}
+
+Energy lost to friction is positive on the right-hand side:
+\[
+\tfrac12 mv^2=mgh+\mu_k mg\cos30^\circ\,d,
+\qquad d=\frac{2.60}{\sin30^\circ}=5.20\,\mathrm m.
+\]
+Therefore $\mu_k=(40.5-26.0)/(10\cos30^\circ\cdot5.20)\approx0.322$.
+\end{solutionbox}
+
+% Problem 18
+\SolutionHead{18}
+\begin{answerbox}
+\finalanswer{(D) $Mg(2-\sin^2\theta)$}
+\end{answerbox}
+\begin{insightbox}
+While the block accelerates downward, the table carries less than the full weight $2Mg$. Follow the forces: the block presses on the wedge, and the wedge presses on the table.
+\end{insightbox}
+\begin{solutionbox}
+The block has no acceleration perpendicular to the slope, so $N=Mg\cos\theta$. The block pushes back on the wedge with the same force, whose vertical part is $N\cos\theta=Mg\cos^2\theta$. The wedge is at rest, so
+\[ F=Mg+Mg\cos^2\theta=Mg(2-\sin^2\theta). \]
+Check the limits: $\theta=0$ gives $2Mg$, and $\theta=90^\circ$ gives $Mg$ because the block falls freely.
+
+\Trap{$2Mg$ is correct only when nothing accelerates vertically.}
+\end{solutionbox}
+
+% Problem 19
+\SolutionHead{19}
+\begin{answerbox}
+\finalanswer{(A) $F/(4mg)$}
+\end{answerbox}
+\begin{insightbox}
+Overall acceleration $a=F/(4m)$; the top box requires static friction $F/4$. Compare with $\mu_s mg$ to get the minimum $\mu_s$.
+\end{insightbox}
+\begin{solutionbox}
+
+Treating both boxes as one: $a=F/(4m)$. For the top box, required static friction $f_s=m a=F/4$. The maximum static friction is $\mu_s mg$, so $F/4\le \mu_s mg \Rightarrow \mu_s=F/(4mg)$.
+\end{solutionbox}
+
+% Problem 20
+\SolutionHead{20}
+\begin{answerbox}
+\finalanswer{(C) about $64.5$~days}
+\end{answerbox}
+\begin{insightbox}
+A straight fall is an orbit squeezed until it is flat. Its long axis is one orbit radius, so Kepler's third law gives the time without an integral.
+\end{insightbox}
+\begin{solutionbox}
+The real orbit has radius $R$ and period $T=365$~days. The flat orbit has semi-major axis $R/2$, so its period is
+\[ T'=T\left(\tfrac12\right)^{3/2}. \]
+The fall is half of this orbit: $t=T'/2=T/(4\sqrt2)=64.5$~days.
+
+\Trap{Using the starting acceleration for the whole fall gives $t=\sqrt2\,T/(2\pi)\approx82$~days. That is too long, because the pull grows as the Earth gets closer.}
+\end{solutionbox}

@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{article}
+\input{tex/common.tex}
+\graphicspath{{problems/figures/}}
+\renewcommand{\bookheader}{Physics Bowl Selected Problems}
+\externaldocument[g-]{CheatSheets}[CheatSheets.pdf]
+\input{tex/crossrefs.tex}
+\newcommand{\category}[1]{\par\nobreak\smallskip\noindent\textit{Topic: #1}}
+\newcommand{\categories}[1]{\category{#1}}
+
+% Question part: the link to the solution. Solution part: heading, link back,
+% and a fixed PDF destination (solution.N) used by docs/questions.html.
+\newcommand{\SolutionLink}[1]{\par\nobreak\noindent\textit{Solution:}
+  \hyperref[sol:#1]{page~\pageref*{sol:#1}}\par}
+\newcommand{\SolutionHead}[1]{\par\Needspace{11\baselineskip}\bigskip
+  \noindent\phantomsection\label{sol:#1}%
+  \raisebox{\baselineskip}[0pt][0pt]{\hypertarget{solution.#1}{}}%
+  \textbf{Problem #1}\quad\ExamLink{#1}\quad
+  \hyperref[prob:#1]{Question on page~\pageref*{prob:#1}}\par\nobreak\smallskip}
+\newcommand{\Trap}[1]{\textbf{Common mistake.} #1}
+
+% One list for the whole question part, numbered through all units.
+\newlist{problems}{enumerate}{1}
+\setlist[problems]{label=\arabic*., ref=\arabic*, resume, itemsep=1.2em, topsep=0.6em, leftmargin=2.4em}
+
+% \BookUnit{number}{file name}{title}: one unit in the question part.
+\newcommand{\BookUnit}[3]{\Needspace{12\baselineskip}%
+  \subsection*{#1. #3}\addcontentsline{toc}{subsection}{#1. #3}%
+  \begin{problems}\input{problems/questions/#2.tex}\end{problems}}
+\newcommand{\BookSolutions}[3]{\Needspace{14\baselineskip}%
+  \subsection*{#1. #3}\addcontentsline{toc}{subsection}{#1. #3}%
+  \input{problems/solutions/#2.tex}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.2cm}
+{\Huge\bfseries Physics Bowl Selected Problems\par}
+\vspace{0.7cm}
+{\Large 120 Problems with Key Insights and Solutions\par}
+\vspace{0.5cm}
+{\large Companion to the Physics Bowl Study Guide\par}
+\vfill
+{\large Ray Zhou\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagestyle{plain}
+\pagenumbering{roman}
+\section*{Using the Problem Set}
+The book has two parts. The first part has the questions, ten for each of the twelve units of the study guide. The second part has the answers and solutions. Every question links to its solution, and every solution links back.
+
+There are two kinds of questions. For 39 of them the text is printed here, together with any figure. For the other 81 you will find the exam year, the question number and one line about the situation. Click the year and number to open the official exam at the right page, and read the question and its choices there.
+
+Try each question before you open its solution. The key insight gives the idea in words, and the solution gives the calculation. In the 81 newer solutions the last paragraph describes a common mistake.
+
+All questions come from AAPT PhysicsBowl exams from 2007 to 2026. AAPT holds the rights to the exam questions and to the figures taken from them. This book is independent and is not endorsed by AAPT. The conical-pendulum diagram in Problem 16 was redrawn. The \href{https://www.aapt.org/Programs/PhysicsBowl/printexams.cfm}{official AAPT archive} has the complete exams and solutions. PhysicsBowl exams usually allow $g=10\,\mathrm{m/s^2}$, and the newer solutions use that value.
+\input{tex/conventions.tex}
+
+\section*{Problem Index by Topic}
+The numbers link to questions in this book. Topic names link to the study guide. The numbers after ``also'' belong to another unit but use the topic too.
+\ProblemTopicIndex
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\section*{Questions}\addcontentsline{toc}{section}{Questions}
+\BookUnits{\BookUnit}
+
+\clearpage
+\section*{Answers and Solutions}\addcontentsline{toc}{section}{Answers and Solutions}
+\BookUnits{\BookSolutions}
+\end{document}

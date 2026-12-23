@@ -1,0 +1,153 @@
+% Problem 41
+\SolutionHead{41}
+\begin{answerbox}
+\finalanswer{(C) $\tfrac35V$}
+\end{answerbox}
+\begin{insightbox}
+The pivot pushes on the rod during the hit, so linear momentum is not conserved. That push has no torque about the pivot, so angular momentum about the pivot is.
+\end{insightbox}
+\begin{solutionbox}
+Before: $mVL$. After, the moment of inertia is $\tfrac13(2m)L^2+mL^2=\tfrac53mL^2$. So
+\[ mVL=\tfrac53mL^2\omega\quad\Rightarrow\quad v=\omega L=\tfrac35V. \]
+
+\Trap{Linear momentum gives $V/3$, which is one of the choices. It ignores the force from the pivot.}
+\end{solutionbox}
+
+% Problem 42
+\SolutionHead{42}
+\begin{answerbox}
+\finalanswer{(D) 0.447}
+\end{answerbox}
+\begin{insightbox}
+Set $a_t=R\alpha$ equal to $a_c=R(\alpha T)^2$ to get $T=1/\sqrt{\alpha}$.
+\end{insightbox}
+\begin{solutionbox}
+
+Set $a_t=R\alpha$ equal to $a_c=R\omega^2=R(\alpha T)^2$. Then $R\alpha=R\alpha^2 T^2\Rightarrow T=1/\sqrt{\alpha}=1/\sqrt{5}\approx0.447\,\text{s}$.
+\end{solutionbox}
+
+% Problem 43
+\SolutionHead{43}
+\begin{answerbox}
+\finalanswer{(B) $\tfrac{1}{3}F$}
+\end{answerbox}
+\begin{insightbox}
+Combine translation $F-f=Ma$ with rotation $fR=I\alpha$ and $a=R\alpha$ to obtain $f=F/3$.
+\end{insightbox}
+\begin{solutionbox}
+
+Translational: $F-f=Ma$. Rotational: $fR=I\alpha$ with $I=\tfrac{1}{2}MR^2$ and $a=R\alpha$. Then $f=\tfrac{1}{2}Ma$. Sub into translation: $F-f=2f\Rightarrow F=3f\Rightarrow f=F/3$.
+\end{solutionbox}
+
+% Problem 44
+\SolutionHead{44}
+\begin{answerbox}
+\finalanswer{(B) Increases, Constant, Decreases}
+\end{answerbox}
+\begin{insightbox}
+Zero torque about the sun conserves angular momentum; as $r$ decreases, $U=-GMm/r$ drops and speed rises.
+\end{insightbox}
+\begin{solutionbox}
+
+Central gravity gives zero torque, so angular momentum is conserved. As $r$ decreases, $U=-GMm/r$ decreases, hence kinetic energy and speed increase.
+\end{solutionbox}
+
+% Problem 45
+\SolutionHead{45}
+\begin{answerbox}
+\finalanswer{(E) 50 J}
+\end{answerbox}
+\begin{insightbox}
+With pure rolling $v=R\omega$, a solid sphere has $K_{rot}=\tfrac{1}{5}mv^2$, so $K_{trans}=(5/2)K_{rot}$.
+\end{insightbox}
+\begin{solutionbox}
+
+For a solid sphere, $I=\tfrac{2}{5}mR^2$ and $v=R\omega$. Then $K_{rot}=\tfrac{1}{2}I\omega^2=\tfrac{1}{5}mv^2$. Meanwhile $K_{trans}=\tfrac{1}{2}mv^2=\tfrac{5}{2}K_{rot}=50\,\text{J}$.
+\end{solutionbox}
+
+% Problem 46
+\SolutionHead{46}
+\begin{answerbox}
+\finalanswer{(A) larger on the ring}
+\end{answerbox}
+\begin{insightbox}
+Here friction is what makes the object spin. The ring is harder to spin, so it needs more friction.
+\end{insightbox}
+\begin{solutionbox}
+Write $I=\beta MR^2$. Rolling gives $fR=I\,a/R$, so $f=\beta Ma$. Along the slope, $Mg\sin\theta-f=Ma$. Together
+\[ f=\frac{\beta}{1+\beta}\,Mg\sin\theta . \]
+The ring ($\beta=1$) has $\tfrac12Mg\sin\theta$ and the disk ($\beta=\tfrac12$) has $\tfrac13Mg\sin\theta$.
+
+\Trap{The friction coefficients do not decide this. They only set the largest possible static friction, just as for a box at rest.}
+\end{solutionbox}
+
+% Problem 47
+\SolutionHead{47}
+\begin{answerbox}
+\finalanswer{(E) $L_X<L_Y$ and $K_X>K_Y$}
+\end{answerbox}
+\begin{insightbox}
+The same torque for the same time adds the same angular momentum. For the energy, ask how far the rim travels: the lighter disk turns faster, so the force does more work on it.
+\end{insightbox}
+\begin{solutionbox}
+At the start $L_0=\sqrt{2IK_0}$, which is larger for the heavier disk Y. Both gain the same $J=FRt$, so $L_X<L_Y$ at the end. The final energy is
+\[ K=\frac{(L_0+J)^2}{2I}=K_0+J\sqrt{\frac{2K_0}{I}}+\frac{J^2}{2I}. \]
+Both added terms are larger for smaller $I$, so $K_X>K_Y$.
+
+\Trap{Equal impulse does not mean equal work.}
+\end{solutionbox}
+
+% Problem 48
+\SolutionHead{48}
+\begin{answerbox}
+\finalanswer{(A) static friction, up the incline}
+\end{answerbox}
+\begin{insightbox}
+The cylinder slows down, so its spin must slow down too. Friction is the only force with a torque about the center.
+\end{insightbox}
+\begin{solutionbox}
+In rolling without slipping the contact point is at rest for an instant, so the friction is static. Gravity and the normal force act through the center and give no torque. Since $\omega=v/R$ decreases, the friction torque must oppose the spin. At the contact point this needs a force up the incline.
+
+\Trap{``Friction opposes the motion'' suggests a force down the incline. That force would make the cylinder spin faster while it slows down, so it would slip.}
+\end{solutionbox}
+
+% Problem 49
+\SolutionHead{49}
+\begin{answerbox}
+\finalanswer{(C) $33.7^\circ$}
+\end{answerbox}
+\begin{insightbox}
+Take torques about the hinge, so the hinge force drops out. A horizontal pull uses its height as the lever arm. A vertical pull uses its horizontal distance.
+\end{insightbox}
+\begin{solutionbox}
+Let the weight be $W$ and the length $L$. The top rope balances the weight and the side rope:
+\[ WL\cos\theta=W\tfrac L2\cos\theta+W\tfrac{3L}4\sin\theta\quad\Rightarrow\quad\tan\theta=\tfrac23, \]
+so $\theta=33.7^\circ$.
+
+\Trap{Mixing up sine and cosine for the horizontal rope is the usual mistake. Draw each lever arm perpendicular to its force.}
+\end{solutionbox}
+
+% Problem 50
+\SolutionHead{50}
+\begin{answerbox}
+\finalanswer{(B) $0.067:1$}
+\end{answerbox}
+\begin{insightbox}
+Compare the two wheels' combined rotational energy with the translation of the entire motorcycle.
+\end{insightbox}
+\begin{solutionbox}
+Each wheel (uniform disk) has $I=\tfrac{1}{2}m_w R^2$ and rolls without slipping, so $\omega=v/R$. Thus one wheel's rotational energy is
+\[
+K_{\text{rot, one}}=\tfrac{1}{2}I\omega^2=\tfrac{1}{2}\Big(\tfrac{1}{2}m_w R^2\Big)\Big(\tfrac{v}{R}\Big)^2=\tfrac{1}{4}m_w v^2.
+\]
+With two wheels, $K_{\text{rot, wheels}}=2\cdot\tfrac{1}{4}m_w v^2=\tfrac{1}{2}m_w v^2$.
+
+The total translational kinetic energy of the motorcycle (all mass moving at speed $v$) is
+\[
+K_{\text{trans, total}}=\tfrac{1}{2}M_{\text{total}}v^2.
+\]
+Therefore the requested ratio is
+\[
+\frac{K_{\text{rot, wheels}}}{K_{\text{trans, total}}}=\frac{\tfrac{1}{2}m_w v^2}{\tfrac{1}{2}M_{\text{total}}v^2}=\frac{m_w}{M_{\text{total}}}=\frac{10}{150}\approx0.067:1.
+\]
+\end{solutionbox}

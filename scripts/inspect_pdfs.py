@@ -32,10 +32,10 @@ def main() -> None:
     books = {name: fitz.open(args.pdf_dir / name) for name in NAMES}
     destinations = {name: set(doc.resolve_names()) for name, doc in books.items()}
     sources = json.loads((ROOT / "data/problem-sources.json").read_text(encoding="utf-8"))
-    source_urls = {entry["url"] for entry in sources.values()}
+    source_urls = {f'{entry["url"]}#page={entry["pdf_page"]}' for entry in sources.values()}
     errors = []
     external = {name: 0 for name in NAMES}
-    source_count = 0
+    linked_sources = set()
     for name, doc in books.items():
         for index, page in enumerate(doc):
             full_text = page.get_text("dict", clip=fitz.INFINITE_RECT())
@@ -52,7 +52,7 @@ def main() -> None:
             for link in page.get_links():
                 uri = link.get("uri", "")
                 if name == NAMES[1] and uri in source_urls:
-                    source_count += 1
+                    linked_sources.add(uri)
                 target = companion_target(link)
                 if target is None:
                     continue
@@ -60,15 +60,18 @@ def main() -> None:
                 external[name] += 1
                 if mode != args.link_mode or target_name == name or destination not in destinations.get(target_name, set()):
                     errors.append(f"{name} page {index + 1}: invalid companion link {target}")
-    if external[NAMES[0]] < 39 or external[NAMES[1]] < 39:
+    if min(external.values()) < len(sources):
         errors.append(f"Too few reciprocal links: {external}")
-    if source_count != 39:
-        errors.append(f"Expected 39 source links in problem set; found {source_count}")
+    if linked_sources != source_urls:
+        errors.append(f"Exam pages without a link in the problem set: {sorted(source_urls - linked_sources)}")
+    for number in range(1, len(sources) + 1):
+        if f"solution.{number}" not in destinations[NAMES[1]]:
+            errors.append(f"{NAMES[1]}: destination solution.{number} is missing")
     if errors:
         raise SystemExit("\n".join(errors))
     for name, doc in books.items():
         print(f"{name}: {len(doc)} pages, {external[name]} verified companion links")
-    print(f"Verified {source_count} AAPT problem-source links, {args.link_mode} companion links and all page bounds.")
+    print(f"Verified links to {len(linked_sources)} AAPT exam pages for {len(sources)} problems, {args.link_mode} companion links and all page bounds.")
 
 
 if __name__ == "__main__":

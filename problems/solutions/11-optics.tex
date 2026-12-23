@@ -1,0 +1,146 @@
+% Problem 101
+\SolutionHead{101}
+\begin{answerbox}
+\finalanswer{(A) $\tfrac38I_0$}
+\end{answerbox}
+\begin{insightbox}
+The first polarizer always takes half. The angle matters only at the second one.
+\end{insightbox}
+\begin{solutionbox}
+After the first polarizer the light is polarized and has intensity $\tfrac12I_0$. Malus's law gives
+\[ I=\tfrac12I_0\cos^230^\circ=\tfrac12\cdot\tfrac34I_0=\tfrac38I_0. \]
+
+\Trap{$\tfrac34I_0$ forgets the first half.}
+\end{solutionbox}
+
+% Problem 102
+\SolutionHead{102}
+\begin{answerbox}
+\finalanswer{(E) $\lambda_2<\lambda_1<\lambda_3$}
+\end{answerbox}
+\begin{insightbox}
+In parallel layers, a ray farther from the normal is faster and has a longer wavelength. The frequency never changes.
+\end{insightbox}
+\begin{solutionbox}
+Snell's law says that $\sin\theta/v$ is the same in every layer. From the drawing $\theta_2<\theta_1<\theta_3$, so $v_2<v_1<v_3$. With a fixed frequency, $\lambda=v/f$ has the same order.
+
+\Trap{Compare layers 1 and 3 directly, using their angles. The path through layer 2 does not matter.}
+\end{solutionbox}
+
+% Problem 103
+\SolutionHead{103}
+\begin{answerbox}
+\finalanswer{(E) the whole image stays, but dimmer}
+\end{answerbox}
+\begin{insightbox}
+Every point of the object sends light through every part of the lens.
+\end{insightbox}
+\begin{solutionbox}
+The upper half of the lens still sends light from each object point to the same image point. The image keeps its place, size and shape. Only half of the light arrives, so it is dimmer.
+
+\Trap{The lens is not a window. Covering half of it does not remove half of the picture.}
+\end{solutionbox}
+
+% Problem 104
+\SolutionHead{104}
+\begin{answerbox}
+\finalanswer{(B) $77$}
+\end{answerbox}
+\begin{insightbox}
+No fringe can lie beyond $90^\circ$.
+\end{insightbox}
+\begin{solutionbox}
+Bright fringes satisfy $d\sin\theta=m\lambda$ with $\sin\theta\le1$, so
+\[ m\le\frac d\lambda=\frac{42.4\times10^{-6}}{550\times10^{-9}}=77.1 . \]
+The highest whole order is $77$.
+
+\Trap{Always round down. The small-angle formula cannot be used here, because it sets no limit at all.}
+\end{solutionbox}
+
+% Problem 105
+\SolutionHead{105}
+\begin{answerbox}
+\finalanswer{(A) There is no location.}
+\end{answerbox}
+\begin{insightbox}
+Solve $1/d_o+1/d_i=1/f$ with $d_o+d_i=3f$; the quadratic has negative discriminant, so no real location. Only when the object–image separation $D\ge 4f$ can a real solution exist.
+\end{insightbox}
+\begin{solutionbox}
+
+With $\tfrac{1}{d_o}+\tfrac{1}{d_i}=\tfrac{1}{f}$ and $D=d_o+d_i=3f$, substitute $d_i=3f-d_o$:
+\[
+\frac{1}{d_o}+\frac{1}{3f-d_o}=\frac{1}{f} \Rightarrow d_o^2-3fd_o+3f^2=0.
+\]
+Discriminant $\Delta=9f^2-12f^2=-3f^2<0$, so no real $d_o$ exists.
+\end{solutionbox}
+
+% Problem 106
+\SolutionHead{106}
+\begin{answerbox}
+\finalanswer{(A) only in Region II}
+\end{answerbox}
+\begin{insightbox}
+Let the object move in from far away and follow the image.
+\end{insightbox}
+\begin{solutionbox}
+From $1/q=1/f-1/p$: when $p>f$, the image is real with $q>f$, in Region I. When $p<f$, $q$ is negative and $|q|=pf/(f-p)$. This runs from $0$, for an object at the mirror, to infinity, for an object near $f$, so it covers Regions III and IV. An image with $0<q<f$ would need a negative $p$, which a real object does not have.
+
+\Trap{A virtual image can be closer to the mirror than $f$. Do not rule out Region III.}
+\end{solutionbox}
+
+% Problem 107
+\SolutionHead{107}
+\begin{answerbox}
+\finalanswer{(E) it goes back out through the long side}
+\end{answerbox}
+\begin{insightbox}
+Compare the angle with the critical angle before you draw any refracted ray.
+\end{insightbox}
+\begin{solutionbox}
+The critical angle has $\sin\theta_c=1/2.00$, so $\theta_c=30^\circ$. The ray meets the first slanted face at $45^\circ$, which is larger, so it is totally reflected and turns by $90^\circ$. The same happens at the second face. The ray now travels opposite to its first direction and leaves through the long face without bending.
+
+\Trap{Snell's law at the slanted face would need $\sin\theta=2.00\sin45^\circ=1.41$. That is impossible, so no light gets out there.}
+\end{solutionbox}
+
+% Problem 108
+\SolutionHead{108}
+\begin{answerbox}
+\finalanswer{(A) Real \& pointing downward at $x=10$ cm; Real \& pointing upward at $x=110$ cm.}
+\end{answerbox}
+\begin{insightbox}
+The image of the first lens is the object for the second; its signed distance changes as the second lens moves.
+\end{insightbox}
+\begin{solutionbox}
+\textbf{Behavior vs. $x$:} The final image is real and inverted for $10\le x<30$, becomes virtual and inverted for $30<x<40$, and is real and upright for $x>40$. At $x=30$ the intermediate image lies in the second lens plane, so the usual object-distance formula is singular; at $x=40$ the image lies at infinity.
+
+Using $d_{i1}=30\,\text{cm}$ from lens 1, the second lens has $d_{o2}=x-30$. With $f_2=10$ cm,
+\[ d_{i2}=\frac{10(x-30)}{x-40}, \quad m_{\text{total}}=\frac{20}{x-40}. \]
+Signs of $d_{i2}$ and $m_{\text{total}}$ across intervals give the stated behavior.
+\end{solutionbox}
+
+% Problem 109
+\SolutionHead{109}
+\begin{answerbox}
+\finalanswer{(D) $400$~nm}
+\end{answerbox}
+\begin{insightbox}
+Light flips at both surfaces, because each time it meets a denser material. The two flips cancel, so only the extra path $2nt$ counts.
+\end{insightbox}
+\begin{solutionbox}
+Strong reflection: $2(1.35)t=m(540)$, so $t=200m$ nm: $200$, $400$, $600$, and so on. Weak reflection: $2(1.35)t=(m'+\tfrac12)(432)$, so $t=160(m'+\tfrac12)$ nm: $80$, $240$, $400$, and so on. Both hold for $400$~nm.
+
+\Trap{The soap-film rule, where only one surface flips the light, swaps the two conditions. Count the flips first.}
+\end{solutionbox}
+
+% Problem 110
+\SolutionHead{110}
+\begin{answerbox}
+\finalanswer{(D) Converging lens with $d_o>2f$}
+\end{answerbox}
+\begin{insightbox}
+A negative magnification means an inverted image; magnitude below one means a reduced image.
+\end{insightbox}
+\begin{solutionbox}
+
+This produces a real, inverted, reduced image: $M=-d_i/d_o$ with $f<d_i<2f<d_o$, so $-1<M<0$.
+\end{solutionbox}
