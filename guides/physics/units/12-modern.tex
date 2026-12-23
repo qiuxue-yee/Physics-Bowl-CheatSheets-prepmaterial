@@ -1,31 +1,42 @@
-\Unit[Special relativity ($\gamma$, time dilation, length contraction, $E=mc^2$); photoelectric effect; atomic spectra; nuclear decay/half-life]{Modern Physics}
+\Unit[Special relativity; photons and the photoelectric effect; atomic energy levels and spectra; radioactive decay and half-life]{Modern Physics}
 \label{unit:modern}
 
-\begin{KnowledgePoint}{Special Relativity \Core}
+\begin{KnowledgePoint}{Special Relativity}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} At high speeds, time dilates and lengths contract; energy–mass equivalence relates rest mass to rest energy.
+  \Idea Everyone measures the same speed of light, no matter how they move. Picture a clock that ticks when light bounces between two mirrors. If the clock flies past you, its light has to follow a longer, slanted path. Same speed, longer path: each tick takes longer. Moving clocks run slow.
 
-  \textbf{Core formulas (with proper vs observed):}
+  \begin{sketch}
+    \draw[strong] (-0.5,0) -- (0.5,0) (-0.5,1.5) -- (0.5,1.5); \draw[->] (0,0) -- (0,1.45); \node[below] at (0,-0.05) {riding with the clock};
+    \begin{scope}[shift={(4.3,0)}]
+      \draw[strong] (-0.5,0) -- (0.5,0) (0.7,1.5) -- (1.7,1.5) (1.9,0) -- (2.9,0);
+      \draw[->] (0,0) -- (1.17,1.46); \draw[->] (1.2,1.5) -- (2.37,0.04); \node[below] at (1.2,-0.05) {clock flying past at speed $v$};
+    \end{scope}
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-  &\gamma=\frac{1}{\sqrt{1-v^2/c^2}},\\
-  &\text{Time dilation: } \Delta t=\gamma\,\Delta \tau\ \ (\Delta \tau\text{ proper time in moving clock's frame}),\\
-  &\text{Length contraction: } L=\frac{L_0}{\gamma}\ \ (L_0\text{ proper length measured at rest with the rod}),\\
-  &\text{Relativistic energy: } E=\gamma mc^2\ (E_0=mc^2),\quad p=\gamma mv,\quad E^2=(pc)^2+(mc^2)^2.
+  &\gamma=\frac{1}{\sqrt{1-v^2/c^2}}\ge1,\qquad \Delta t=\gamma\,\Delta \tau,\qquad L=\frac{L_0}{\gamma},\\
+  &E=\gamma mc^2=mc^2+K,\qquad p=\gamma mv,\qquad E^2=(pc)^2+(mc^2)^2.
   \end{aligned}\right.
   \]
 
-\textbf{Variable definitions:} $\gamma$ Lorentz factor; $v$ relative speed; $c$ speed of light; $\Delta \tau$ proper time (clock's rest frame); $L_0$ proper length (object's rest frame); $E$ total energy; $E_0$ rest energy; $p$ relativistic momentum.
+  \Vars $v$ relative speed; $\Delta\tau$ proper time, read on one clock present at both events; $L_0$ proper length, measured where the object is at rest; $m$ mass; $mc^2$ rest energy; $K$ kinetic energy.
 
-  \textbf{Prerequisites \& scope:} Inertial frames; $v$ along one axis for simple forms; proper quantities measured in an object's rest frame.
+  \Scope Frames moving at constant velocity. Only the length along the motion shrinks. For $v\ll c$, $\gamma\approx1+\tfrac12v^2/c^2$, and $K$ becomes the familiar $\tfrac12mv^2$.
   \end{formulabox}
 
   \KPHeuristics
 \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Label frames (S, S') and identify proper time/length before applying formulas.
-    \item [\Extension] Approximation for $v\ll c$: $\gamma\approx1+\tfrac12(v/c)^2$ (derivation and series methods belong to \Extension).
+    \item First ask which clock is at both events. That one reads the shortest time.
+    \item If energy and momentum are given in MeV and MeV/$c$, use $E^2=(pc)^2+(mc^2)^2$ like a right triangle: $500$, $300$, so $400$.
+    \item A photon has $m=0$, so $E=pc$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Multiplying a length by $\gamma$. A moving object is measured to be shorter: divide.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -33,34 +44,41 @@
   \begin{cheatproblem}
   A spaceship moves at $0.8c$ relative to Earth. What factor relates proper time to dilated time?
   \begin{solutionbox}
-  $\gamma=1/\sqrt{1-0.8^2}=\tfrac{5}{3}$.
+  $\gamma=1/\sqrt{1-0.8^2}=1/0.6=\tfrac{5}{3}$. While the ship's clock advances $3$ hours, clocks on Earth advance $5$.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Photoelectric Effect \Core}
+\begin{KnowledgePoint}{Photons and the Photoelectric Effect}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Electrons emit when photon energy exceeds the work function; the threshold frequency is $f_{th}=\phi/h$.
+  \Idea Light arrives in packets, one packet per electron. Think of a vending machine that takes a single coin: if the coin is too small, no number of small coins will do. Brighter light brings more coins; only a higher frequency makes each coin bigger. What is left after paying the price $\phi$ becomes motion.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[->] (0,0) -- (4.6,0) node[right] {$f$}; \draw[->] (0,-1.05) -- (0,1.7) node[left] {$K_{\max}$};
+    \draw[strong] (1.5,0) -- (4,1.5); \draw[faint,dashed] (0,-0.9) -- (1.5,0); \node[left] at (0,-0.9) {$-\phi$};
+    \fill (1.5,0) circle (1.6pt); \node[below right] at (1.45,0) {$f_{\text{th}}$}; \node[anchor=west] at (3.1,0.75) {slope $h$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &K_{\max}=hf-\phi,\quad f_{\text{th}}=\phi/h,\\
-  \end{aligned}\right.
+    E=hf=\frac{hc}{\lambda},\qquad p=\frac h\lambda,\qquad K_{\max}=hf-\phi=eV_{\text{stop}},\qquad f_{\text{th}}=\frac{\phi}{h}.
   \]
 
-  \textbf{Variable definitions:} $h$ Planck constant; $\phi$ work function.
+  \Vars $h$ Planck's constant; $\phi$ work function, the least energy needed to free an electron from the metal; $V_{\text{stop}}$ stopping voltage; $f_{\text{th}}$ threshold frequency.
 
-  \textbf{Prerequisites \& scope:} Idealized models; surface effects and detector thresholds may alter observed $K_{\max}$.
+  \Scope One photon per electron, clean metal surface. $p=h/\lambda$ also gives the wavelength of moving electrons and other particles (de Broglie).
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Stopping potential depends on frequency (threshold via $f_{\text{th}}=\phi/h$), not intensity.
-    \item In a $K_{\max}$--$f$ plot, slope $=h$, vertical intercept $=-\phi$.
-    \item Increasing intensity raises saturation current but does not change stopping potential.
+    \item Above threshold, brighter light of the same color frees more electrons but does not make them faster.
+    \item With energies in eV and wavelengths in nm, use $hc=1240\,\text{eV}\cdot\text{nm}$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Expecting a dim blue lamp to do less than a bright red one. If only the blue photons are above threshold, only the blue lamp frees electrons.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -68,29 +86,126 @@
   \begin{cheatproblem}
   Light of frequency $f$ hits a metal with work function $\phi$. Write the maximum kinetic energy of ejected electrons.
   \begin{solutionbox}
-  If $hf\ge\phi$, then $K_{\max}=hf-\phi$. If $hf<\phi$, no photoelectrons are emitted in the ideal model.
+  If $hf>\phi$, then $K_{\max}=hf-\phi$. If $hf<\phi$, no electrons come out, however bright the light is.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Nuclear Decay Basics \Core}
+\begin{KnowledgePoint}{Atomic Energy Levels and Spectra}
   \KPFormulas
   \begin{formulabox}
-  For a constant decay rate, the number of undecayed nuclei decreases exponentially:
-  \textbf{Core formulas:}
+  \Idea An electron in an atom is like a ball on a staircase: it can rest on a step but never between steps. When it drops to a lower step, the lost energy leaves as one photon. Every kind of atom has its own staircase, so it shines in its own set of colors. That is how we know what stars are made of.
+
+  \begin{sketch}
+    \draw (0,0) -- (4.4,0) node[right] {$n=1$\quad $-13.6\,\text{eV}$}; \draw (0,1.2) -- (4.4,1.2) node[right] {$n=2$\quad $-3.40\,\text{eV}$};
+    \draw (0,1.85) -- (4.4,1.85) node[right] {$n=3$\quad $-1.51\,\text{eV}$}; \draw[dashed] (0,2.5) -- (4.4,2.5) node[right] {free electron, $0$};
+    \draw[->,strong] (1,1.85) -- (1,1.22); \node[right] at (1.02,1.53) {$656\,\text{nm}$ (red)};
+    \draw[->,strong] (3,1.2) -- (3,0.02); \node[right] at (3.02,0.6) {UV};
+    \node[left] at (-0.1,1.2) {hydrogen};
+  \end{sketch}
+
+  \Formulas
   \[
-    N(t)=N_0\,2^{-t/T_{1/2}}=N_0 e^{-\lambda t},\ \lambda=\frac{\ln 2}{T_{1/2}}.
+    E_n=-\frac{13.6\,\text{eV}}{n^2}\ (\text{hydrogen}),\qquad hf=\frac{hc}{\lambda}=E_{\text{high}}-E_{\text{low}}.
   \]
-  $N_0$ is the initial number, $T_{1/2}$ is the half-life, and $\lambda$ is the decay constant.
+
+  \Vars $n=1,2,3,\dots$ level number, with $n=1$ the ground state; $E_n$ energy of the level; $f,\lambda$ frequency and wavelength of the photon.
+
+  \Scope $E_n$ is for hydrogen only (for other one-electron ions multiply by $Z^2$). The photon rule holds for every atom. The sketch is not to scale.
   \end{formulabox}
+
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item For decay chains, use activity $A=\lambda N$; independent branches superpose exponentials.
-    \item Plot $\ln N$ vs $t$ to extract $\lambda$ from the slope.
+    \item Dropping down emits a photon (bright lines). Absorbing one lifts the electron up (dark lines in a continuous spectrum), and the photon's energy must match the gap.
+    \item A bigger gap means a higher frequency and a shorter wavelength.
+    \item Hydrogen drops that end on $n=1$ are ultraviolet. Those that end on $n=2$ include the visible lines.
+    \item Freeing an electron from level $n$ takes at least $|E_n|$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Using $E_n$ itself as the photon energy. The photon carries the \emph{difference} between two levels.
   \end{itemize}
   \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  Find the wavelength of the light emitted when hydrogen drops from $n=3$ to $n=2$.
+\begin{solutionbox}
+  $E_3-E_2=-\dfrac{13.6}{9}+\dfrac{13.6}{4}=-1.51+3.40=1.89\,\text{eV}$, so $\lambda=\dfrac{hc}{\Delta E}=\dfrac{1240}{1.89}\approx656\,\text{nm}$, which is red.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  Many hydrogen atoms are excited to $n=4$ and fall back to the ground state, some directly and some in steps. How many different wavelengths can appear, and which jump gives the shortest?
+\begin{solutionbox}
+  Any pair among the four levels can be a jump: $4\to3$, $4\to2$, $4\to1$, $3\to2$, $3\to1$, $2\to1$. That makes $6$, and all six energies differ.
+
+  The biggest gap is $4\to1$: $13.6\,(1-\tfrac1{16})=12.75\,\text{eV}$, so $\lambda=1240/12.75\approx97\,\text{nm}$.
+\end{solutionbox}
+\end{cheatproblem}
 \end{KnowledgePoint}
 
+\begin{KnowledgePoint}{Nuclear Decay and Half-Life}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea Popcorn in a pan: you cannot say which kernel pops next, but you can say how many will pop in a minute. Unlike popcorn, a nucleus never gets ``due''; an old one is no more likely to decay than a fresh one. So in every half-life, half of whatever is left disappears.
+
+  \begin{sketch}
+    \draw[->] (0,0) -- (5.4,0) node[right] {$t$}; \draw[->] (0,0) -- (0,2.25) node[left] {$N$};
+    \draw[strong] plot[domain=0:5,samples=60] (\x,{1.6*2^(-\x/1.2)});
+    \draw[faint,dashed] (0,0.8) -- (1.2,0.8) -- (1.2,0) (0,0.4) -- (2.4,0.4) -- (2.4,0) (0,0.2) -- (3.6,0.2) -- (3.6,0);
+    \node[left] at (0,1.6) {$N_0$}; \node[left] at (0,0.8) {$N_0/2$}; \node[left] at (0,0.4) {$N_0/4$};
+    \node[below] at (1.2,0) {$T_{1/2}$}; \node[below] at (2.4,0) {$2T_{1/2}$}; \node[below] at (3.6,0) {$3T_{1/2}$};
+  \end{sketch}
+
+  \Formulas
+  \[
+  \left\{\begin{aligned}
+    &N(t)=N_0\left(\tfrac12\right)^{t/T_{1/2}}=N_0 e^{-\lambda t},\qquad \lambda=\frac{\ln 2}{T_{1/2}},\qquad \text{activity } A=\lambda N,\\
+    &\alpha:\ A\to A-4,\ Z\to Z-2;\qquad \beta^-:\ A\to A,\ Z\to Z+1;\qquad \gamma:\ \text{no change}.
+  \end{aligned}\right.
+  \]
+
+  \Vars $N$ nuclei not yet decayed; $T_{1/2}$ half-life; $\lambda$ decay constant, the chance per unit time that one nucleus decays. In the second line $A$ is the mass number and $Z$ the proton number.
+
+  \Scope A large number of identical nuclei. The formula gives the average; small samples scatter around it.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Count half-lives first: after $1,2,3$ of them, $\tfrac12,\tfrac14,\tfrac18$ is left.
+    \item Activity and undecayed mass fall with the same half-life as $N$.
+    \item In a decay equation, the top numbers must balance and so must the bottom numbers.
+    \item A graph of $\ln N$ against $t$ is a straight line with slope $-\lambda$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Thinking that everything is gone after two half-lives. One quarter is still there.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  Iodine-131 has a half-life of about $8.0$ days. A sample contains $80\,\text{mg}$ of it. How much is left after $24$ days?
+\begin{solutionbox}
+  $24/8.0=3$ half-lives, so $80\cdot\left(\tfrac12\right)^3=10\,\text{mg}$.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  The activity of a source drops from $960$ to $120$ decays per second in $15\,\text{h}$. Find its half-life and the number of undecayed nuclei at the start.
+\begin{solutionbox}
+  $120/960=\tfrac18=\left(\tfrac12\right)^3$, so $15\,\text{h}$ is three half-lives and $T_{1/2}=5.0\,\text{h}=1.8\times10^4\,\text{s}$.
+
+  $\lambda=\dfrac{\ln2}{1.8\times10^4\,\text{s}}=3.85\times10^{-5}\,\text{s}^{-1}$, and $N_0=\dfrac{960}{\lambda}\approx2.5\times10^7$ nuclei.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  Uranium-238 ($Z=92$) emits an $\alpha$ particle, and the product then emits a $\beta^-$ particle. Find the mass number and proton number of the final nucleus.
+\begin{solutionbox}
+  After $\alpha$: $A=234$, $Z=90$ (thorium). After $\beta^-$ a neutron has become a proton, so $A$ stays at $234$ and $Z=91$ (protactinium-234).
+\end{solutionbox}
+\end{cheatproblem}
+\end{KnowledgePoint}
 
 \UnitProblemLinks{modern}

@@ -1,34 +1,46 @@
-\Unit[Coulomb force; electric field/potential; capacitors and energy; Gauss's law]{Electrostatics}
+\Unit[Coulomb's law; electric field and potential; capacitors and stored energy; Gauss's law]{Electrostatics}
 \label{unit:electrostatics}
 
-\begin{KnowledgePoint}{Coulomb, Field and Potential \Core}
+\begin{KnowledgePoint}{Coulomb, Field and Potential}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Point charges interact by an inverse-square law; electric field and potential describe force per unit charge and energy per unit charge.
+  \Idea A charge changes the space around it. The electric field at a point tells you how strongly, and which way, a small positive charge placed there would be pushed. Potential is like height on a hill: positive charges roll from high to low, negative ones the other way.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \fill (-1.4,0) circle (2.4pt) node[below=2pt] {$+Q$}; \fill (1.4,0) circle (2.4pt) node[below=2pt] {$+Q$};
+    \draw[faint,->] (-2.3,0) -- (2.6,0) node[right] {$x$}; \draw[faint,->] (0,-0.2) -- (0,2.75) node[left] {$y$};
+    \coordinate (P) at (0,1.2); \fill (P) circle (1.6pt);
+    \draw[faint,dashed] (-1.4,0) -- (P) -- (1.4,0);
+    \draw[->] (P) -- ++(0.76,0.651); \draw[->] (P) -- ++(-0.76,0.651);
+    \draw[->,strong] (P) -- ++(0,1.302) node[right] {$\vec E$}; \node[right] at (0.8,1.85) {from the left charge}; \node[left] at (-0.8,1.85) {from the right charge};
+    \node[below] at (-0.7,0) {$a$}; \node[below] at (0.7,0) {$a$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &|\vec F|=k\,\frac{|q_1 q_2|}{r^2}\ (\text{along the line of centers}),\\
-    &\vec E=\frac{\vec F}{q},\quad V=\frac{U}{q},\quad \Delta U=-q\int \vec E\cdot d\vec r,\\
-    &\text{Point charge: } \vec E=\frac{1}{4\pi\varepsilon_0}\frac{Q}{r^2}\hat{\mathbf r},\quad V=\frac{1}{4\pi\varepsilon_0}\frac{Q}{r}.
+    &|\vec F|=k\,\frac{|q_1 q_2|}{r^2},\quad \vec F=q\vec E,\quad U=qV,\quad k=\frac{1}{4\pi\varepsilon_0},\\
+    &\text{Point charge: } \vec E=k\frac{Q}{r^2}\hat{\mathbf r},\quad V=k\frac{Q}{r}\ (V=0\text{ far away}),\quad U=k\frac{q_1q_2}{r},\\
+    &\text{Uniform field: } |\Delta V|=Ed,\qquad W_{\text{by field}}=-q\,\Delta V.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $q,Q$ charges; $r$ separation; $k=1/(4\pi\varepsilon_0)$; $U$ potential energy.
+  \Vars $q,Q$ charges with sign; $r$ distance; $\hat{\mathbf r}$ points away from $Q$; $d$ distance measured along the field.
 
-  \textbf{Prerequisites \& scope:} Electrostatics (charges at rest); superposition holds; signs determine directions.
+  \Scope Charges at rest, small enough to count as points (or spheres with evenly spread charge, seen from outside). For several charges, add fields as vectors and potentials as plain numbers.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Apply symmetry (dipoles, rings, infinite sheets) to cancel parts before integrating.
-    \item Apply potential for conservative additions first, then differentiate to get fields.
+    \item Draw the direction first: field points away from $+$ and toward $-$. Then use sizes only.
+    \item Look for symmetry. Parts that cancel do not need to be computed.
+    \item Use potential and energy when the question asks for a speed. An electron crossing $1\,\text{V}$ gains or loses $1\,\text{eV}=1.60\times10^{-19}\,\text{J}$.
+    \item Field lines point toward lower potential and cross equipotential lines at right angles.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Not remembering vector directions for $\vec E$ and $\vec F$. Fix: graph direction first, calculate magnitude second.
+    \item Assuming $V=0$ wherever $\vec E=0$, or the reverse. Halfway between two equal positive charges the field is zero but the potential is not.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -36,46 +48,50 @@
 \begin{cheatproblem}
   Two point charges $+Q$ are at $(\pm a,0)$. Find the electric field on the $y$-axis at $(0,y)$.
   \begin{solutionbox}
-  Horizontal components cancel; vertical add: $E_y=2\,kQ\,\dfrac{y}{(a^2+y^2)^{3/2}}$.
+  Each charge gives a field of size $kQ/(a^2+y^2)$. The sideways parts cancel, so $E_x=0$. The parts along $y$ are the fraction $y/\sqrt{a^2+y^2}$ of each, and they add:
+  \[
+    E_y=2\cdot\frac{kQ}{a^2+y^2}\cdot\frac{y}{\sqrt{a^2+y^2}}=\frac{2kQ\,y}{(a^2+y^2)^{3/2}}.
+  \]
+  At $y=0$ the field is zero, as symmetry demands.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-% Constants and units quick reference (placed near EM section for convenience)
-\begin{insightbox}
-\textbf{Constants/units:} $\varepsilon_0=8.85\times10^{-12}\,\mathrm{F/m}$, $\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$, $c=3.00\times10^8\,\mathrm{m/s}$, $e=1.60\times10^{-19}\,\mathrm{C}$. Use SI unless specified.
-\end{insightbox}
-
-% (Removed redundant KnowledgePoint: Point Charge Field; content covered in Unit 8 Electrostatics)
-
-\begin{KnowledgePoint}{Capacitors and Energy \Core}
+\begin{KnowledgePoint}{Capacitors and Energy}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} A capacitor is a device that holds equal and opposite charge on two conductors with a gap or dielectric between them. The stored charge at a given potential difference will be proportional to the geometry and material. Networks simplify by simple series/parallel formulas and energy can be traced by $U=\tfrac12 C V^2$.
+  \Idea A capacitor is two metal plates with a gap between them. Move electrons from one plate to the other, and the plates hold their opposite charges by attraction across the gap. Bigger plates have more room, and a smaller gap means a stronger pull, so both store more charge per volt.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[strong] (0,0) -- (3,0) (0,0.9) -- (3,0.9);
+    \foreach \x in {0.3,0.9,1.5,2.1,2.7} {\node[above] at (\x,0.87) {$+$}; \node[below] at (\x,0.03) {$-$}; \draw[->,black!60] (\x,0.82) -- (\x,0.1);}
+    \draw[<->] (3.35,0) -- (3.35,0.9); \node[right] at (3.35,0.45) {$d$}; \node[left] at (0,0.45) {$\vec E$};
+    \node[right] at (3.1,1.15) {plate area $A$, charge $+Q$}; \node[right] at (3.1,-0.25) {charge $-Q$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &C=\varepsilon_0\,\frac{A}{d}\ \text{(parallel plates in vacuum)},\quad C=\varepsilon_r\varepsilon_0\,\frac{A}{d}\ \text{(uniform dielectric)},\\
-    &\text{Series: } \frac{1}{C_s}=\sum \frac{1}{C_i},\quad \text{Parallel: } C_p=\sum C_i,\\
-    &U=\tfrac12 C V^2=\tfrac12 QV=\frac{Q^2}{2C}.
+    &C=\frac{Q}{V},\quad C=\varepsilon_r\varepsilon_0\,\frac{A}{d}\ (\text{parallel plates}),\quad U=\tfrac12 C V^2=\tfrac12 QV=\frac{Q^2}{2C},\\
+    &\text{Parallel: } C=\sum C_i,\qquad \text{series: } \frac{1}{C}=\sum \frac{1}{C_i}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $A$ plate area; $d$ separation; $\varepsilon_0$ vacuum permittivity; $\varepsilon_r$ relative permittivity; $Q$ charge; $V$ voltage.
+  \Vars $Q$ charge on the positive plate; $V$ voltage between the plates; $\varepsilon_r$ relative permittivity of the filling ($1$ for vacuum, very nearly $1$ for air); $U$ stored energy.
 
-  \textbf{Prerequisites \& scope:} Edge effects neglected; linear dielectrics; use equivalent capacitance to reduce networks.
+  \Scope Gap much smaller than the plates, so the field is uniform between them. Series and parallel rules assume the capacitors start uncharged.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Use series and parallel combinations or symmetry to simplify a network before writing node or loop equations.
-    \item Use $U=\tfrac12 CV^2$ to compare energy storage or redistribution after reconfiguration.
+    \item Ask what stays fixed when something changes. Battery still connected: $V$ is fixed. Battery removed: $Q$ is fixed.
+    \item In series the capacitors carry equal charge, and the smallest $C$ takes the largest voltage. In parallel they share the same voltage.
+    \item Combining capacitors works the opposite way to combining resistors.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Assuming charge conservation on each plate when switches change connectivity. Fix: conserve charge on isolated conductors only.
+    \item Keeping $V$ fixed after the battery is removed. Fix: charge on an isolated plate cannot go anywhere, so use $U=Q^2/(2C)$.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -83,43 +99,51 @@
 \begin{cheatproblem}
   Two capacitors $C_1=2\,\mu\text{F}$ and $C_2=3\,\mu\text{F}$ are in series. Find the equivalent capacitance.
 \begin{solutionbox}
-  $\dfrac{1}{C_s}=\dfrac{1}{C_1}+\dfrac{1}{C_2}=\dfrac{1}{2}+\dfrac{1}{3}=\dfrac{5}{6}\Rightarrow C_s=\dfrac{6}{5}=1.2\,\mu\text{F}$.
+  $\dfrac{1}{C}=\dfrac{1}{2}+\dfrac{1}{3}=\dfrac{5}{6}\Rightarrow C=\dfrac{6}{5}=1.2\,\mu\text{F}$, smaller than either one.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
   A capacitor with $C=10\,\mu\text{F}$ is charged to $V=50\,\text{V}$. Find the energy stored.
 \begin{solutionbox}
-  $U=\tfrac12 CV^2=\tfrac12\cdot10\times10^{-6}\cdot2500=12.5\times10^{-3}=12.5\,\text{mJ}$.
+  $U=\tfrac12 CV^2=\tfrac12\cdot10\times10^{-6}\cdot2500=1.25\times10^{-2}\,\text{J}=12.5\,\text{mJ}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Gauss's Law \Core}
+\begin{KnowledgePoint}{Gauss's Law}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} The flux of $\vec E$ through a closed surface equals enclosed charge over $\varepsilon_0$; symmetry lets you get fields without integration.
+  \Idea Think of field lines as straws sticking out of a charge. Put any closed bag around it, and the number of straws poking through the bag depends only on the charge inside, not on the size or shape of the bag.
 
-  \textbf{Core formula:}
+  \begin{sketch}
+    \draw[body] (0,0) circle (0.42); \node at (0,0) {$Q$}; \draw[dashed] (0,0) circle (1.15);
+    \foreach \a in {0,45,...,315} \draw[->] (\a:0.45) -- (\a:1.6);
+    \draw[<-] (20:1.15) -- (2.4,0.75) node[right] {imaginary sphere of radius $r$, area $4\pi r^2$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \oint \vec E\cdot d\vec A=\frac{Q_{enc}}{\varepsilon_0}.
+  \left\{\begin{aligned}
+    &\oint \vec E\cdot d\vec A=\frac{Q_{\text{enc}}}{\varepsilon_0},\\
+    &\text{Outside a sphere: } E=\frac{kQ}{r^2},\quad \text{long line: } E=\frac{\lambda}{2\pi\varepsilon_0r},\quad \text{large sheet: } E=\frac{\sigma}{2\varepsilon_0}.
+  \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $Q_{enc}$ charge enclosed; $d\vec A$ outward area element; choose Gaussian surface aligned to symmetry.
+  \Vars $Q_{\text{enc}}$ total charge inside the closed surface; $d\vec A$ small patch of the surface, pointing outward; $\lambda$ charge per length; $\sigma$ charge per area.
 
-  
-
-  \textbf{Prerequisites \& scope:} Use for infinite planes/cylinders/spheres; for conductors, $E=0$ inside and charges reside on surfaces. Within uniform dielectrics/insulators with embedded charge, fields may exist inside the material (i.e., $E$ need not vanish). \textit{Under \Core: memorize the integral statement; derivations are not required.}
+  \Scope The law is always true, but it gives $E$ easily only for spheres, long cylinders and large flat sheets. The three results assume evenly spread charge.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Pick surfaces where $E$ is constant and parallel to $d\vec A$ over large patches (sphere/cylinder/plane).
-    \item For conductors in electrostatics, set $E_{\text{inside}}=0$ and use boundary conditions for surface charge; for dielectrics, prefer symmetry and superposition without advanced $\vec D$ formalism.
+    \item Choose a surface on which $E$ has the same size everywhere and points straight out, or runs along the surface and contributes nothing.
+    \item Inside the metal of a conductor at rest, $\vec E=0$ and any extra charge sits on the surface. Just outside, $E=\sigma/\varepsilon_0$.
+    \item Inside a hollow, evenly charged shell the field is zero. Inside an evenly charged solid ball it grows in proportion to $r$.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Choosing a Gaussian surface that doesn't match symmetry, forcing difficult integrals. Fix: reselect surface to exploit symmetry.
+    \item Concluding that $\vec E=0$ because $Q_{\text{enc}}=0$. The \emph{total} flux is zero, but charges outside can still make a field on the surface.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -127,10 +151,9 @@
 \begin{cheatproblem}
   Using Gauss's law, find $E(r)$ outside a uniformly charged sphere of radius $R$ and total charge $Q$.
   \begin{solutionbox}
-  Gaussian sphere: $E_r\cdot4\pi r^2=Q/\varepsilon_0$, so $\vec E(r)=\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}\hat{\mathbf r}$ for $r\ge R$. The magnitude uses $|Q|$.
+  Take a sphere of radius $r\ge R$. By symmetry the field is radial and has the same size all over it, so $E_r\cdot4\pi r^2=Q/\varepsilon_0$ and $E_r=\dfrac{Q}{4\pi\varepsilon_0 r^2}$. From outside, the ball looks like a point charge. If $Q<0$, then $E_r<0$ and the field points inward.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
-
 
 \UnitProblemLinks{electrostatics}

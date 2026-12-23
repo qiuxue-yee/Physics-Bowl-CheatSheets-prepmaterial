@@ -1,26 +1,44 @@
-\Unit[Newton's laws; common forces (weight, spring, friction, normal); free-body diagrams; non-uniform circular motion; variable force and impulse]{Newtonian Dynamics}
+\Unit[Newton's laws and free-body diagrams; friction and springs; pulleys; circular motion with changing speed; gravity and circular orbits; impulse {\Extension}]{Newtonian Dynamics}
 \label{unit:dynamics}
 
-\begin{KnowledgePoint}{Newton's Laws and Free-Body Diagrams \Core}
+\begin{KnowledgePoint}{Newton's Laws and Free-Body Diagrams}
   \KPFormulas
   \begin{formulabox}
-  In an inertial frame, the net external force on a body of constant mass determines its acceleration.
+  \Idea Things keep doing what they are doing unless a net push acts on them. A bigger net push changes the motion faster; more mass makes it change more slowly.
+
+  \begin{sketch}
+    \draw (0,0) -- (4,0) -- (4,2) -- cycle; \draw (0.8,0) arc (0:26.57:0.8); \node at (1.05,0.25) {$\theta$};
+    \begin{scope}[shift={(2.2,1.1)},rotate=26.57]
+      \draw[body] (-0.42,0) rectangle (0.42,0.56);
+      \draw[->,strong] (0,0.56) -- (0,1.55) node[left] {$N$};
+      \draw[->,strong] (0.42,0.28) -- (1.3,0.28) node[right] {$f$};
+    \end{scope}
+    \coordinate (C) at ($(2.2,1.1)+(116.57:0.28)$);
+    \draw[->,strong] (C) -- ++(0,-1.75) node[below] {$mg$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\sum \vec F=m\vec a\ \text{; action--reaction pairs on separate bodies}.
-  \end{aligned}\right.
+    \sum \vec F=m\vec a,\qquad \vec F_{A\text{ on }B}=-\vec F_{B\text{ on }A}.
   \]
-  Here $m$ is the body's mass, $\vec a$ its acceleration, and the sum contains forces acting on that body.
+
+  \Vars $m$ mass of the chosen body; $\vec a$ its acceleration; the sum contains only forces acting \emph{on} that body.
+
+  \Scope An inertial frame, meaning one that is not itself accelerating, and constant mass.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Split each body; sketch clean FBDs and project along convenient directions.
-    \item Don't place action--reaction pairs on the same drawing; they're on separate bodies and cancel only at the system level.
-    \item Use radial/tangential axes for curves or inclined axes on ramps; use friction direction as unknown and solve for its sign.
-    \item For connected bodies, derive the displacement and acceleration constraints from constant string length; an ideal massless string has uniform tension.
-    \item In non-inertial frames (elevators, speeding cars), add $-m\,\vec a_{\text{frame}}$ only if you change frames explicitly.
+    \item Draw one body at a time with every force on it: gravity, plus one force for each thing touching it.
+    \item On a ramp, tilt the axes. Gravity splits into $mg\sin\theta$ down the slope and $mg\cos\theta$ into the slope.
+    \item At rest or at constant velocity, the forces balance: $\sum\vec F=0$.
+    \item In an elevator with upward acceleration $a$, the scale reads $N=m(g+a)$. Use $a<0$ when the acceleration is downward.
+  \end{itemize}
+  \Mistakes
+  \begin{itemize}[leftmargin=*]
+    \item Cancelling an action--reaction pair on one diagram. The two forces act on different bodies.
+    \item Writing $N=mg$ by habit. It is true only when nothing else has a vertical part and there is no vertical acceleration.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -34,30 +52,48 @@
 \begin{cheatproblem}
   A $2\,\text{kg}$ block hangs from a string. Find the tension in the string when the block is at rest.
 \begin{solutionbox}
-  $\sum F_y=0\Rightarrow T-mg=0\Rightarrow T=2\cdot9.8=19.6\,\text{N}$.
+  $\sum F_y=0\Rightarrow F_T-mg=0\Rightarrow F_T=2\cdot9.8=19.6\,\text{N}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Friction and Springs \Core}
+\begin{KnowledgePoint}{Friction and Springs}
   \KPFormulas
   \begin{formulabox}
-  Static friction adjusts to prevent slipping up to its limiting value; kinetic friction opposes sliding. An ideal spring's force points toward equilibrium.
+  \Idea Push a heavy sofa gently and nothing happens: static friction pushes back exactly as hard as you do. It can do this only up to a limit. Past the limit the sofa slides, and the friction is usually a little smaller.
+
+  \begin{sketch}
+    \draw[->] (0,0) -- (4.6,0) node[right] {push};
+    \draw[->] (0,0) -- (0,2) node[left] {friction};
+    \draw[strong] (0,0) -- (1.9,1.35); \draw[strong] (1.9,1) -- (4.2,1);
+    \draw[faint,dashed] (1.9,0) -- (1.9,1.35); \draw[faint,dashed] (0,1.35) -- (1.9,1.35);
+    \node[left] at (0,1.3) {$\mu_sN$}; \node[above] at (3.2,1) {sliding: $\mu_kN$};
+    \node at (1.35,0.25) {at rest};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\text{Friction: } f_s\le \mu_s N\ \text{(variable up to max)},\quad f_k=\mu_k N,\\
-    &\text{Spring force: } F=-kx\ \text{(Hooke) within elastic limit}.
+    &f_s\le \mu_s N\ (\text{not sliding}),\qquad f_k=\mu_k N\ (\text{sliding}),\\
+    &F_{\text{spring}}=-kx,\qquad \text{springs in parallel: }k=\sum k_i,\quad \text{in series: }\frac1k=\sum\frac1{k_i}.
   \end{aligned}\right.
   \]
-  $N$ is the normal force, $\mu_s,\mu_k$ are friction coefficients, $k$ is the spring constant and $x$ is signed displacement from equilibrium.
+
+  \Vars $N$ normal force; $\mu_s,\mu_k$ friction coefficients; $k$ spring constant (a stiffer spring has a larger $k$); $x$ stretch or compression, measured from the natural length.
+
+  \Scope Dry surfaces; ideal springs within their elastic limit. The minus sign says that the spring pulls back toward its natural length.
   \end{formulabox}
 
   \KPHeuristics
 \begin{heuristicsbox}
 \begin{itemize}[leftmargin=*]
-  \item Assume the direction of static friction to be unknown; solve and interpret its sign from the solution.
-  \item Apply $f_s\le \mu_s N$; on the verge of sliding, take $f_{s,\max}=\mu_s N$. For steady sliding, use $f_k=\mu_k N$.
-  \item For springs in series, use $k_{\text{eq}}$: in series $\tfrac{1}{k_{\text{eq}}}=\sum \tfrac{1}{k_i}$, in parallel $k_{\text{eq}}=\sum k_i$.
+  \item To test whether something slides, find the friction needed to hold it and compare that with $\mu_sN$.
+  \item If you cannot tell which way static friction points, guess. A negative answer means the other way.
+  \item A block on a ramp starts to slide when $\tan\theta=\mu_s$, whatever its mass.
+\end{itemize}
+\Mistake
+\begin{itemize}[leftmargin=*]
+  \item Setting $f_s=\mu_sN$ every time. That is the maximum; it applies only when the block is about to slip.
 \end{itemize}
 \end{heuristicsbox}
 
@@ -65,44 +101,178 @@
 \begin{cheatproblem}
   A $3\,\text{kg}$ block on a horizontal surface has $\mu_k=0.2$. Find the kinetic friction force when the block slides.
 \begin{solutionbox}
-  $N=mg=3\cdot9.8=29.4\,\text{N}$. $f_k=\mu_k N=0.2\cdot29.4=5.88\,\text{N}$.
+  $N=mg=3\cdot9.8=29.4\,\text{N}$. $f_k=\mu_k N=0.2\cdot29.4=5.88\,\text{N}$, opposite to the sliding.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
   A spring with constant $k=200\,\text{N/m}$ is compressed by $x=0.1\,\text{m}$. Find the restoring force.
 \begin{solutionbox}
-  The restoring force has magnitude $k|x|=200\cdot0.1=20\,\text{N}$ and points opposite to the compression.
+  The force has magnitude $k|x|=200\cdot0.1=20\,\text{N}$ and points opposite to the compression.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Non-uniform Circular Motion \Core}
+\begin{KnowledgePoint}{Pulleys and Connected Bodies}
   \KPFormulas
   \begin{formulabox}
-  For a path of instantaneous radius $r$, choose the radial positive direction toward the center. The tangential component changes speed.
+  \Idea A light rope pulls equally hard at every point along it. A fixed pulley only turns the pull around a corner. A movable pulley hangs from two pieces of the same rope, so each piece carries half the load, and you pay for it by pulling twice as much rope.
+
+  \begin{sketch}
+    % fixed pulley, two masses
+    \draw[faint] (-1,2.7) -- (1,2.7); \draw (0,2.7) -- (0,2.2);
+    \draw[body] (0,2.2) circle (0.4); \fill (0,2.2) circle (1pt);
+    \draw (-0.4,2.2) -- (-0.4,1.35); \draw (0.4,2.2) -- (0.4,0.85);
+    \draw[body] (-0.65,0.9) rectangle (-0.15,1.35); \node at (-0.4,1.125) {$m_2$};
+    \draw[body] (0.1,0.25) rectangle (0.7,0.85); \node at (0.4,0.55) {$m_1$};
+    \draw[->] (1,0.95) -- (1,0.3) node[right] {$a$}; \draw[->] (-0.95,0.7) -- (-0.95,1.35) node[left] {$a$};
+    \node at (0,-0.35) {fixed pulley};
+    % movable pulley
+    \begin{scope}[shift={(5,0)}]
+      \draw[faint] (-1,2.7) -- (0.1,2.7);
+      \draw[body] (0,1.35) circle (0.4); \fill (0,1.35) circle (1pt);
+      \draw (-0.4,1.35) -- (-0.4,2.7); \draw[->] (0.4,1.35) -- (0.4,2.45) node[right] {$F=W/2$};
+      \draw (0,1.35) -- (0,0.75); \draw[body] (-0.35,0.25) rectangle (0.35,0.75); \node at (0,0.5) {$W$};
+      \node at (0,-0.35) {movable pulley, load at rest};
+    \end{scope}
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\text{Radial: } \sum F_r=m v^2/r\ ;\ \text{tangential: } \sum F_t=m a_t.
+    &\text{Two hanging masses, fixed pulley: } a=\frac{m_1-m_2}{m_1+m_2}\,g,\quad F_T=\frac{2m_1m_2}{m_1+m_2}\,g,\\
+    &\text{Load held by }n\text{ rope pieces: } F=\frac{W}{n},\quad d_{\text{pull}}=n\,d_{\text{load}}.
   \end{aligned}\right.
   \]
+
+  \Vars $F_T$ rope tension; $W$ load; $F$ pull needed; $n$ number of rope pieces that support the load, also called the ideal mechanical advantage.
+
+  \Scope Light rope that does not stretch; light pulleys without friction; the second line is for a load that moves at constant speed or not at all. If the pulley has mass, the two sides have different tensions and you need $\sum\tau=I\alpha$ from Unit 5.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
-  Split radial and tangential components explicitly; centripetal is net radial.
+  \begin{itemize}[leftmargin=*]
+    \item Count $n$ by cutting the drawing just above the moving pulley: how many rope pieces hold up the part that moves?
+    \item For the acceleration, treat the whole train as one body: (net pull along the rope) $=$ (total mass) $\times a$. Then look at one mass alone to get the tension.
+    \item Get the link between accelerations from the fixed rope length. A mass on a movable pulley moves half as far as the free end of the rope.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Setting the tension equal to the hanging weight. That is right only when the mass does not accelerate.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  Masses of $3.0\,\text{kg}$ and $2.0\,\text{kg}$ hang on a light rope over a light, frictionless fixed pulley. Find the acceleration and the tension.
+\begin{solutionbox}
+  Whole system: the net pull is $(3.0-2.0)\cdot9.8=9.8\,\text{N}$ and it moves $5.0\,\text{kg}$, so $a=1.96\,\text{m/s}^2$. The $2.0\,\text{kg}$ mass rises: $F_T-19.6=2.0\cdot1.96$, so $F_T\approx23.5\,\text{N}$. This lies between the two weights, $19.6\,\text{N}$ and $29.4\,\text{N}$, as it must.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  A $200\,\text{N}$ crate hangs from one light movable pulley. What pull raises it at constant speed, and how much rope must you pull to raise it $1.5\,\text{m}$?
+\begin{solutionbox}
+  Two rope pieces hold the crate, so $F=200/2=100\,\text{N}$ and the rope pulled is $2\cdot1.5=3.0\,\text{m}$. Check with energy: $100\cdot3.0=200\cdot1.5=300\,\text{J}$. A pulley saves force, never work.
+\end{solutionbox}
+\end{cheatproblem}
+\end{KnowledgePoint}
+
+\begin{KnowledgePoint}{Non-uniform Circular Motion}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea On a roller-coaster loop two things happen at once. Forces toward the center bend the path. Forces along the track change the speed. Treat them as two separate problems.
+
+  \begin{sketch}
+    \draw (0,0) circle (1.3); \fill (0,0) circle (1pt);
+    \coordinate (P) at (0:1.3); \fill (P) circle (2pt);
+    \draw[->,strong] (P) -- (0.3,0); \node[above] at (0.65,0) {$\sum F_r$};
+    \draw[->,strong] (P) -- (1.3,-1); \node[right] at (1.3,-0.85) {$\sum F_t$};
+    \draw[->] (P) -- (1.3,1.15) node[right] {$\vec v$};
+  \end{sketch}
+
+  \Formulas
+  \[
+    \text{Toward the center: } \sum F_r=\frac{m v^2}{r},\qquad \text{along the path: } \sum F_t=m a_t .
+  \]
+
+  \Vars $r$ radius of the path at that point; $v$ speed at that instant; $a_t=dv/dt$ rate at which the speed changes.
+
+  \Scope Take ``toward the center'' as positive for the first equation. The two equations hold at every instant.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Speed usually comes from energy conservation, and force then comes from $\sum F_r=mv^2/r$.
+    \item On a flat curve, friction supplies the inward force, so $v_{\max}=\sqrt{\mu_sgr}$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Finding the net force from $mv^2/r$ alone while the speed is changing. That is only the inward part; the tangential part still has to be added as a vector.
+  \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
 \begin{cheatproblem}
   A car of mass $m$ rounds a curve of radius $r=50\,\text{m}$ at $v=20\,\text{m/s}$. Find the required centripetal force.
 \begin{solutionbox}
-  $F_c=\dfrac{mv^2}{r}=m\dfrac{400}{50}=8m\,\text{N}$.
+  $F_c=\dfrac{mv^2}{r}=m\dfrac{400}{50}=8m$, in newtons when $m$ is in kilograms, pointing toward the center of the curve.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A ball on a string swings in a vertical circle of radius $r$. At the top, the tension is $T$ and speed is $v$. Write the centripetal force equation.
+  A ball on a string swings in a vertical circle of radius $r$. At the top, the tension is $F_T$ and the speed is $v$. Write the centripetal force equation.
 \begin{solutionbox}
-  At the top, $T+mg=\dfrac{mv^2}{r}$ (both point inward).
+  At the top both forces point down, which is inward: $F_T+mg=\dfrac{mv^2}{r}$.
+\end{solutionbox}
+\end{cheatproblem}
+\end{KnowledgePoint}
+
+\begin{KnowledgePoint}{Gravity and Circular Orbits}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea A satellite is falling all the time. It moves sideways so fast that the ground curves away beneath it as quickly as it falls. Gravity is the only force, and it does nothing but turn the path.
+
+  \begin{sketch}
+    \draw[body] (0,0) circle (0.55); \node at (0,0) {$M$};
+    \draw (0,0) circle (1.35);
+    \coordinate (S) at (50:1.35); \fill (S) circle (2pt); \node[right] at ($(S)+(0.05,0.05)$) {$m$};
+    \draw[->,strong] (S) -- (50:0.8); \draw[->] (S) -- ++(140:0.95) node[left] {$\vec v$};
+    \draw[faint] (0,0) -- (-28:1.35); \node at (-50:0.95) {$r$};
+  \end{sketch}
+
+  \Formulas
+  \[
+  \left\{\begin{aligned}
+    &F=\frac{GMm}{r^2},\quad g(r)=\frac{GM}{r^2},\\
+    &\text{Circular orbit: } \frac{GMm}{r^2}=\frac{mv^2}{r}\ \Rightarrow\ v=\sqrt{\frac{GM}{r}},\quad T^2=\frac{4\pi^2}{GM}\,r^3.
+  \end{aligned}\right.
+  \]
+
+  \Vars $M$ mass of the central body; $m$ mass of the satellite, which cancels; $r$ distance from the \emph{center} of $M$; $T$ period.
+
+  \Scope Spherical bodies with $m\ll M$ and no air drag. For an ellipse, replace $r^3$ by $a^3$, where $a$ is half the long axis. The speed then varies: fastest at the closest point, slowest at the farthest (see angular momentum in Unit 5).
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Use ratios. Four times the radius means half the speed and $4^{3/2}=8$ times the period.
+    \item If $G$ and $M$ are not given, use the surface value: $GM=gR^2$ for a planet of radius $R$.
+    \item Astronauts float because they and the station fall together, not because gravity is gone. At $400\,\text{km}$ up, $g$ is still about $8.7\,\text{m/s}^2$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Using the height above the ground for $r$. Fix: $r=R+h$.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  A satellite circles the Earth at height $h=400\,\text{km}$. Take $R=6.37\times10^6\,\text{m}$ and $g=9.8\,\text{m/s}^2$ at the surface. Find its speed and period.
+\begin{solutionbox}
+  $r=R+h=6.77\times10^6\,\text{m}$ and $GM=gR^2=9.8\,(6.37\times10^6)^2=3.98\times10^{14}\,\text{m}^3/\text{s}^2$.
+
+  $v=\sqrt{GM/r}=7.66\times10^3\,\text{m/s}$ and $T=2\pi r/v=5.55\times10^3\,\text{s}$, about $92$ minutes.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
@@ -110,17 +280,38 @@
 \begin{KnowledgePoint}{Impulse and Variable Forces \Extension}
   \KPFormulas
 \begin{formulabox}
-  Impulse is the net force integrated over a time interval; it equals the change in momentum.
+  \Idea A small push for a long time can do the same job as a hard kick for an instant. What counts is force multiplied by time, the area under the force--time graph.
+
+  \begin{sketch}
+    \fill[black!10] plot[domain=0:1,samples=40] (\x+0.4,{1.75*sin(180*\x)}) -- cycle;
+    \fill[black!10] (2.2,0) rectangle (4.2,0.557);
+    \draw[->] (0,0) -- (4.7,0) node[right] {$t$}; \draw[->] (0,0) -- (0,2.05) node[left] {$F$};
+    \draw[strong] plot[domain=0:1,samples=40] (\x+0.4,{1.75*sin(180*\x)});
+    \draw[strong] (2.2,0) -- (2.2,0.557) -- (4.2,0.557) -- (4.2,0);
+    \node[anchor=west] at (1.2,1.6) {kick}; \node[anchor=south west] at (2.1,0.557) {gentle push, same area};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\text{Impulse: } \vec J=\int \vec F\,dt=\Delta \vec p.
-  \end{aligned}\right.
+    \vec J=\int \vec F_{\text{net}}\,dt=\vec F_{\text{avg}}\,\Delta t=\Delta \vec p.
   \]
+
+  \Vars $\vec J$ impulse; $\vec F_{\text{net}}$ net force; $\vec p=m\vec v$ momentum; $\Delta t$ how long the force acts.
+
+  \Scope If you use the impulse of only one force, it equals $\Delta\vec p$ only when the other forces cancel or are negligible during that time.
 \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
-  Extrapolate force-time profiles for varying forces; examine external impulses for system imparted momentum changes.
+  \begin{itemize}[leftmargin=*]
+    \item If the force varies, sketch $F$ against $t$ and find the area.
+    \item Airbags and bent knees make $\Delta t$ longer, so the same $\Delta p$ needs a smaller force.
+    \item For a steady stream of water or sand, $F=(\text{mass per second})\times\Delta v$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Losing the sign in a bounce. A ball arriving at $v$ and leaving at $v$ the other way has $|\Delta p|=2mv$, not $0$.
+  \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
@@ -131,9 +322,9 @@
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A particle's momentum changes from $\vec p_i=(5,0)\,\text{kg·m/s}$ to $\vec p_f=(5,10)\,\text{kg·m/s}$ in $2\,\text{s}$. Find the average force.
+  A particle's momentum changes from $\vec p_i=(5,0)\,\text{kg}\cdot\text{m/s}$ to $\vec p_f=(5,10)\,\text{kg}\cdot\text{m/s}$ in $2\,\text{s}$. Find the average force.
 \begin{solutionbox}
-  $\vec J=\Delta\vec p=(0,10)\,\text{kg·m/s}$. $\vec F_{\text{avg}}=\dfrac{\vec J}{\Delta t}=(0,5)\,\text{N}$.
+  $\vec J=\Delta\vec p=(0,10)\,\text{kg}\cdot\text{m/s}$, so $\vec F_{\text{avg}}=\dfrac{\vec J}{\Delta t}=(0,5)\,\text{N}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}

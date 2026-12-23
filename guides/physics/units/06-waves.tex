@@ -1,36 +1,44 @@
-\Unit[SHM; pendulum (small-angle); wave speed $v=f\lambda$; superposition/standing waves; sound and Doppler; SHM ODE]{Oscillations \& Waves}
+\Unit[Simple harmonic motion; springs and pendulums; traveling waves; standing waves on strings and in pipes; Doppler effect; damped and driven oscillations {\Extension}]{Oscillations \& Waves}
 \label{unit:waves}
 
-\begin{KnowledgePoint}{Simple Harmonic Motion \Core}
+\begin{KnowledgePoint}{Simple Harmonic Motion}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} SHM occurs when acceleration is proportional to and opposite to displacement; solutions are sinusoidal with constant amplitude (no damping).
+  \Idea Pull a spring twice as far and it pulls back twice as hard. A bigger swing has farther to go but goes faster, and the two effects cancel exactly. That is why the period does not depend on the size of the swing.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[->] (0,0) -- (6.4,0) node[right] {$t$}; \draw[->] (0,-1.15) -- (0,1.6) node[left] {$x$};
+    \draw[strong] plot[domain=0:6,samples=90] (\x,{0.9*cos(90*\x)});
+    \draw[faint,dashed] (0,0.9) -- (6,0.9) (0,-0.9) -- (6,-0.9);
+    \node[left] at (0,0.85) {$A$}; \node[left] at (0,-0.9) {$-A$};
+    \draw[<->] (0,1.08) -- (4,1.08); \node[above] at (2,1.08) {$T$};
+    \fill (1,0) circle (1.6pt) node[above right] {fastest}; \fill (2,-0.9) circle (1.6pt); \node[below] at (2,-0.93) {stops, turns};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
     &x=A\cos(\omega t+\phi),\quad v=-A\omega\sin(\omega t+\phi),\quad a=-\omega^2 x,\\
-    &T=\frac{2\pi}{\omega},\quad \omega=\sqrt{\frac{k}{m}}\ (\text{mass--spring}),\quad T_{\text{pend}}\approx2\pi\sqrt{\frac{\ell}{g}}\ (\text{small angle}).
+    &v_{\max}=A\omega,\quad a_{\max}=A\omega^2,\quad E=\tfrac12kA^2=\tfrac12mv^2+\tfrac12kx^2,\\
+    &T=\frac{2\pi}{\omega},\quad T_{\text{spring}}=2\pi\sqrt{\frac mk},\quad T_{\text{pendulum}}\approx2\pi\sqrt{\frac{\ell}{g}}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $A$ amplitude; $\omega$ angular frequency; $\phi$ phase; $k$ spring constant; $\ell$ pendulum length.
+  \Vars $A$ amplitude; $\omega$ angular frequency; $\phi$ phase, set by how the motion starts; $k$ spring constant; $\ell$ pendulum length to the center of the bob.
 
-  
-
-  \textbf{Prerequisites \& scope:} No damping/driving; small-angle approximation for pendulum.
+  \Scope No friction. The spring must obey $F=-kx$. The pendulum formula is for small swings: it is good to $0.2\%$ at $10^\circ$ and to $1\%$ at $23^\circ$. The true period is always longer, by a factor of about $1+\theta_0^2/16$ with $\theta_0$ in radians.
   \end{formulabox}
 
   \KPHeuristics
 \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Use energy partition $K+U=\tfrac12kA^2$ to find speeds at positions; use phase to compute time fractions.
-    \item For compound oscillators, reduce to effective $k_{\text{eff}}$ or $\ell_{\text{eff}}$ before applying SHM formulas.
-    \item Small-angle pendulum: check $\theta_{\max}\lesssim 10^\circ$ for $T\approx2\pi\sqrt{\ell/g}$ to be within a percent; otherwise expect longer $T$. First-order correction (radians; \Extension result, memorize only): $\displaystyle T\approx 2\pi\sqrt{\ell/g}\,\big(1+\tfrac{\theta_0^2}{16}\big)$.
+    \item Use energy to find the speed at a position, and the cosine to find a time.
+    \item A hanging spring has the same period as a horizontal one. Gravity only moves the middle point.
+    \item One full cycle covers a distance $4A$, so the average speed is $4A/T=\tfrac{2}{\pi}v_{\max}$.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using pendulum period formula at large angles. Fix: restrict to small angles or use elliptic corrections.
+    \item Assuming constant speed, for example that $x=0$ to $x=A/2$ takes half of the quarter period. It takes only one third, because the mass is fastest in the middle.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -38,40 +46,48 @@
   \begin{cheatproblem}
   A mass on a spring follows SHM with amplitude $A$ and period $T$. What fraction of the period is spent with $|x|>\tfrac{A}{2}$?
   \begin{solutionbox}
-  Let $x(t)=A\cos(\omega t)$. The condition $|x(t)|>A/2$ is equivalent to $|\cos(\omega t)|>1/2$. It is simpler to calculate the fraction of time for the complementary condition, $|x(t)|\le A/2$, which corresponds to $|\cos(\omega t)|\le 1/2$.
-  In one full cycle $\theta=\omega t \in [0, 2\pi)$, this holds for $\theta \in [\pi/3, 2\pi/3]$ and $\theta \in [4\pi/3, 5\pi/3]$. The total angular duration is $(\frac{2\pi}{3}-\frac{\pi}{3}) + (\frac{5\pi}{3}-\frac{4\pi}{3}) = \frac{\pi}{3}+\frac{\pi}{3}=\frac{2\pi}{3}$.
-  The fraction of the period for this condition is $\frac{2\pi/3}{2\pi}=\frac{1}{3}$.
-  Therefore, the fraction of the period spent with $|x|>A/2$ is $1 - 1/3 = 2/3$.
+  Let $x=A\cos\theta$ with $\theta=\omega t$. We need $|\cos\theta|>\tfrac12$. In one cycle the opposite condition $|\cos\theta|\le\tfrac12$ holds for $\theta$ from $\pi/3$ to $2\pi/3$ and from $4\pi/3$ to $5\pi/3$. That is $2\pi/3$ out of $2\pi$, or $1/3$.
+
+  So the mass spends $1-\tfrac13=\tfrac23$ of the period in the outer half, where it moves slowly.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Waves (Traveling) \Core}
+\begin{KnowledgePoint}{Waves (Traveling)}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Traveling waves follow $v=f\lambda$; boundary conditions set standing-wave modes; source/observer motion shifts frequency (Doppler).
+  \Idea In a stadium wave the pattern races around, but every person just stands up and sits down. A wave carries energy, not material. In the time one crest takes to repeat, the pattern moves forward by one wavelength.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[->] (0,0) -- (6.2,0) node[right] {$x$};
+    \draw[strong] plot[domain=0:5.6,samples=90] (\x,{0.55*cos(144*\x)});
+    \draw[<->] (0,0.75) -- (2.5,0.75); \node[above] at (1.25,0.75) {$\lambda$};
+    \draw[->] (3.6,0.9) -- (4.7,0.9) node[right] {$v$}; \fill (3.125,0) circle (1.6pt);
+    \draw[<->] (3.125,-0.42) -- (3.125,0.42); \node[below] at (3.2,-0.55) {each point only moves up and down};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &v=f\lambda,\ \ y(x,t)=A\cos(kx-\omega t+\phi),\ k=\tfrac{2\pi}{\lambda},\ \omega=2\pi f.\\
+    &v=f\lambda=\frac{\lambda}{T},\qquad v_{\text{string}}=\sqrt{\frac{F_T}{\mu}},\\
+    &y(x,t)=A\cos(kx-\omega t+\phi),\quad k=\frac{2\pi}{\lambda},\quad \omega=2\pi f.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $v$ wave speed in medium; $L$ length; $v_o$ observer speed; $v_s$ source speed.
+  \Vars $v$ wave speed; $f$ frequency; $\lambda$ wavelength; $k$ wave number (not a spring constant); $F_T$ string tension; $\mu$ mass per unit length of the string.
 
-  \textbf{Prerequisites \& scope:} Linear superposition; small amplitudes; Doppler formula assumes $v_o,v_s\ll v$ (nonrelativistic).
+  \Scope Small waves in a uniform medium. Where two waves meet, their displacements add; this is superposition. Written as $kx-\omega t$, the wave moves toward $+x$.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Draw mode shapes to match node/antinode boundary conditions before writing $f_n$.
-    \item Use a sign diagram for Doppler to avoid sign errors; approaching increases frequency. For the formula given, this means observer towards source ($+v_o$, numerator) and source towards observer ($-v_s$, denominator). For receding, reverse these signs.
+    \item The source sets $f$ and the medium sets $v$. When a wave enters a new medium, $f$ stays the same and $\lambda$ changes.
+    \item Two close frequencies played together throb $|f_1-f_2|$ times per second. These are beats.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using $v$ of sound/light incorrectly across media. Fix: use the correct medium speed for $v=f\lambda$.
+    \item Thinking that shaking faster makes the wave travel faster. It only makes $\lambda$ shorter.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -84,21 +100,53 @@
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Standing Waves (Strings/Pipes) \Core}
+\begin{KnowledgePoint}{Standing Waves (Strings/Pipes)}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Boundaries reflect waves; interference of forward and backward waves creates nodes and antinodes with discrete mode frequencies set by geometry and boundary conditions.
-  \textbf{Core formulas:}
+  \Idea A guitar string is tied down at both ends, so only wiggles that are still at both ends survive: one hump, two humps, three humps. Each fits a whole number of half wavelengths into the string. That is why a string plays certain notes and not others.
+
+  \begin{sketch}
+    \foreach \n/\s in {1/0,2/1.05,3/2.1} {
+      \begin{scope}[shift={(0,-\s)}]
+        \draw[strong] plot[domain=0:3,samples=60] (\x,{0.33*sin(60*\n*\x)});
+        \draw[faint] plot[domain=0:3,samples=60] (\x,{-0.33*sin(60*\n*\x)});
+        \fill (0,0) circle (1.3pt) (3,0) circle (1.3pt); \node[left] at (-0.1,0) {$n=\n$};
+      \end{scope}}
+    \node at (1.5,-2.75) {string, or fixed ends};
+    \foreach \m/\s in {1/0,3/1.05,5/2.1} {
+      \begin{scope}[shift={(5.4,-\s)}]
+        \draw (3,-0.38) -- (0,-0.38) -- (0,0.38) -- (3,0.38);
+        \draw[strong] plot[domain=0:3,samples=60] (\x,{0.33*sin(30*\m*\x)});
+        \draw[faint] plot[domain=0:3,samples=60] (\x,{-0.33*sin(30*\m*\x)});
+        \node[right] at (3.05,0) {$f_\m$};
+      \end{scope}}
+    \node at (6.9,-2.75) {pipe closed at the left end};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\text{String fixed ends: } f_n=\frac{nv}{2L},\ n=1,2,\dots\\
-    &\text{Open/closed pipe: }\begin{cases}
-      f_n=\dfrac{nv}{2L}, & n=1,2,3,\dots\ (\text{both ends open}),\\
-      f_n=\dfrac{(2n-1)v}{4L}, & n=1,2,3,\dots\ (\text{one end closed}).
-    \end{cases}
+    &\text{String fixed at both ends, or pipe open at both ends: } f_n=\frac{nv}{2L},\quad n=1,2,3,\dots\\
+    &\text{Pipe closed at one end: } f_n=\frac{nv}{4L},\quad n=1,3,5,\dots\ (\text{odd only}).
   \end{aligned}\right.
   \]
+
+  \Vars $L$ length of the string or pipe; $v$ wave speed on the string or in the air; $f_1$ the fundamental, the lowest note.
+
+  \Scope Ideal ends. A real open pipe acts slightly longer than $L$. The pipe curves show air \emph{displacement}: none at the closed end, most at the open end.
   \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Draw the humps first and read off how many quarter wavelengths fit in $L$. Then $f=v/\lambda$.
+    \item For a tube closed at one end, neighboring resonance lengths at the same $f$ differ by $\lambda/2$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Using all $n$ for a pipe closed at one end. Only odd multiples of $v/(4L)$ fit.
+  \end{itemize}
+  \end{heuristicsbox}
 
   \KPProblems
   \begin{cheatproblem}
@@ -109,55 +157,86 @@
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Doppler Effect (Fixed Medium) \Core}
+\begin{KnowledgePoint}{Doppler Effect}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Relative motion between source and observer shifts the detected frequency: approaching raises $f'$ and receding lowers it; the medium is stationary.
-  \textbf{Core formula:}
+  \Idea An ambulance chases its own sound waves, so the crests ahead of it are squeezed together and those behind are stretched out. Ahead you hear a higher note, behind a lower one.
+
+  \begin{sketch}
+    \foreach \i in {1,2,3,4} \draw[black!70] ({-0.2*\i},0) circle ({0.4*\i});
+    \fill (0,0) circle (1.8pt); \draw[->,strong] (0,0) -- (1.3,0) node[right] {$v_s$};
+    \node[anchor=west] at (1.9,0) {ahead: short $\lambda$, high $f'$}; \node[anchor=east] at (-2.6,0) {behind: long $\lambda$, low $f'$};
+  \end{sketch}
+
+  \Formulas
   \[
-    f'=\frac{v\pm v_o}{v\mp v_s}\,f\ (\text{approach uses top signs}).
-  \]
-  \textbf{Variable definitions:} $v$ wave speed; $v_o$ observer speed; $v_s$ source speed.
-  \end{formulabox}
-
-  \KPProblems
-  \begin{cheatproblem}
-  An acoustic source emits $f=440\,\text{Hz}$ in air with $v=340\,\text{m/s}$. The observer moves toward the source at $v_o=10\,\text{m/s}$ while the source moves toward the observer at $v_s=20\,\text{m/s}$. Find the observed frequency.
-  \begin{solutionbox}
-  $f'=\dfrac{v+v_o}{v-v_s}\,f=\dfrac{350}{320}\cdot 440\approx 481\,\text{Hz}$.
-  \end{solutionbox}
-  \end{cheatproblem}
-\end{KnowledgePoint}
-
-\begin{KnowledgePoint}{SHM ODE and Driven Forms \Extension}
-  \KPFormulas
-  \begin{formulabox}
-  \textbf{Concept explanation:} The homogeneous SHM ODE has sinusoidal solutions; with driving and damping, the steady-state response depends on drive frequency and damping ratio.
-
-  \textbf{Core formulas:}
-  \[
-  \left\{\begin{aligned}
-    &x''+\omega_0^2 x=0 \Rightarrow x(t)=C\cos\omega_0 t+D\sin\omega_0 t,\\
-    &\text{Damped: } x''+2\zeta\omega_0 x'+\omega_0^2 x=0,\ \text{under/critical/over-damped by }\zeta,\\
-      &\text{Driven: } x''+2\zeta\omega_0 x'+\omega_0^2 x=\frac{F_0}{m}\cos\omega t,\\
-      &\Rightarrow\ \text{amplitude peaks near }\omega\approx\omega_0,\\
-      &\text{for small damping }\omega_{\text{peak}}\approx\omega_0\sqrt{1-2\zeta^2}\ (\zeta\ll1).
-  \end{aligned}\right.
+    f'=\frac{v\pm v_o}{v\mp v_s}\,f\qquad(\text{upper signs: moving toward each other; lower signs: moving apart}).
   \]
 
-  \textbf{Variable definitions:} $\omega_0$ natural frequency; $\zeta$ damping ratio; $F_0$ drive amplitude.
+  \Vars $v$ speed of sound in the air; $v_o$ observer's speed and $v_s$ source's speed, both measured relative to the air; $f'$ frequency heard.
 
-  \textbf{Prerequisites \& scope:} Linear oscillator model; small oscillations; steady-state assumes transients have decayed.
+  \Scope Motion along the line joining the two, and $v_s<v$. An observer moving away must also have $v_o<v$, or the sound never catches up. The formula is exact for sound; the speeds do \emph{not} need to be small. Light needs a different formula.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Identify regime via $\zeta$; near resonance, estimate amplification and phase shift.
+    \item Choose the sign for each speed separately by asking: does this motion raise the pitch? The observer goes in the numerator, the source in the denominator.
+    \item For an echo from a moving wall, do it twice: the wall is first the observer, then the source.
+    \item If the direction of motion is at an angle, use only the part of the velocity along the line of sight.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Confusing natural and driving frequencies. Fix: keep $\omega_0$ (system) distinct from $\omega$ (drive).
+    \item Thinking that the pitch keeps rising as a steady siren comes straight at you. The pitch is high but constant; only the loudness grows.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+  \begin{cheatproblem}
+  An acoustic source emits $f=440\,\text{Hz}$ in air with $v=340\,\text{m/s}$. The observer moves toward the source at $v_o=10\,\text{m/s}$ while the source moves toward the observer at $v_s=20\,\text{m/s}$. Find the observed frequency.
+  \begin{solutionbox}
+  Both motions raise the pitch: $f'=\dfrac{v+v_o}{v-v_s}\,f=\dfrac{350}{320}\cdot 440\approx 481\,\text{Hz}$.
+  \end{solutionbox}
+  \end{cheatproblem}
+\end{KnowledgePoint}
+
+\begin{KnowledgePoint}{Damped and Driven Oscillations \Extension}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea Push a child on a swing in time with the swing, and small pushes add up to a big motion. Push at the wrong rhythm and little happens. This is resonance. Friction limits how big the motion gets.
+
+  \begin{sketch}
+    \draw[->] (0,0) -- (5,0) node[right] {$\omega$}; \draw[->] (0,0) -- (0,2.2) node[left] {amplitude};
+    \draw[strong] plot[domain=0:4.6,samples=140] (\x,{0.36/sqrt((1-(\x/2)^2)^2+(2*0.1*\x/2)^2)});
+    \draw plot[domain=0:4.6,samples=100] (\x,{0.36/sqrt((1-(\x/2)^2)^2+(2*0.3*\x/2)^2)});
+    \draw[faint,dashed] (2,0) -- (2,2.05); \node[below] at (2,0) {$\omega_0$};
+    \node[anchor=west] at (2.25,1.55) {$\zeta=0.1$}; \draw[faint] (2.02,0.62) -- (3.1,0.95); \node[anchor=west] at (3.05,1) {$\zeta=0.3$};
+  \end{sketch}
+
+  \Formulas
+  \[
+  \left\{\begin{aligned}
+    &\text{Free: } x''+\omega_0^2 x=0\ \Rightarrow\ x=C\cos\omega_0 t+D\sin\omega_0 t,\\
+    &\text{Damped: } x''+2\zeta\omega_0 x'+\omega_0^2 x=0,\quad \text{oscillates if }\zeta<1,\\
+    &\text{Driven: } x''+2\zeta\omega_0 x'+\omega_0^2 x=\frac{F_0}{m}\cos\omega t,\\
+    &\hphantom{\text{Driven: }}\text{amplitude }=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(2\zeta\omega_0\omega)^2}},\quad \omega_{\text{peak}}=\omega_0\sqrt{1-2\zeta^2}.
+  \end{aligned}\right.
+  \]
+
+  \Vars $\omega_0$ natural frequency, set by the system; $\omega$ driving frequency, set by you; $\zeta$ damping ratio (at $\zeta=1$ the motion dies out fastest without oscillating, called critical damping); $F_0$ size of the driving force.
+
+  \Scope Linear restoring force and damping; the amplitude formula is for the steady motion after the start-up has died away. The peak formula is exact for $\zeta<1/\sqrt2$. For larger $\zeta$ there is no peak: the amplitude only falls as $\omega$ rises from zero.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item For light damping the peak is almost at $\omega_0$. At $\zeta=0.1$ it is only $1\%$ lower.
+    \item Less damping makes the peak taller and narrower.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Confusing the two frequencies. In steady motion the system oscillates at the driving frequency $\omega$, not at $\omega_0$.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -165,11 +244,9 @@
 \begin{cheatproblem}
   For $x''+\omega^2x=0$ with $x(0)=0$ and $\dot x(0)=v_0$, find $x(t)$ and the maximum speed.
   \begin{solutionbox}
-  The general solution is $x(t)=C\cos(\omega t)+D\sin(\omega t)$.
-  $x(0)=0 \Rightarrow C=0$.
-  $\dot x(t) = D\omega\cos(\omega t)$, so $\dot x(0)=v_0 \Rightarrow D\omega=v_0 \Rightarrow D=v_0/\omega$.
-  Thus, $x(t)=\dfrac{v_0}{\omega}\sin(\omega t)$. The velocity is $v(t) = \dot x(t) = v_0\cos(\omega t)$.
-  The maximum speed is the amplitude of $v(t)$, which is $|v_0|$.
+  Start from $x(t)=C\cos\omega t+D\sin\omega t$. The condition $x(0)=0$ gives $C=0$, and $\dot x(0)=D\omega=v_0$ gives $D=v_0/\omega$.
+
+  Thus $x(t)=(v_0/\omega)\sin\omega t$ and $\dot x(t)=v_0\cos\omega t$. The maximum speed is $|v_0|$: the mass starts at the middle, where it is fastest.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}

@@ -1,36 +1,34 @@
-\Unit[Momentum $\vec p=m\vec v$; impulse; momentum conservation; elastic/inelastic/fully inelastic collisions; center of mass; rocket equation]{Momentum \& Collisions}
+\Unit[Momentum and impulse; conservation of momentum; elastic and inelastic collisions; center of mass; rockets {\Extension}]{Momentum \& Collisions}
 \label{unit:momentum}
 
-\begin{KnowledgePoint}{Momentum and Impulse \Core}
+\begin{KnowledgePoint}{Momentum and Impulse}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Momentum measures motion; impulse is the total effect of force over time and is equal to the change in momentum.
+  \Idea Momentum tells you how hard something is to stop. A slow truck and a fast baseball can both be hard to stop. When two things push on each other, whatever momentum one gains the other loses, so the total does not change.
 
-  \textbf{Core formulas:}
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\vec p=m\,\vec v,\\
-    &\vec J=\int_{t_1}^{t_2} \vec F\,dt=\Delta\vec p,\\
-    &\text{System: }\ \vec P=\sum_i m_i\vec v_i,\quad \Delta\vec P=\vec J_{\text{ext}}.\ (\text{If }\vec J_{\text{ext}}=0,\ \vec P\ \text{conserved})
+    &\vec p=m\,\vec v,\qquad \vec J=\int_{t_1}^{t_2} \vec F_{\text{net}}\,dt=\Delta\vec p,\\
+    &\text{System: }\ \vec P=\sum_i m_i\vec v_i,\quad \Delta\vec P=\vec J_{\text{ext}},\quad \vec J_{\text{ext}}=0\ \Rightarrow\ \vec P\ \text{is conserved}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $\vec p$ momentum; $\vec P$ total momentum; $\vec J$ impulse; $\vec F$ external force; $m$ mass; $\vec v$ velocity.
+  \Vars $\vec p$ momentum of one body; $\vec P$ total momentum; $\vec J$ impulse; $\vec J_{\text{ext}}$ impulse from forces outside the system.
 
-  
-
-  \textbf{Prerequisites \& scope:} Valid for Newtonian mechanics; for varying mass systems, take care with momentum flux (see rockets).
+  \Scope Speeds far below the speed of light. Momentum is a vector, so it can be conserved along $x$ even when it changes along $y$.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Identify a closed system (no external impulse) to use momentum conservation immediately.
-    \item For short-duration large forces (collisions), use impulse–momentum rather than force–time details.
+    \item Draw a line around everything that collides. If outside forces are small or balanced during the event, the momentum inside the line is the same before and after.
+    \item During a short, violent collision, gravity and friction have almost no time to act, so momentum is conserved from just before to just after.
+    \item If all the outside force is vertical, horizontal momentum is still conserved.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Treating internal forces as external. Fix: define the system to include interacting bodies so internal forces cancel.
+    \item Putting only one of the two colliding bodies in the system. Then the push of the other one is external and momentum is not conserved. Fix: include both.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -38,48 +36,57 @@
 \begin{cheatproblem}
   A $4\,\text{kg}$ object moves with velocity $\vec v=(6,8)\,\text{m/s}$. Find its momentum vector and magnitude.
 \begin{solutionbox}
-  $\vec p=m\vec v=4(6,8)=(24,32)\,\text{kg·m/s}$, so $|\vec p|=\sqrt{24^2+32^2}=40\,\text{kg·m/s}$ and the direction matches $\vec v$.
+  $\vec p=m\vec v=4(6,8)=(24,32)\,\text{kg}\cdot\text{m/s}$, so $|\vec p|=\sqrt{24^2+32^2}=40\,\text{kg}\cdot\text{m/s}$, in the same direction as $\vec v$.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A force $F(t)=10t\,\text{N}$ acts on a particle from $t=0$ to $t=2\,\text{s}$. Find the impulse delivered.
+  A net force $F(t)=10t$ (in newtons, with $t$ in seconds) acts on a particle from $t=0$ to $t=2\,\text{s}$. Find the impulse delivered.
 \begin{solutionbox}
   $J=\int_0^2 10t\,dt=\left[5t^2\right]_0^2=20\,\text{N}\cdot\text{s}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Elastic and Inelastic Collisions \Core}
+\begin{KnowledgePoint}{Elastic and Inelastic Collisions}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} When the net external impulse is negligible, collisions conserve total momentum; elastic ones also conserve kinetic energy. The center-of-mass (COM) frame makes algebra simpler.
+  \Idea Billiard balls click apart; lumps of clay stick together. Momentum survives both. Kinetic energy survives only the perfect bounce. When things stick, dent or make noise, some of it has turned into heat and bending.
 
-  \textbf{Core formulas (1D):}
+  \begin{sketch}
+    \draw[faint] (-0.3,0) -- (3.9,0) (5.1,0) -- (9.3,0);
+    \draw[body] (0,0) rectangle (0.7,0.45); \node at (0.35,0.225) {$m_1$}; \draw[->] (0.7,0.225) -- (1.5,0.225) node[above] {$u_1$};
+    \draw[body] (2.7,0) rectangle (3.5,0.45); \node at (3.1,0.225) {$m_2$};
+    \node at (1.8,-0.35) {before};
+    \draw[body] (5.9,0) rectangle (6.6,0.45); \node at (6.25,0.225) {$m_1$};
+    \draw[body] (6.6,0) rectangle (7.4,0.45); \node at (7,0.225) {$m_2$}; \draw[->] (7.4,0.225) -- (7.95,0.225) node[above] {$v$};
+    \node at (7.2,-0.35) {after, if they stick};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\text{Momentum: } m_1u_1+m_2u_2=m_1v_1+m_2v_2,\\
-    &\text{Elastic energy: } \tfrac12 m_1u_1^2+\tfrac12 m_2u_2^2=\tfrac12 m_1v_1^2+\tfrac12 m_2v_2^2,\\
-    &\text{Result (elastic): } v_1=\frac{(m_1-m_2)u_1+2m_2u_2}{m_1+m_2},\ \ v_2=\frac{2m_1u_1+(m_2-m_1)u_2}{m_1+m_2},\\
-    &\text{Completely inelastic: stick }(v_1=v_2=v)=\frac{m_1u_1+m_2u_2}{m_1+m_2}.\\
+    &\text{Always: } m_1u_1+m_2u_2=m_1v_1+m_2v_2,\\
+    &\text{Elastic: } \tfrac12 m_1u_1^2+\tfrac12 m_2u_2^2=\tfrac12 m_1v_1^2+\tfrac12 m_2v_2^2\ \Rightarrow\ u_1-u_2=-(v_1-v_2),\\
+    &\hphantom{\text{Elastic: }} v_1=\frac{(m_1-m_2)u_1+2m_2u_2}{m_1+m_2},\quad v_2=\frac{2m_1u_1+(m_2-m_1)u_2}{m_1+m_2},\\
+    &\text{Stick together: } v=\frac{m_1u_1+m_2u_2}{m_1+m_2}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $u_i$ initial, $v_i$ final velocities; $m_i$ masses; all along one line (1D).
+  \Vars $u_i$ velocities before and $v_i$ after, with signs, along one line.
 
-  
-
-  \textbf{Prerequisites \& scope:} For oblique/2D, conserve vector momentum and use geometry; kinetic energy changes via deformation/heat in inelastic cases.
+  \Scope Negligible outside impulse during the collision. The elastic results are for one dimension; in two dimensions conserve $p_x$ and $p_y$ separately.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Switch to the COM frame where total momentum is zero; velocities reverse in elastic 1D collisions.
-    \item For 2D glancing collisions, conserve components along orthogonal axes; use restitution or geometry for angles.
+    \item In a 1D elastic collision the bodies separate as fast as they approached. This one line plus momentum is quicker than using squares.
+    \item Three cases to remember, with $m_2$ at rest and an elastic hit: equal masses swap velocities; a light ball bounces back off a heavy one; a heavy ball hardly notices a light one, which shoots off at about $2u_1$.
+    \item In a ballistic pendulum use momentum for the hit, then energy for the swing.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Enforcing kinetic energy conservation in inelastic impact. Fix: only momentum is guaranteed; account for energy loss.
+    \item Conserving kinetic energy when objects stick. Fix: use momentum for the hit, then compute how much kinetic energy was lost.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -87,46 +94,53 @@
 \begin{cheatproblem}
   Two carts collide elastically in 1D. Mass $m_1=2\,\text{kg}$ at $u_1=5\,\text{m/s}$ hits mass $m_2=3\,\text{kg}$ at rest. Find $v_1$ and $v_2$.
 \begin{solutionbox}
-  $v_1=\dfrac{(2-3)\cdot5+2\cdot3\cdot0}{5}=\dfrac{-5}{5}=-1\,\text{m/s}$. $v_2=\dfrac{2\cdot2\cdot5+(3-2)\cdot0}{5}=\dfrac{20}{5}=4\,\text{m/s}$.
+  $v_1=\dfrac{(2-3)\cdot5}{5}=-1\,\text{m/s}$ and $v_2=\dfrac{2\cdot2\cdot5}{5}=4\,\text{m/s}$. Check: they approached at $5\,\text{m/s}$ and separate at $4-(-1)=5\,\text{m/s}$.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
   In a perfectly inelastic collision, $m_1=4\,\text{kg}$ at $u_1=6\,\text{m/s}$ collides with $m_2=2\,\text{kg}$ at rest. Find the final velocity.
 \begin{solutionbox}
-  $v=\dfrac{m_1u_1+m_2u_2}{m_1+m_2}=\dfrac{4\cdot6+0}{6}=4\,\text{m/s}$.
+  $v=\dfrac{m_1u_1+m_2u_2}{m_1+m_2}=\dfrac{4\cdot6+0}{6}=4\,\text{m/s}$. The kinetic energy falls from $72\,\text{J}$ to $48\,\text{J}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Center of Mass and System Dynamics \Core}
+\begin{KnowledgePoint}{Center of Mass and System Dynamics}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Conceptual explanation:} The center of mass (COM) is an average of the mass distribution of a system; external forces accelerate the COM as if all the mass were centered at the COM.
+  \Idea Throw a spinning wrench. It tumbles in a complicated way, but one point travels along a clean parabola, like a simple ball. That point is the balance point, the center of mass, and only outside forces can bend its path.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[strong] (0,0) -- (5,0);
+    \draw[body] (0,0) circle (0.3); \node at (0,0) {$m_1$}; \draw[body] (5,0) circle (0.24); \node at (5,0) {$m_2$};
+    \draw[body] (2,-0.03) -- (1.8,-0.4) -- (2.2,-0.4) -- cycle; \node[below] at (2,-0.4) {balance point};
+    \draw[<->,faint] (0.32,0.42) -- (2,0.42); \draw[<->,faint] (2,0.42) -- (4.75,0.42);
+    \node[above] at (1.1,0.42) {$d_1$}; \node[above] at (3.4,0.42) {$d_2$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\vec R=\frac{\sum m_i\vec r_i}{\sum m_i},\quad \vec V=\dot{\vec R}=\frac{\sum m_i\vec v_i}{M},\\
-    &M\,\ddot{\vec R}=\sum \vec F_{\text{ext}}.\ (\text{Internal forces cancel in pairs})
+    &\vec R=\frac{\sum m_i\vec r_i}{M},\quad \vec V=\frac{\sum m_i\vec v_i}{M},\quad \vec P=M\vec V,\\
+    &M\vec A=\sum \vec F_{\text{ext}},\qquad \text{two bodies: } m_1d_1=m_2d_2.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $\vec r_i,\vec v_i$ positions/velocities; $M=\sum m_i$ total mass; $\vec R$ COM position.
+  \Vars $\vec r_i,\vec v_i$ positions and velocities of the parts; $M=\sum m_i$; $\vec R,\vec V,\vec A$ position, velocity and acceleration of the center of mass.
 
-  
-
-  \textbf{Prerequisites \& scope:} Requires Newton's third law in internal pairs; for variable mass, include momentum flux.
+  \Scope Fixed set of bodies. Forces between the parts cancel in pairs.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Compute COM motion to track overall translation, then analyze internal relative motion separately.
-    \item In explosions/fragmentation, the COM continues with pre-event velocity if external forces are negligible.
+    \item If nothing outside pushes and the system starts at rest, the center of mass stays put. When a person walks one way on a free plank, the plank slides the other way.
+    \item When a shell bursts in the air, its center of mass carries on along the old parabola until a fragment lands.
+    \item For a shape with a hole, treat the hole as negative mass.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Treating internal impulses as changing COM momentum. Fix: only external impulse changes total momentum.
+    \item Averaging positions without weighting by mass. The center of mass lies closer to the heavier part.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -134,7 +148,7 @@
 \begin{cheatproblem}
   Two masses $m_1=3\,\text{kg}$ at $x_1=0$ and $m_2=2\,\text{kg}$ at $x_2=5\,\text{m}$ lie on a line. Find the COM position.
 \begin{solutionbox}
-  $X=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}=\dfrac{0+10}{5}=2\,\text{m}$.
+  $X=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}=\dfrac{0+10}{5}=2\,\text{m}$. It is closer to the $3\,\text{kg}$ mass, as in the sketch.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
@@ -148,33 +162,34 @@
 \begin{KnowledgePoint}{Variable Mass and Rockets \Extension}
   \KPFormulas
 \begin{formulabox}
-  \textbf{Concept explanation:} For mass-exchange systems (rockets), momentum conservation for rocket+exhaust yields logarithmic change in velocity.
-  
-  \textbf{Core formulas:}
+  \Idea Stand on a skateboard and throw a heavy ball backward: you roll forward. A rocket does this with hot gas, without stopping. It needs no air to push against. As the fuel burns off, the rocket gets lighter and each kilogram of gas speeds it up more.
+
+  \begin{sketch}
+    \draw[body] (0,0) -- (1.7,0) -- (2.25,0.25) -- (1.7,0.5) -- (0,0.5) -- cycle; \node at (0.95,0.25) {$m$};
+    \draw[->,strong] (2.35,0.25) -- (3.4,0.25) node[right] {$\vec v$};
+    \foreach \y in {0.08,0.25,0.42} \draw[->] (-0.1,\y) -- (-1.2,\y);
+    \node[left] at (-1.25,0.25) {gas leaves at $v_e$ relative to the rocket};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\text{Continuous: } m\,d\vec v=\vec v_e\,dm,\\
-    &\text{where } dm<0\text{ and }\vec v_e\text{ is the backward exhaust velocity relative to the rocket},\\
-    &\text{Ideal Tsiolkovsky (1D): } \Delta v=v_e\ln\frac{m_i}{m_f}.\\
-  \end{aligned}\right.
+    \text{Thrust: } F=v_e\left|\frac{dm}{dt}\right|,\qquad \Delta v=v_e\ln\frac{m_i}{m_f}.
   \]
-  
-  \textbf{Variable definitions:} $\vec v_e$ is the backward exhaust velocity relative to the rocket; $v_e=|\vec v_e|$ is its positive magnitude. $m_i,m_f$ are initial/final mass and $m$ is instantaneous mass.
-  
-  
-  
-  \textbf{Prerequisites \& scope:} Neglect external forces (or include gravity drag separately); $v_e$ constant; exhaust ejected at steady relative speed.
+
+  \Vars $v_e$ exhaust speed relative to the rocket; $m_i,m_f$ mass of the rocket with its remaining fuel before and after the burn.
+
+  \Scope No outside forces and constant $v_e$. Near the Earth, a vertical burn of duration $t$ loses about $gt$ from $\Delta v$.
 \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Include gravity losses by subtracting $g\,\Delta t$ from $\Delta v$ when appropriate (vertical ascent approximation).
-    \item Use staging by summing $v_e\ln(m_i/m_f)$ per stage.
+    \item For several stages, add up $v_e\ln(m_i/m_f)$, with new masses for each stage.
+    \item To lift off, the thrust must be larger than the weight at that moment.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using exhaust speed relative to Earth instead of rocket. Fix: $v_e$ is defined relative to the rocket.
+    \item Using the gas speed measured from the ground. Fix: $v_e$ is measured from the rocket.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -182,13 +197,13 @@
 \begin{cheatproblem}
   A rocket has initial mass $m_i=1000\,\text{kg}$, final mass $m_f=400\,\text{kg}$, and exhaust speed $v_e=2000\,\text{m/s}$. Find $\Delta v$ in space (ignoring gravity).
 \begin{solutionbox}
-  $\Delta v=v_e\ln\dfrac{m_i}{m_f}=2000\ln\dfrac{1000}{400}=2000\ln2.5\approx1833\,\text{m/s}$.
+  $\Delta v=v_e\ln\dfrac{m_i}{m_f}=2000\ln2.5\approx1833\,\text{m/s}$.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A rocket ejects mass at rate $\dot m=10\,\text{kg/s}$ with effective exhaust speed $v_e=1500\,\text{m/s}$. Find the instantaneous thrust force.
+  A rocket ejects mass at rate $10\,\text{kg/s}$ with exhaust speed $v_e=1500\,\text{m/s}$. Find the instantaneous thrust force.
 \begin{solutionbox}
-  Thrust $=\dot m\,v_e=10\cdot1500=15000\,\text{N}$.
+  Thrust $=10\cdot1500=15000\,\text{N}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}

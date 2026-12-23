@@ -1,26 +1,60 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \input{tex/common.tex}
 \renewcommand{\bookheader}{Physics Bowl Study Guide}
-\externaldocument[p-]{Physics_Bowl_Initial_Version}[Physics_Bowl_Initial_Version.pdf]
+\externaldocument[p-]{SelectedProblems}[SelectedProblems.pdf]
 \input{tex/crossrefs.tex}
 
+% ---------------------------------------------------------------- structure
 \newcounter{unitproblem}
 \renewcommand{\theHunitproblem}{\thesection.\arabic{unitproblem}}
+\newcommand{\GuidePart}[1]{%
+  \par\vspace{2.5em}\Needspace{32\baselineskip}%
+  \phantomsection\addcontentsline{toc}{part}{#1}%
+  {\noindent\LARGE\bfseries #1\par}\nopagebreak\vspace{0.2em}}
 \NewDocumentCommand{\Unit}{ O{} m }{%
-  \Needspace{18\baselineskip}%
+  \Needspace{28\baselineskip}%
   \section{#2}%
   \setcounter{unitproblem}{0}%
-  {\small\textit{Coverage:} #1}\par\vspace{0.4em}
-}
-\NewDocumentEnvironment{cheatproblem}{ O{} }{%
-  \Needspace{10\baselineskip}%
-  \refstepcounter{unitproblem}%
-  \par\noindent\textbf{Example \theunitproblem.}\ %
-}{\par}
-\NewDocumentEnvironment{KnowledgePoint}{ m }{\Needspace{18\baselineskip}\subsection{#1}}{}
+  {\small\noindent\textit{Coverage:} #1\par}\nopagebreak\vspace{0.4em}}
+% An example is measured first, so the question and its solution stay on one page.
+\newsavebox{\examplebox}
+\newcommand{\exampletext}[1]{\par\addvspace{6pt}%
+  \setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}%
+  \noindent\textbf{Example \theunitproblem.}\ #1\par}
+\NewDocumentEnvironment{cheatproblem}{ +b }{%
+  \par\stepcounter{unitproblem}%
+  \begingroup\hbadness=10000 \hfuzz=\maxdimen
+  \setbox\examplebox=\vbox{\hsize=\linewidth\exampletext{#1}}%
+  \global\dimen1=\dimexpr\ht\examplebox+\dp\examplebox+10pt\relax\endgroup
+  \needspace{\dimen1}%
+  \addtocounter{unitproblem}{-1}\refstepcounter{unitproblem}%
+  {\exampletext{#1}}}{}
+% Room for the heading, the idea and its sketch, so a heading never stands alone.
+\NewDocumentEnvironment{KnowledgePoint}{ m }{\Needspace{21\baselineskip}\subsection{#1}}{}
 \newcommand{\KPFormulas}{}
 \newcommand{\KPHeuristics}{}
 \newcommand{\KPProblems}{}
+
+% ---------------------------------------------------------------- box labels
+\newcommand{\Idea}{\textbf{The idea:} }
+\newcommand{\Formulas}{\textbf{Core formulas:}}
+\newcommand{\Vars}{\textbf{Variable definitions:} }
+\newcommand{\Scope}{\textbf{Prerequisites \& scope:} }
+\makeatletter
+\newcommand{\mistakelabel}[1]{\par\textbf{#1}\par\nopagebreak\vspace{-6pt}\@beginparpenalty=10000 }
+\newcommand{\Mistakes}{\mistakelabel{Common mistakes}}
+\newcommand{\Mistake}{\mistakelabel{Common mistake}}
+% Contents: room for two-digit unit numbers.
+\patchcmd{\l@section}{1.5em}{1.8em}{}{}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.8em}{2.6em}}
+\makeatother
+
+% ---------------------------------------------------------------- sketches
+\tikzset{sketch/.style={>={Stealth[length=5pt]}, line width=0.5pt, font=\small},
+  strong/.style={line width=1pt}, faint/.style={black!45, line width=0.4pt},
+  body/.style={fill=black!8, draw=black}}
+\newenvironment{sketch}[1][]{\par\nopagebreak\centering\vspace{4pt}\begin{tikzpicture}[sketch,#1]}%
+  {\end{tikzpicture}\par\vspace{4pt}}
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -35,32 +69,36 @@
 {\large An independent guide for Division I and II preparation\par}
 \vfill
 {\large Ray Zhou\par}
+\vspace{0.3cm}
+{\large 2026\par}
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \pagestyle{plain}
 \pagenumbering{roman}
 
-\section*{A Letter to the Reader}
-\addcontentsline{toc}{section}{A Letter to the Reader}
-\begin{quote}\raggedright
-Dear Reader,\par\smallskip
-Thank you for opening this guide. It aspires to be a quiet companion on your learning journey. Physics may seem like a towering mountain from afar, but up close, it resembles a garden.\par\medskip
-If you get stuck, sketch another diagram; study a simpler boundary case first; change only one variable at a time. Pause, ask why, and then lift your gaze to take in the scenery.\par\medskip
-May this guide reward your Curiosity, Creativity, and Caution. And may the world hold just a little more wonder. Wishing you smooth learning and steady progress.
-\begin{flushright}Ray Zhou\end{flushright}
-\end{quote}
-
 \section*{How to Use These Books}
 \addcontentsline{toc}{section}{How to Use These Books}
 \begin{enumerate}[leftmargin=*]
-  \item Choose a topic in the contents. Start with the concept, check the conditions for each formula, and draw a diagram.
-  \item Work through the methods and pitfalls; cover the solutions and try the examples independently.
-  \item Follow a related-problem link to the companion problem set. Try the question before reading the key insight and solution.
-  \item Return to the linked unit when you miss a step. Keep track of the condition or assumption that caused the error.
+  \item Pick a topic in the contents. Read the idea and look at the sketch before the formulas.
+  \item Check the scope line. A formula used outside its conditions gives a confident wrong answer.
+  \item Cover the solutions and try the examples yourself.
+  \item Follow a related-problem link to the companion problem set, and come back here when a step is unclear.
 \end{enumerate}
-\noindent\textbf{Core} and \textbf{Extension} are editorial reading cues: extensions include derivations or further applications. They are not the official contest divisions. Consult the \href{https://www.aapt.org/Programs/PhysicsBowl/printexams.cfm}{AAPT archive} for official materials.
+\noindent \textbf{Extension} marks derivations and further applications that you can skip on a first reading. It is a reading cue, not an official contest division. The \href{https://www.aapt.org/Programs/PhysicsBowl/printexams.cfm}{AAPT archive} has the official papers.
 
 \input{tex/conventions.tex}
+
+\subsection*{Constants}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{\hspace{2.5em}}ll@{}}
+$g$ & $9.8\,\mathrm{m/s^2}$ & $k=1/(4\pi\varepsilon_0)$ & $8.99\times10^{9}\,\mathrm{N\,m^2/C^2}$\\
+$G$ & $6.67\times10^{-11}\,\mathrm{N\,m^2/kg^2}$ & $\varepsilon_0$ & $8.85\times10^{-12}\,\mathrm{F/m}$\\
+$R$ & $8.314\,\mathrm{J/(mol\,K)}$ & $\mu_0$ & $4\pi\times10^{-7}\,\mathrm{T\,m/A}$\\
+$c$ & $3.00\times10^{8}\,\mathrm{m/s}$ & $e$ & $1.60\times10^{-19}\,\mathrm{C}$\\
+$h$ & $6.63\times10^{-34}\,\mathrm{J\,s}$ & $hc$ & $1240\,\mathrm{eV\,nm}$
+\end{tabular}
+\end{center}
 
 \clearpage
 \tableofcontents
@@ -68,37 +106,23 @@ May this guide reward your Curiosity, Creativity, and Caution. And may the world
 \pagenumbering{arabic}
 \pagestyle{fancy}
 
-\parttheme{mech}
-\section*{Part I: Mechanics}
-\addcontentsline{toc}{section}{Part I: Mechanics}
+\GuidePart{Part I: Mechanics}
 \input{guides/physics/units/01-kinematics.tex}
 \input{guides/physics/units/02-dynamics.tex}
 \input{guides/physics/units/03-energy.tex}
 \input{guides/physics/units/04-momentum.tex}
 \input{guides/physics/units/05-rotation.tex}
 
-\par\bigskip\Needspace{26\baselineskip}
-
-\parttheme{waves}
-\section*{Part II: Oscillations, Waves, Thermodynamics \& Fluids}
-\addcontentsline{toc}{section}{Part II: Oscillations, Waves, Thermodynamics \& Fluids}
+\GuidePart{Part II: Oscillations, Waves, Fluids \& Thermodynamics}
 \input{guides/physics/units/06-waves.tex}
 \input{guides/physics/units/07-fluids-thermo.tex}
 
-\par\bigskip\Needspace{26\baselineskip}
-
-\parttheme{em}
-\section*{Part III: Electricity \texorpdfstring{\&}{and} Magnetism}
-\addcontentsline{toc}{section}{Part III: Electricity \texorpdfstring{\&}{and} Magnetism}
+\GuidePart{Part III: Electricity \& Magnetism}
 \input{guides/physics/units/08-electrostatics.tex}
 \input{guides/physics/units/09-circuits.tex}
 \input{guides/physics/units/10-magnetism.tex}
 
-\par\bigskip\Needspace{26\baselineskip}
-
-\parttheme{optics}
-\section*{Part IV: Optics \texorpdfstring{\&}{and} Modern Physics}
-\addcontentsline{toc}{section}{Part IV: Optics \texorpdfstring{\&}{and} Modern Physics}
+\GuidePart{Part IV: Optics \& Modern Physics}
 \input{guides/physics/units/11-optics.tex}
 \input{guides/physics/units/12-modern.tex}
 

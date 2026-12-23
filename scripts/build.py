@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import re
@@ -14,17 +15,28 @@ from pdf_links import make_web_books
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / ".build" / "pdf"
 ONLINE = ROOT / ".build" / "online"
+# The problem book is published as SelectedProblems.pdf. Its source may still carry
+# the earlier file name; the first path that exists is used.
+PROBLEM_SOURCES = ("problems/SelectedProblems.tex",
+                   "problems/Physics_Bowl_Initial_Version.tex")
 BOOKS = [
     ("CheatSheets", "guides/physics/CheatSheets.tex"),
-    ("Physics_Bowl_Initial_Version", "problems/Physics_Bowl_Initial_Version.tex"),
+    ("SelectedProblems", next(path for path in PROBLEM_SOURCES if (ROOT / path).is_file())),
 ]
+# Old public address -> current file. Both are published, so earlier links still open.
+ALIASES = {"Physics_Bowl_Initial_Version.pdf": "SelectedProblems.pdf"}
+# Pages that must be in docs/ next to the PDFs.
+PAGES = ("index.html", "questions.html")
+RELEASE_DATE = (2026, 12, 22)
 ZIP_NAME = 'PhysicsBowl_Study_Collection.zip'
 README = '''Physics Bowl Study Collection
 
-The PDFs in this ZIP use local companion-file links. Keep both PDFs in the
-same folder and use a reader that supports links to another local PDF. Reader
-support varies. The website offers online PDFs with links that work in Chrome.
-The contents and topic index can also be used for manual navigation.
+CheatSheets.pdf       study guide
+SelectedProblems.pdf  selected problems with solutions
+
+The two PDFs link to each other. Keep them in the same folder and use a reader
+that can open links to another local PDF; not every reader can. The versions on
+the website link to each other over the web instead.
 
 These are independent study materials and are not endorsed by AAPT.
 Selected questions and some figures are attributed to AAPT source papers.
@@ -38,7 +50,7 @@ def create_archive(directory: Path, source: Path) -> None:
         with ZipFile(temporary, 'w', compression=ZIP_DEFLATED, compresslevel=9) as archive:
             for name, data in [*( (name + '.pdf', (source / (name + '.pdf')).read_bytes())
                                    for name, _ in BOOKS ), ('README.txt', README.encode('utf-8'))]:
-                info = ZipInfo(name, (2025, 10, 23, 0, 0, 0))
+                info = ZipInfo(name, (*RELEASE_DATE, 0, 0, 0))
                 info.compress_type = ZIP_DEFLATED
                 info.external_attr = 0o644 << 16
                 archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
@@ -49,6 +61,22 @@ def create_archive(directory: Path, source: Path) -> None:
         temporary.replace(directory / ZIP_NAME)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def write_docs() -> None:
+    """Publish the checked books under their current and earlier addresses."""
+    docs = ROOT / "docs"
+    for name, _ in BOOKS:
+        shutil.copy2(ONLINE / f"{name}.pdf", docs / f"{name}.pdf")
+    for alias, target in ALIASES.items():
+        shutil.copy2(ONLINE / target, docs / alias)
+    subprocess.run([sys.executable, 'scripts/inspect_pdfs.py', '--pdf-dir', str(docs),
+                    '--link-mode', 'online', '--compare-dir', str(ONLINE)], cwd=ROOT, check=True)
+    create_archive(docs, BUILD)
+    print('Updated verified online PDFs and the offline collection ZIP in docs/.')
+    for page in PAGES:
+        if not (docs / page).is_file():
+            print(f"WARNING: docs/{page} is missing; the site links to it.", file=sys.stderr)
 
 
 def main() -> None:
@@ -62,7 +90,8 @@ def main() -> None:
     if not shutil.which("pdflatex"):
         raise SystemExit("pdflatex was not found. Install TeX Live and retry.")
     env = os.environ.copy()
-    env.setdefault("SOURCE_DATE_EPOCH", "1761258642")
+    released = datetime(*RELEASE_DATE, tzinfo=timezone.utc)
+    env.setdefault("SOURCE_DATE_EPOCH", str(int(released.timestamp())))
     # The books refer to each other's labels. Alternating passes resolve both
     # page numbers and destinations; the last pass must have no unresolved refs.
     for pass_number in range(1, 4):
@@ -89,6 +118,7 @@ def main() -> None:
             "undefined references": r"There were undefined references|Reference .+ undefined",
             "duplicate destinations": r"destination with the same identifier",
             "multiply defined labels": r"There were multiply-defined labels",
+            "text or a box running into the margin": r"Overfull \\hbox \((?:[2-9]|\d\d+)\.\d+pt too wide\)",
         }
         issues += [f"{name}: {label}" for label, pattern in checks.items()
                    if re.search(pattern, log)]
@@ -99,12 +129,7 @@ def main() -> None:
     subprocess.run([sys.executable, 'scripts/inspect_pdfs.py', '--pdf-dir', str(ONLINE),
                     '--link-mode', 'online'], cwd=ROOT, check=True)
     if args.write_docs:
-        for name, _ in BOOKS:
-            shutil.copy2(ONLINE / f"{name}.pdf", ROOT / "docs" / f"{name}.pdf")
-        subprocess.run([sys.executable, 'scripts/inspect_pdfs.py', '--pdf-dir', str(ROOT / 'docs'),
-                        '--link-mode', 'online', '--compare-dir', str(ONLINE)], cwd=ROOT, check=True)
-        create_archive(ROOT / 'docs', BUILD)
-        print('Updated verified online PDFs and the offline collection ZIP in docs/.')
+        write_docs()
     print("Both PDFs compiled with resolved cross-references.")
 
 

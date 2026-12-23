@@ -62,8 +62,8 @@ def main() -> None:
                     errors.append(f"{name} page {index + 1}: invalid companion link {target}")
     if external[NAMES[0]] < 39 or external[NAMES[1]] < 39:
         errors.append(f"Too few reciprocal links: {external}")
-    if source_count != 39:
-        errors.append(f"Expected 39 source links in problem set; found {source_count}")
+    if source_count != len(sources):
+        errors.append(f"Expected {len(sources)} source links in problem set; found {source_count}")
     if errors:
         raise SystemExit("\n".join(errors))
     for name, doc in books.items():

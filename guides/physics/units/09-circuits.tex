@@ -1,71 +1,93 @@
-\Unit[Ohm's law and power; series/parallel reductions; Kirchhoff (KCL/KVL); RC qualitative; RC exact]{DC Circuits}
+\Unit[Ohm's law and power; series and parallel resistors; internal resistance; Kirchhoff's rules; RC circuits]{DC Circuits}
 \label{unit:circuits}
 
-\begin{KnowledgePoint}{Ohm's Law and Reductions \Core}
+\begin{KnowledgePoint}{Ohm's Law and Reductions}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Ohm's law relates voltage, current, and resistance; power forms help rank dissipation; series/parallel laws simplify networks.
+  \Idea Voltage is the push, current is the flow, resistance is how narrow the road is. Resistors in series make one longer road, so they add. Resistors in parallel open extra lanes, so the total resistance drops below the smallest one.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \tikzset{res/.style={draw,fill=white,minimum width=0.75cm,minimum height=0.28cm,inner sep=0pt}}
+    \draw (0,0.6) -- (4,0.6); \node[res] at (1.2,0.6) {}; \node[res] at (2.8,0.6) {};
+    \node[above] at (1.2,0.75) {$R_1$}; \node[above] at (2.8,0.75) {$R_2$}; \node[below] at (2,0.1) {series: same current};
+    \begin{scope}[shift={(6,0)}]
+      \draw (0,0.6) -- (0.6,0.6) (0.6,0.6) |- (2.8,1.05) |- (0.6,0.15) -- (0.6,0.6) (2.8,0.6) -- (3.4,0.6);
+      \node[res] at (1.7,1.05) {}; \node[res] at (1.7,0.15) {}; \node[above] at (1.7,1.2) {$R_1$}; \node[above] at (1.7,0.3) {$R_2$};
+      \node[below] at (1.7,-0.1) {parallel: same voltage};
+    \end{scope}
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &V=IR,\quad P=IV=I^2R=\frac{V^2}{R},\\
-    &R_s=\sum R_i,\quad \frac{1}{R_p}=\sum \frac{1}{R_i}.
+    &V=IR,\qquad P=IV=I^2R=\frac{V^2}{R},\\
+    &\text{Series: } R=\sum R_i,\qquad \text{parallel: } \frac{1}{R}=\sum \frac{1}{R_i},\\
+    &\text{Real battery: } V_{\text{terminals}}=\mathcal E-Ir,\qquad \text{uniform wire: } R=\rho\frac{\ell}{A}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $V$ voltage; $I$ current; $R$ resistance; $P$ power.
+  \Vars $V$ voltage across the part; $I$ current through it; $P$ power it uses; $\mathcal E$ emf and $r$ internal resistance of the battery; $\rho$ resistivity, $\ell$ length and $A$ cross-section area of the wire.
 
-  \textbf{Prerequisites \& scope:} Ohmic elements only; temperature dependence ignored unless specified.
+  \Scope $P=IV$ holds for any part. $V=IR$ and the other power forms need $R$ to be the same at every current (an ohmic part). The battery formula is for a battery that is supplying current.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
 \begin{itemize}[leftmargin=*]
-  \item Reduce networks with series/parallel and symmetry; then solve KCL/KVL for the rest of unknowns alone.
-  \item Equate power by using $I^2 R$ or $V^2/R$ based on conditions of fixed current/voltage.
-  \item In bridge-type circuits, look for equal potentials in a branch (through symmetry or KCL) to remove it.
+  \item Shrink the network step by step to one resistor, find the total current, then work back outward.
+  \item Brightness means power. For the same current compare $I^2R$; for the same voltage compare $V^2/R$.
+  \item A plain wire in parallel with a bulb takes all the current. The bulb goes out.
+  \item Two points at the same potential can be joined or cut without changing anything. This is the key to balanced bridge circuits.
 \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Mixing fixed-voltage and fixed-current contexts when comparing brightness. Fix: pick the power form consistent with constraints.
+    \item Assuming that a battery always supplies the same current. An ideal battery supplies a fixed \emph{voltage}; the current depends on the circuit.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
 \begin{cheatproblem}
-  Three resistors of $R$ are in parallel; find the equivalent resistance.
+  Three resistors, each of resistance $R$, are in parallel; find the equivalent resistance.
   \begin{solutionbox}
-  $\dfrac{1}{R_{eq}}=\dfrac{1}{R}+\dfrac{1}{R}+\dfrac{1}{R}$ so $R_{eq}=R/3$.
+  $\dfrac{1}{R_{\text{eq}}}=\dfrac{1}{R}+\dfrac{1}{R}+\dfrac{1}{R}$, so $R_{\text{eq}}=R/3$.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Kirchhoff Laws (KCL/KVL) \Core}
+\begin{KnowledgePoint}{Kirchhoff Laws (KCL/KVL)}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Kirchhoff's current law expresses charge conservation at a node; Kirchhoff's voltage law tracks potential changes around a loop.
+  \Idea Two facts settle every circuit. At a junction, what flows in must flow out. And if you walk around any loop and return to where you started, your ups and downs in voltage add to zero, just as a hike that ends where it began has no net climb.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \tikzset{res/.style={draw,fill=white,minimum width=0.8cm,minimum height=0.3cm,inner sep=0pt}}
+    \draw (0,0) rectangle (4.2,1.5);
+    \node[res] at (1.2,1.5) {}; \node[res] at (3,1.5) {}; \node[above] at (1.2,1.65) {$2\,\Omega$}; \node[above] at (3,1.65) {$4\,\Omega$};
+    \fill[white] (-0.3,0.68) rectangle (0.3,0.84); \draw (-0.3,0.84) -- (0.3,0.84); \draw[strong] (-0.15,0.68) -- (0.15,0.68);
+    \node[left] at (-0.35,0.76) {$12\,\text V$}; \node at (0.45,1) {$+$};
+    \draw[->] (1.3,0.45) arc (200:-20:0.85 and 0.35); \node at (2.1,0.4) {$I$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\text{KCL: } \sum I_{\text{in}}=\sum I_{\text{out}}\ (\text{at a node}),\\
-    &\text{KVL: } \sum \Delta V=0\ (\text{around a loop}).
-  \end{aligned}\right.
+    \text{Junction (KCL): } \sum I_{\text{in}}=\sum I_{\text{out}},\qquad \text{loop (KVL): } \sum \Delta V=0.
   \]
 
-  \textbf{Prerequisites \& scope:} The simple loop-voltage rule assumes negligible changing magnetic flux through the loop; choose current directions and voltage signs consistently.
+  \Vars Crossing a resistor along the current: $\Delta V=-IR$; against it: $+IR$. Crossing a battery from $-$ to $+$: $+\mathcal E$; from $+$ to $-$: $-\mathcal E$.
+
+  \Scope Steady currents, or slowly changing ones, with no changing magnetic flux through the loop.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
 \begin{itemize}[leftmargin=*]
-  \item Label nodes and choose current directions before writing equations.
-  \item Reduce simple series and parallel branches before solving the remaining equations.
+  \item Draw an arrow for every current. If you guess the direction wrong, the answer comes out negative, and that is fine.
+  \item Combine series and parallel resistors first, so fewer unknowns are left.
+  \item You need as many independent equations as unknown currents. Each new loop must include at least one new branch.
 \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Mixing voltage rises and drops around a loop. Fix: traverse the loop in one direction and use a consistent sign convention.
+    \item Changing direction halfway around a loop. Fix: pick clockwise or counterclockwise and keep going.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -73,40 +95,63 @@
   \begin{cheatproblem}
   A 12 V ideal battery drives two resistors of $2\,\Omega$ and $4\,\Omega$ in series. Find the current and both voltage drops.
   \begin{solutionbox}
-  KVL gives $12-I(2+4)=0$, so $I=2\,\mathrm A$. The voltage drops are $4\,\mathrm V$ and $8\,\mathrm V$, whose sum is 12 V.
+  KVL gives $12-I(2+4)=0$, so $I=2\,\mathrm A$. The voltage drops are $4\,\mathrm V$ and $8\,\mathrm V$, and they add to $12\,\mathrm V$.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{RC Transients (First Order) \Core}
+\begin{KnowledgePoint}{RC Circuits}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Core results:}
+  \Idea Filling a capacitor is like filling a balloon through a straw. At first the air rushes in; as the balloon pushes back, the flow slows down. A bigger balloon or a thinner straw takes longer. The product $RC$ sets the pace.
+
+  \begin{sketch}
+    \draw[->] (0,0) -- (5.6,0) node[right] {$t$}; \draw[->] (0,0) -- (0,2.25) node[left] {$V_C$};
+    \draw[strong] plot[domain=0:5,samples=60] (\x,{1.6*(1-exp(-\x/1.2))}); \draw plot[domain=0:5,samples=60] (\x,{1.6*exp(-\x/1.2)});
+    \draw[faint,dashed] (0,1.6) -- (5.2,1.6) (1.2,0) -- (1.2,1.011) -- (0,1.011); \node[below] at (1.2,0) {$RC$};
+    \node[left] at (0,1.6) {$\mathcal E$}; \node[left] at (0,1.011) {$0.63\,\mathcal E$};
+    \node[anchor=west] at (3,1.25) {charging}; \node[anchor=west] at (3,0.38) {discharging};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\tau=RC,\\
-    &\text{Charge to }V:\ V_C(t)=V+\big(V_0-V\big)e^{-t/RC},\\
-    &\text{Discharge to 0: } V_C(t)=V_0 e^{-t/RC},\\
-    &\text{General: } V_C(t)=V_\infty+(V_0-V_\infty)e^{-t/\tau}.
+    &\tau=RC,\qquad V_C(t)=V_\infty+(V_0-V_\infty)\,e^{-t/\tau},\\
+    &\text{Charging from empty: } V_C=\mathcal E\,(1-e^{-t/RC}),\qquad \text{discharging: } V_C=V_0\,e^{-t/RC}.
   \end{aligned}\right.
   \]
-  For these basic circuits $\tau=RC$; in a general linear first-order network use the resistance seen by the capacitor with independent sources suppressed. Capacitor voltage is continuous at switching.
+
+  \Vars $\tau$ time constant; $V_0$ capacitor voltage at the start; $V_\infty$ value after a long time; $\mathcal E$ battery voltage.
+
+  \Scope One capacitor with constant sources. If there are several resistors, $R$ is the resistance seen from the capacitor with ideal batteries replaced by wires.
   \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Just after a switch closes, an empty capacitor acts like a plain wire. After a long time, it acts like a break in the circuit.
+    \item The voltage on a capacitor cannot jump, but the current can.
+    \item After one $\tau$ the change is $63\%$ complete; after $5\tau$, over $99\%$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Using the battery voltage for the resistor while the capacitor is charging. Fix: $V_R=\mathcal E-V_C$, and it shrinks with time.
+  \end{itemize}
+  \end{heuristicsbox}
 
   \KPProblems
   \begin{cheatproblem}
-  An initially uncharged capacitor in a series $RC$ circuit has $V$ applied at $t=0$, with $R=2\,\Omega$ and $C=1\,\text{F}$. Find $V_C(t)$.
+  An initially uncharged capacitor in a series $RC$ circuit has a constant voltage $V$ applied at $t=0$, with $R=2\,\Omega$ and $C=1\,\text{F}$. Find $V_C(t)$.
   \begin{solutionbox}
-  $V_C(t)=V(1-e^{-t/RC})=V(1-e^{-t/(2\,\mathrm s)})$.
+  $RC=2\,\text s$, so $V_C(t)=V(1-e^{-t/RC})=V(1-e^{-t/(2\,\mathrm s)})$.
   \end{solutionbox}
   \end{cheatproblem}
 \begin{cheatproblem}
   A capacitor initially charged to $V_0$ discharges through $R=2\,\Omega$ with $C=1\,\mathrm F$. Find $V_C(t)$.
   \begin{solutionbox}
-    The time constant is $RC=2\,\mathrm s$. Thus $V_C(t)=V_0e^{-t/(2\,\mathrm s)}$, which starts at $V_0$ and tends to zero.
+  $RC=2\,\mathrm s$, so $V_C(t)=V_0e^{-t/(2\,\mathrm s)}$, which starts at $V_0$ and tends to zero.
   \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
-
 
 \UnitProblemLinks{circuits}

@@ -1,59 +1,70 @@
-\Unit[Lorentz force (charges/wires); Faraday-Lenz induction; EM spectrum; Ampere law]{Magnetism \& Induction}
+\Unit[Magnetic force on charges and wires; induction (Faraday and Lenz); fields of currents (Amp\`ere); electromagnetic waves and the spectrum]{Magnetism \& Induction}
 \label{unit:magnetism}
 
-\begin{KnowledgePoint}{Lorentz Force \Core}
+\begin{KnowledgePoint}{Lorentz Force}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} A moving charge feels $q\vec E$ and $q\,\vec v\times\vec B$; the magnetic force stays perpendicular to velocity, so it deflects direction without changing speed.
+  \Idea A magnetic field ignores a charge at rest. When the charge moves, the field pushes it sideways, never forward or back. It works like a steering wheel with no gas pedal: the direction changes, the speed does not. In a uniform field, constant steering makes a circle.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \foreach \x in {-1.8,-0.9,0,0.9,1.8} \foreach \y in {-0.75,0,0.75} {\draw[black!50] (\x,\y) ++(-0.06,-0.06) -- ++(0.12,0.12) (\x,\y) ++(-0.06,0.06) -- ++(0.12,-0.12);}
+    \draw (0,0) circle (1.15); \fill (0,-1.15) circle (2.4pt) node[below=2pt] {$+q$};
+    \draw[->] (0,-1.15) -- (1.15,-1.15) node[right] {$\vec v$}; \draw[->,strong] (0,-1.15) -- (0,-0.3) node[right] {$\vec F$};
+    \node[anchor=west] at (2.3,0.9) {$\times$: $\vec B$ points into the page};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\vec F=q\,(\vec E+\vec v\times\vec B)
-  \end{aligned}\right.
+    \vec F=q\,(\vec E+\vec v\times\vec B),\qquad F_B=|q|vB\sin\theta,\qquad r=\frac{mv}{|q|B},\quad T=\frac{2\pi m}{|q|B}\ (\vec v\perp\vec B).
   \]
 
-  \textbf{Variable definitions:} $q$ charge; $\vec v$ particle velocity; $\vec E,\vec B$ fields.
+  \Vars $q$ charge with sign; $\vec v$ velocity; $\theta$ angle between $\vec v$ and $\vec B$; $r,T$ radius and period of the circle.
 
-\textbf{Prerequisites \& scope:} Nonrelativistic; right-hand rule for cross products.
+  \Scope Speeds far below $c$. The circle needs a uniform $\vec B$ and $\vec v\perp\vec B$. A velocity component along $\vec B$ is unaffected, which turns the circle into a spiral.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Use right-hand rule consistently; reverse direction for negative charges.
-    \item Magnetic force does no work (always perpendicular to $\vec v$), so magnetic fields alone cannot change particle speed.
+    \item Right hand: fingers along $\vec v$, curl them toward $\vec B$, and the thumb gives the force on a \emph{positive} charge. Reverse it for a negative one.
+    \item Magnetic force does no work, so $\vec B$ alone never changes the speed.
+    \item In crossed fields a charge goes straight when $qE=qvB$, that is, when $v=E/B$.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using $q$'s sign incorrectly in $q\,\vec v\times\vec B$. Fix: compute direction for positive charge, then flip if $q<0$.
+    \item Forgetting the sign of an electron. Fix: find the direction for a positive charge, then flip it.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
   \begin{cheatproblem}
-  A particle of charge $q$ enters a uniform magnetic field $\vec B$ perpendicular to its velocity with speed $v$. Find the radius and period of its circular motion (neglect $\vec E$).
+  A particle of charge $q$ and mass $m$ enters a uniform magnetic field $\vec B$ perpendicular to its velocity with speed $v$. Find the radius and period of its circular motion (neglect $\vec E$).
   \begin{solutionbox}
-  Magnetic force provides the centripetal force: $|q|vB=\dfrac{mv^2}{r}\Rightarrow r=\dfrac{mv}{|q|B}$. The period is $T=\dfrac{2\pi m}{|q|B}$; the sign of $q$ determines the direction of rotation.
+  The magnetic force does the turning: $|q|vB=\dfrac{mv^2}{r}\Rightarrow r=\dfrac{mv}{|q|B}$. Then $T=\dfrac{2\pi r}{v}=\dfrac{2\pi m}{|q|B}$, which does not depend on the speed. The sign of $q$ sets the direction of rotation.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Magnetic Force on Wires \Core}
+\begin{KnowledgePoint}{Magnetic Force on Wires}
   \KPFormulas
   \begin{formulabox}
-  A straight current-carrying wire in a uniform magnetic field experiences a force perpendicular to both current and field.
-  \textbf{Core formulas:}
+  \Idea A current is a crowd of moving charges. The field pushes each of them sideways, and since they cannot leave the wire, the whole wire is pushed. Every electric motor runs on this.
+
+  \Formulas
   \[
-    \vec F=I\,\vec L\times\vec B,\quad |\vec F|=ILB\sin\theta.
+    \vec F=I\,\vec L\times\vec B,\qquad F=ILB\sin\theta,\qquad \text{torque on a flat loop: } \tau=NIAB\sin\phi.
   \]
-  \textbf{Variable definitions:} $I$ current; $\vec L$ directed along the current segment with magnitude $L$; $\vec B$ magnetic field; $\theta$ angle between $\vec L$ and $\vec B$.
+
+  \Vars $I$ current; $\vec L$ length of the straight wire, pointing along the current; $\theta$ angle between $\vec L$ and $\vec B$; $N$ turns; $A$ loop area; $\phi$ angle between the loop's normal and $\vec B$.
+
+  \Scope Straight wire in a uniform field. For a bent wire in a uniform field, $\vec L$ is the straight arrow from one end to the other.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item For loops, integrate $d\vec F=I\,d\vec l\times\vec B$ and exploit symmetry.
+    \item A closed loop in a uniform field feels no net force, but it can feel a torque.
+    \item Parallel wires attract when their currents flow the same way and repel when they flow in opposite ways.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -61,42 +72,44 @@
   \begin{cheatproblem}
   A wire of length $L$ carries current $I$ in a uniform field $\vec B$ perpendicular to the wire. Find the magnitude of magnetic force.
   \begin{solutionbox}
-  $F=ILB$.
+  Here $\theta=90^\circ$ and $\sin\theta=1$, so $F=ILB$.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Faraday-Lenz \Core}
+\begin{KnowledgePoint}{Induction: Faraday and Lenz}
   \KPFormulas
 \begin{formulabox}
-  \textbf{Concept explanation:} Changing magnetic flux induces an emf that opposes the change (Lenz); steady currents set magnetic fields constrained by Amp\`ere's law.
+  \Idea Hold a magnet still inside a coil and nothing happens. Move it, and current flows. The coil responds only to \emph{change}, and it always fights the change: push a magnet in and the coil pushes back.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[strong] (3.4,0) ellipse (0.35 and 0.95);
+    \draw[body] (0,-0.25) rectangle (1.6,0.25); \draw (0.8,-0.25) -- (0.8,0.25); \node at (0.4,0) {S}; \node at (1.2,0) {N};
+    \draw[->,strong] (0.2,0.55) -- (1.4,0.55) node[midway,above] {moving in};
+    \draw[->] (1.7,0) -- (2.85,0) node[midway,above] {$\vec B$};
+    \draw[->] (5.4,0) -- (4,0); \node[right] at (5.45,0) {field of the induced current, against the increase};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\mathcal E=\oint_{\partial S}\vec E\cdot d\vec l=-\frac{d\Phi_B}{dt},\ \ \Phi_B=\iint_S \vec B\cdot d\vec A,\ \ \Phi_E=\iint_S \vec E\cdot d\vec A,\\
-    &\text{(see Amp\`ere/Maxwell--Amp\`ere for magnetic circulation)}
-  \end{aligned}\right.
+    \Phi_B=BA\cos\theta,\qquad \mathcal E=-N\frac{d\Phi_B}{dt},\qquad \text{rod moving across a field: } \mathcal E=BLv.
   \]
 
-  \textbf{Variable definitions:} $\mathcal E$ induced emf (scalar, $\mathcal E=\oint_{\partial S}\vec E\cdot d\vec l$); $\Phi_B=\iint_S \vec B\cdot d\vec A$ magnetic flux; $\Phi_E=\iint_S \vec E\cdot d\vec A$ electric flux; $I_{enc}$ enclosed current.
-  
-  \textbf{Prerequisites \& scope:} The displayed electric-field circulation applies to a stationary loop; a moving loop also requires the motional contribution. For time-varying fields use Maxwell--Amp\`ere with displacement current.
-  \end{formulabox}
+  \Vars $\Phi_B$ magnetic flux, the amount of field passing through the loop; $\theta$ angle between $\vec B$ and the loop's normal; $N$ turns; $\mathcal E$ induced emf; $L,v$ length and speed of the rod.
 
-  \begin{insightbox}
-  \textbf{Terminology note}: \emph{Electric circulation} refers to the line integral of the electric field that defines emf, $\mathcal E=\oint_{\partial S}\vec E\cdot d\vec l$. \emph{Magnetic circulation} refers to $\oint\vec B\cdot d\vec l$ as used in Amp\`ere/Maxwell--Amp\`ere. These are distinct: $\mathcal E$ is a scalar (emf), while $\vec E$ and $\vec B$ are fields.
-  \end{insightbox}
+  \Scope $\Phi_B=BA\cos\theta$ is for a uniform field and a flat loop. $\mathcal E=BLv$ needs the rod, its velocity and $\vec B$ to be at right angles to one another. The minus sign is Lenz's rule: the induced current opposes the change in flux.
+  \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Sketch the loop and determine the positive normal; apply Lenz's rule to deduce the direction of the induced current.
-    \item Apply circular/rectangular Amperian loops along symmetry for infinite wires/solenoids.
+    \item Direction in three steps. Which way does the flux point? Is it growing or shrinking? The induced field opposes growth and makes up for loss.
+    \item Flux can change in three ways: the field changes, the area changes, or the loop turns.
+    \item Induced current is $I=\mathcal E/R$. The energy it uses comes from whoever pushes the magnet or the rod.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Missing displacement current for charging capacitors. Fix: include $\varepsilon_0\,d\Phi_E/dt$ in Maxwell–Amp\`ere when fields vary.
+    \item Thinking that the induced current opposes the \emph{field}. It opposes the \emph{change}. If the flux is shrinking, the induced field points the same way as the original one.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -104,47 +117,93 @@
   \begin{cheatproblem}
   Through a stationary loop of area $A$, a uniform perpendicular magnetic field changes as $B(t)=B_0+kt$. Find the magnitude of the induced emf.
   \begin{solutionbox}
-  $|\mathcal E|=\left|\dfrac{d\Phi}{dt}\right|=\left|\dfrac{d(BA)}{dt}\right|=|k|A$.
+  $|\mathcal E|=\left|\dfrac{d(BA)}{dt}\right|=|k|A$. The starting value $B_0$ does not matter; only the rate of change does.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Ampere and Maxwell--Ampere \Extension}
+\begin{KnowledgePoint}{Fields of Currents: Amp\`ere's Law}
   \KPFormulas
   \begin{formulabox}
-  Magnetic circulation is related to enclosed current and, for time-varying fields, to electric-flux change.
-  \textbf{Core formulas:}
+  \Idea A current wraps itself in a whirl of magnetic field. Walk once around the wire and add up the field along your path: the total depends only on how much current you walked around. Twice as far away, the circle is twice as long, so the field is half as strong.
+
+  \begin{sketch}
+    \draw[strong] (0,0) circle (0.16); \fill (0,0) circle (1.5pt);
+    \draw[black!70] (0,0) circle (0.55); \draw (0,0) circle (1); \draw[black!40] (0,0) circle (1.4);
+    \draw[->,strong] (90:1) arc (90:135:1); \node at (125:1.75) {$\vec B$};
+    \draw[faint] (0,0) -- (-20:1); \node at (-3:0.76) {$r$};
+    \node[anchor=west] at (1.75,0.35) {$\odot$: current out of the page};
+    \node[anchor=west] at (1.75,-0.25) {field runs in circles around it};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\oint \vec B\cdot d\vec l=\mu_0 I_{enc}\ (\text{steady currents}),\\
-    &\text{Maxwell--Ampere (general): }\oint \vec B\cdot d\vec l=\mu_0 I_{enc}+\mu_0\varepsilon_0\,\frac{d\Phi_E}{dt}.
-  \end{aligned}\right.
-  \]
-  \end{formulabox}
-\end{KnowledgePoint}
-
-\begin{KnowledgePoint}{EM Spectrum and Maxwell (Concept) \Core}
-  \KPFormulas
-  \begin{formulabox}
-  \textbf{Concept explanation:} Electromagnetic waves range from radio to gamma; Maxwell's equations couple $\vec E$ and $\vec B$ and give wave speed $c$ in vacuum.
-
-  \textbf{Formulas \& Concepts:}
-  \[
-  \left\{\begin{aligned}
-    &c=\frac{1}{\sqrt{\mu_0\varepsilon_0}},\\
-      &\text{Spectrum ordering by frequency: radio }\to\ \text{microwave }\to\ \text{IR }\to\ \text{visible},\\
-      &\text{then }\ \text{UV }\to\ \text{X }\to\ \text{gamma}.
+    &\oint \vec B\cdot d\vec l=\mu_0 I_{\text{enc}}\ (\text{steady currents}),\\
+    &\text{Long straight wire: } B=\frac{\mu_0I}{2\pi r},\qquad \text{inside a long solenoid: } B=\mu_0nI,\\
+    &\text{With changing electric fields: } \oint \vec B\cdot d\vec l=\mu_0 I_{\text{enc}}+\mu_0\varepsilon_0\,\frac{d\Phi_E}{dt}\ (\text{Maxwell}).
   \end{aligned}\right.
   \]
 
-  \textbf{Prerequisites \& scope:} Vacuum relations shown; material dispersion alters speed and wavelength.
+  \Vars $I_{\text{enc}}$ net current passing through the loop you chose; $r$ distance from the wire; $n$ turns per meter of the solenoid; $\Phi_E$ electric flux through the loop.
+
+  \Scope The law is general, but it gives $B$ easily only with symmetry: long wires, long solenoids, toroids. The last term matters, for example, in the gap of a charging capacitor.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Recall typical sources: antennas (radio), thermal radiation (IR), electronic transitions (visible/UV), inner-shell transitions (X-rays), and nuclear transitions (gamma rays).
-    \item In a medium use $v=f\lambda$ and $v=c/n$; $c=f\lambda$ applies to the vacuum wavelength.
+    \item Right hand: thumb along the current, and the fingers curl the way the field runs.
+    \item With several wires, find the field of each one and add them as vectors.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Using total turns for $n$. Fix: divide by the length, $n=N/\ell$.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  A long straight wire carries $5.0\,\text{A}$. Use Amp\`ere's law to find the magnetic field $2.0\,\text{cm}$ from it.
+\begin{solutionbox}
+  Walk around a circle of radius $r$ centered on the wire. By symmetry $B$ has the same size all the way and points along the path, so $B\cdot2\pi r=\mu_0I$.
+
+  $B=\dfrac{\mu_0I}{2\pi r}=\dfrac{4\pi\times10^{-7}\cdot5.0}{2\pi\cdot0.020}=5.0\times10^{-5}\,\text{T}$, about as strong as the Earth's field.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  A solenoid $0.50\,\text{m}$ long has $1000$ turns and carries $2.0\,\text{A}$. Find the field inside, away from the ends.
+\begin{solutionbox}
+  $n=1000/0.50=2000\,\text{m}^{-1}$, so $B=\mu_0nI=4\pi\times10^{-7}\cdot2000\cdot2.0\approx5.0\times10^{-3}\,\text{T}$. The radius does not matter as long as the solenoid is much longer than it is wide.
+\end{solutionbox}
+\end{cheatproblem}
+\end{KnowledgePoint}
+
+\begin{KnowledgePoint}{Electromagnetic Waves and the Spectrum}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea A changing magnetic field makes an electric field, and a changing electric field makes a magnetic field. Each keeps the other going, and the pair runs through empty space at the speed of light. Radio, visible light and X-rays are the same thing at different frequencies.
+
+  \begin{sketch}
+    \draw[->] (0,0) -- (10.6,0); \node[below left] at (10.6,0) {higher $f$ and $E$, shorter $\lambda$};
+    \foreach \x/\n in {0.7/radio,2.4/microwave,4.1/infrared,5.7/visible,7.1/UV,8.4/X-ray,9.8/gamma} {\draw (\x,-0.07) -- (\x,0.07); \node[anchor=base] at (\x,0.2) {\n};}
+  \end{sketch}
+
+  \Formulas
+  \[
+    c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}=f\lambda\ (\text{vacuum}),\qquad v=\frac cn=f\lambda_n\ (\text{in a material}),\qquad E_{\text{photon}}=hf.
+  \]
+
+  \Vars $f$ frequency; $\lambda$ wavelength in vacuum; $n$ refractive index; $\lambda_n=\lambda/n$ wavelength in the material; $h$ Planck's constant.
+
+  \Scope Within visible light, red has the longest wavelength (about $700\,\text{nm}$) and violet the shortest (about $400\,\text{nm}$). The boundaries between bands are not sharp.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item $\vec E$, $\vec B$ and the direction of travel are all at right angles, so light is a transverse wave and can be polarized.
+    \item Going into glass, light keeps its frequency; its speed and wavelength shrink.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -158,10 +217,9 @@
 \begin{cheatproblem}
   Rank the following by increasing photon energy: radio, visible, X-ray.
 \begin{solutionbox}
-  Higher frequency means higher photon energy $E=hf$. Ordering: radio $<$ visible $<$ X-ray.
+  Higher frequency means higher photon energy, since $E=hf$. Order: radio $<$ visible $<$ X-ray.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
-
 
 \UnitProblemLinks{magnetism}

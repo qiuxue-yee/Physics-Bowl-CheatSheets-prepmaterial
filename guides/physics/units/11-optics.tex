@@ -1,29 +1,39 @@
-\Unit[Reflection; refraction (Snell); thin lens and magnification; interference/diffraction]{Optics}
+\Unit[Reflection and refraction; mirrors; thin lenses; interference and diffraction]{Optics}
 \label{unit:optics}
 
-\begin{KnowledgePoint}{Reflection and Refraction \Core}
+\begin{KnowledgePoint}{Reflection and Refraction}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Light reflects with equal incident and reflected angles; refraction across media obeys Snell's law.
+  \Idea A shopping cart rolling at an angle from pavement onto grass turns, because one front wheel slows down first. Light does the same when it enters glass, where it travels more slowly: it bends toward the normal. Coming back out, it bends away.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \fill[black!8] (-2.4,-1.5) rectangle (2.4,0); \draw (-2.4,0) -- (2.4,0); \draw[faint,dashed] (0,-1.5) -- (0,1.6) node[above] {normal};
+    \draw[->] (140:1.9) -- (140:0.9); \draw (140:1) -- (0,0); \draw[->] (0,0) -- (40:1.9); \draw[->,strong] (0,0) -- (-59.3:1.65);
+    \draw (90:0.6) arc (90:140:0.6); \node at (115:0.85) {$\theta_1$}; \draw (90:0.7) arc (90:40:0.7); \node at (65:0.95) {$\theta_1$};
+    \draw (-90:0.65) arc (-90:-59.3:0.65); \node at (-74:0.92) {$\theta_2$};
+    \node[anchor=west] at (2.5,0.5) {$n_1=1$ (air)}; \node[anchor=west] at (2.5,-0.6) {$n_2=1.5$ (glass)};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\theta_i=\theta_r,\\
-    &n_1\sin\theta_1=n_2\sin\theta_2,\quad \text{TIR when }\theta_1>\theta_c=\arcsin(n_2/n_1)\ (n_1>n_2).
-  \end{aligned}\right.
+    \theta_{\text{reflected}}=\theta_1,\qquad n_1\sin\theta_1=n_2\sin\theta_2,\qquad n=\frac cv,\qquad \sin\theta_c=\frac{n_2}{n_1}\ (n_1>n_2).
   \]
 
-  \textbf{Variable definitions:} $n$ refractive index; $\theta$ angles measured to the normal.
+  \Vars $n$ refractive index; all angles measured from the normal, the line perpendicular to the surface; $\theta_c$ critical angle.
 
-  \textbf{Prerequisites \& scope:} Geometric optics regime; isotropic media; polarization effects ignored here.
+  \Scope Smooth surface, uniform transparent materials. For $\theta_1>\theta_c$, with light going from larger $n$ to smaller $n$, no light gets through: this is total internal reflection.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Draw the normal and principal rays first; search for total internal reflection when going to a lower-$n$ medium.
-    \item Use reversibility of light to validate constructions.
+    \item Draw the normal first. Larger $n$ means a smaller angle.
+    \item Light paths are reversible. If you know the way in, you know the way back.
+    \item Looking straight down, a pool of depth $h$ looks only about $h/n$ deep.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Measuring the angle from the surface. Fix: subtract it from $90^\circ$ before using Snell's law.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -31,7 +41,7 @@
 \begin{cheatproblem}
   Light travels from air ($n_1=1$) into water ($n_2=1.33$) at incidence angle $\theta_1=40^\circ$. Find the refraction angle $\theta_2$.
 \begin{solutionbox}
-  Snell: $n_1\sin\theta_1=n_2\sin\theta_2\Rightarrow\sin\theta_2=\dfrac{\sin40^\circ}{1.33}\Rightarrow\theta_2\approx28.9^\circ$.
+  $\sin\theta_2=\dfrac{\sin40^\circ}{1.33}\Rightarrow\theta_2\approx28.9^\circ$. It is smaller than $40^\circ$, as it should be when entering water.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
@@ -42,91 +52,149 @@
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Thin Lenses and Sign Conventions \Core}
+\begin{KnowledgePoint}{Mirrors}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Thin lens imaging follows the lens equation with sign conventions; magnification uses image and object sizes/orientations.
-  
-  \textbf{Core formulas:}
+  \Idea A flat mirror shows you standing behind the glass, but no light comes from there; your eye just traces the rays straight back. A concave mirror, like the inside of a spoon, bends rays inward and can bring them to a real point. A convex mirror, like the back of the spoon, spreads them out.
+
+  \begin{sketch}
+    \draw[faint] (-5.2,0) -- (0.3,0); \draw[line width=1.1pt] plot[domain=-1.15:1.15,samples=30] ({-0.05*\x*\x},\x);
+    \fill (-1.5,0) circle (1.4pt) node[above=1pt] {$F$}; \fill (-3,0) circle (1.4pt) node[below=1pt] {$C$};
+    \draw[->,strong] (-4.5,0) -- (-4.5,0.9) node[above] {object}; \draw[->,strong] (-2.25,0) -- (-2.25,-0.45) node[below] {real image};
+    \draw[->] (-4.5,0.9) -- (-2.2,0.9); \draw (-2.2,0.9) -- (-0.04,0.9) -- (-2.25,-0.45);
+    \draw[->] (-4.5,0.9) -- (-3,0.45); \draw (-3,0.45) -- (0,-0.45) -- (-2.25,-0.45);
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\frac{1}{f}=\frac{1}{s}+\frac{1}{s'},\quad m=-\frac{s'}{s}=\frac{h'}{h}.
-  \end{aligned}\right.
+    \frac1f=\frac1s+\frac1{s'},\qquad |f|=\frac{R}{2},\qquad m=\frac{h'}{h}=-\frac{s'}{s}.
   \]
 
-  \textbf{Variable definitions:} $f$ focal length; $s$ object distance; $s'$ image distance; $m$ magnification; $h',h$ image/object heights.
+  \Vars $s$ object distance; $s'$ image distance; $f$ focal length: positive for concave, negative for convex, infinite for flat; $R$ radius of the sphere, centered at $C$; $m$ magnification; $h,h'$ heights of object and image.
 
-  \textbf{Prerequisites \& scope:} Use consistent sign convention (e.g., real is positive); paraxial approximation.
+  \Scope Rays close to the axis. Real is positive: $s'>0$ means a real image in front of the mirror; $s'<0$ means a virtual image behind it. Negative $m$ means upside down.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Combine equation + ray diagram: draw two principal rays to confirm the algebraic image location.
-    \item Remember that negative $m$ indicates inversion; $|m|>1$ indicates magnification.
-    \item Sign convention (real-is-positive): take $s>0$ for real objects and $s'>0$ for real images on the opposite side of the lens from the object; $s'<0$ indicates a virtual image on the object side (then $m>0$ and the image is upright).
+    \item Two rays are enough: one comes in parallel to the axis and leaves through $F$; the other comes in through $F$ and leaves parallel.
+    \item Concave, object beyond $F$: real and upside down. It is smaller than the object if $s>2f$ and larger if $f<s<2f$. Object inside $F$: virtual, upright and larger, as in a shaving mirror.
+    \item Convex, any real object: always virtual, upright and smaller. This is why shop and car mirrors show a wide view.
+    \item Flat mirror: $s'=-s$ and $m=1$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Giving a convex mirror a positive $f$. Fix: put in $f=-R/2$ and let the algebra give a negative $s'$.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
-  % Simple principal-ray diagram (converging lens, object inside f -> virtual image)
-  \begin{center}
-    \begin{tikzpicture}[x=0.06cm,y=0.06cm,>=Latex]
-      % Optical axis
-      \draw[-] (-60,0) -- (80,0);
-      % Lens at x=0
-      \draw[thick] (0,-25) -- (0,25);
-      % Focal points at ±60 cm (f=60 cm)
-      \fill (-60,0) circle (1.2pt) node[below=2pt] {$F$};
-      \fill (60,0) circle (1.2pt) node[below=2pt] {$F'$};
-      % Object (arrow) at s=30 cm left of lens (inside focal length)
-      \draw[thick,->] (-30,0) -- (-30,18) node[left] {object};
-      % Principal ray 1: parallel to axis, refracted as if through F'
-      \draw[->] (-30,18) -- (0,18);      % incident
-      \draw[->] (0,18) -- (60,0);         % refracted
-      % Principal ray 2: through center (undeviated)
-      \draw[->] (-30,18) -- (0,0);
-      \draw[->] (0,0) -- (30,-18);
-      % Back-projections of refracted rays to locate virtual image at s'=-60 cm
-      \draw[dashed] (0,18) -- (-60,36);
-      \draw[dashed] (0,0) -- (-60,36);
-      % Image arrow (virtual, upright, magnified)
-      \draw[thick,->,blue] (-60,0) -- (-60,36) node[left] {virtual image};
-    \end{tikzpicture}
-  \end{center}
 \begin{cheatproblem}
-  An object at $s=30\,\text{cm}$ forms an image at $s'=-60\,\text{cm}$ using a thin lens. Find the focal length $f$ and magnification $m$.
-  \begin{solutionbox}
-  Lens equation: $\tfrac{1}{f}=\tfrac{1}{s}+\tfrac{1}{s'}=\tfrac{1}{30}+\tfrac{1}{-60}=\tfrac{1}{60}$, so $f=60\,\text{cm}$.
-  Magnification: $m=-s'/s = -(-60)/30=2$.
-  Since $f>0$, it is a converging lens. Since $s'<0$, the image is virtual. Since $m>0$, the image is upright.
-  \end{solutionbox}
-  \end{cheatproblem}
+  A concave mirror has $f=10\,\text{cm}$. Find the image position and magnification for an object at (a) $30\,\text{cm}$ and (b) $5\,\text{cm}$.
+\begin{solutionbox}
+  (a) $\dfrac1{s'}=\dfrac1{10}-\dfrac1{30}=\dfrac1{15}$, so $s'=15\,\text{cm}$ and $m=-\dfrac{15}{30}=-0.5$: real, upside down, half size, as in the sketch.
+
+  (b) $\dfrac1{s'}=\dfrac1{10}-\dfrac15=-\dfrac1{10}$, so $s'=-10\,\text{cm}$ and $m=-\dfrac{-10}{5}=2$: virtual, upright, twice as large.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  A convex mirror has radius of curvature $40\,\text{cm}$. Find the image of an object $20\,\text{cm}$ in front of it.
+\begin{solutionbox}
+  $f=-R/2=-20\,\text{cm}$, so $\dfrac1{s'}=-\dfrac1{20}-\dfrac1{20}=-\dfrac1{10}$ and $s'=-10\,\text{cm}$. Then $m=-\dfrac{-10}{20}=0.5$: a virtual, upright, half-size image $10\,\text{cm}$ behind the mirror.
+\end{solutionbox}
+\end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Interference and Diffraction \Core}
+\begin{KnowledgePoint}{Thin Lenses and Sign Conventions}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Coherent sources produce interference patterns; finite apertures make the light diffract, establishing angular scales by wavelength/aperture.
+  \Idea A converging lens gathers rays. Hold the object far away, and it makes a real image you can catch on a screen, as a camera does. Hold the object closer than the focal point, and the rays still spread after the lens; your eye traces them back to a larger image. That is a magnifying glass.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[faint] (-3.5,0) -- (4.1,0); \draw[<->,line width=1.1pt] (0,-1.05) -- (0,1.35); \node[below] at (0,-1.05) {lens};
+    \fill (-3,0) circle (1.4pt) node[below=1pt] {$F$}; \fill (3,0) circle (1.4pt) node[below=1pt] {$F'$};
+    \draw[->,strong] (-1.5,0) -- (-1.5,0.9); \node[below] at (-1.5,0) {object};
+    \draw[->] (-1.5,0.9) -- (-0.6,0.9); \draw (-0.6,0.9) -- (0,0.9); \draw[->] (0,0.9) -- (3.8,-0.24);
+    \draw[->] (-1.5,0.9) -- (1.6,-0.96);
+    \draw[faint,dashed] (0,0.9) -- (-3,1.8) -- (-1.5,0.9);
+    \draw[->,line width=1pt,black!45] (-3,0) -- (-3,1.8); \node[left] at (-3.05,1.4) {virtual image};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\text{Double-slit maxima: } d\sin\theta=m\lambda,\\
-    &\text{Single-slit minima: } a\sin\theta=m\lambda,\ m=\pm1,\pm2,\dots
-  \end{aligned}\right.
+    \frac{1}{f}=\frac{1}{s}+\frac{1}{s'},\qquad m=\frac{h'}{h}=-\frac{s'}{s}.
   \]
 
-  \textbf{Variable definitions:} $d$ slit separation; $a$ slit width; $\lambda$ wavelength; $\theta$ diffraction angle.
+  \Vars $f$ focal length: positive for converging, negative for diverging lenses; $s$ object distance; $s'$ image distance; $m$ magnification; $h',h$ image and object heights.
 
-  \textbf{Prerequisites \& scope:} Small-angle approximations $\sin\theta\approx\theta$ valid near axis; coherence required for stable fringes.
+  \Scope Thin lens, rays close to the axis. Real is positive: $s'>0$ is a real image on the \emph{far} side of the lens; $s'<0$ is a virtual image on the same side as the object.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Map angles to screen positions with $y\approx L\tan\theta\approx L\theta$ for small $\theta$.
-    \item To resolve features, compare $\lambda$ to $a$ and $d$ to predict fringe spacing/envelope width.
+    \item Sketch two rays to check the algebra: one parallel to the axis that leaves through $F'$, one straight through the center.
+    \item $m<0$ means upside down; $|m|>1$ means larger.
+    \item Two lenses: the image from the first is the object for the second. If it would form beyond the second lens, its object distance there is negative.
+    \item A converging lens can throw a real image on a screen only if object and screen are at least $4f$ apart.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Mixing two sign conventions. Fix: use ``real is positive'' for both mirrors and lenses, as in this guide.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  An object at $s=30\,\text{cm}$ forms an image at $s'=-60\,\text{cm}$ using a thin lens. Find the focal length $f$ and magnification $m$.
+  \begin{solutionbox}
+  $\dfrac{1}{f}=\dfrac{1}{30}+\dfrac{1}{-60}=\dfrac{1}{60}$, so $f=60\,\text{cm}$, and $m=-\dfrac{-60}{30}=2$.
+
+  $f>0$: converging lens. $s'<0$: virtual image. $m>0$: upright. This is the case in the sketch.
+  \end{solutionbox}
+  \end{cheatproblem}
+\end{KnowledgePoint}
+
+\begin{KnowledgePoint}{Interference and Diffraction}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea Drop two stones in a pond. Where crest meets crest the water jumps; where crest meets trough it stays flat. Light from two slits does the same and paints bright and dark stripes. What decides is how much farther one wave had to travel.
+
+  \begin{sketch}
+    \draw[line width=1.4pt] (0,-1.1) -- (0,-0.58) (0,-0.42) -- (0,0.42) (0,0.58) -- (0,1.1);
+    \draw[<->] (-0.35,-0.5) -- (-0.35,0.5); \node[left] at (-0.35,0) {$d$};
+    \draw[faint,dashed] (0,0) -- (5,0); \draw (0,0.5) -- (5,1.2); \draw (0,-0.5) -- (5,1.2); \draw[faint] (0,0) -- (5,1.2);
+    \draw (3.2,0) arc (0:13.5:3.2); \node at (3.5,0.28) {$\theta$};
+    \draw[strong] (5,-1.35) -- (5,1.75); \node[above] at (5,1.75) {screen};
+    \foreach \y in {-1.2,0,1.2} \draw[line width=3pt,black!35] (5.12,\y-0.18) -- (5.12,\y+0.18);
+    \node[right] at (5.25,1.2) {$m=1$}; \node[right] at (5.25,0) {$m=0$}; \node[right] at (5.25,-1.2) {$m=-1$};
+    \draw[<->] (0,-1.5) -- (5,-1.5); \node[below] at (2.5,-1.5) {$L$};
+  \end{sketch}
+
+  \Formulas
+  \[
+  \left\{\begin{aligned}
+    &\text{Two slits, bright: } d\sin\theta=m\lambda,\quad \text{dark: } d\sin\theta=(m+\tfrac12)\lambda,\quad m=0,\pm1,\pm2,\dots\\
+    &\text{Stripe spacing: } \Delta y\approx\frac{\lambda L}{d},\qquad \text{one slit, dark: } a\sin\theta=m\lambda,\quad m=\pm1,\pm2,\dots
+  \end{aligned}\right.
+  \]
+
+  \Vars $d$ distance between the slits; $a$ width of one slit; $\lambda$ wavelength; $\theta$ angle from the center line; $L$ distance to the screen.
+
+  \Scope Both slits lit by the same source in step, screen far away ($L\gg d$). The spacing formula also needs small angles.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Smaller slits or smaller spacing give a \emph{wider} pattern.
+    \item The highest order you can see is the largest $m$ with $m\lambda\le d$.
+    \item In thin films, a reflection off a material with larger $n$ flips the wave, which counts as an extra $\lambda/2$. Inside the film the wavelength is $\lambda/n$.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Treating the two $m\lambda$ rules as the same. For two slits $m\lambda$ is bright; for one slit it is dark.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -134,10 +202,9 @@
   \begin{cheatproblem}
   For double-slit with spacing $d$ and wavelength $\lambda$, what is the angle of the $m$-th bright fringe?
   \begin{solutionbox}
-  $d\sin\theta=m\lambda \Rightarrow \theta=\arcsin(m\lambda/d)$ (small-angle: $\theta\approx m\lambda/d$).
+  $d\sin\theta=m\lambda \Rightarrow \theta=\arcsin(m\lambda/d)$, which exists only when $|m|\lambda\le d$. For small angles, $\theta\approx m\lambda/d$ in radians.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
-
 
 \UnitProblemLinks{optics}

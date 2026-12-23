@@ -1,96 +1,121 @@
-\Unit[Angular kinematics; torque ($|\boldsymbol{\tau}|=rF\sin\theta$); moment of inertia; $\tau_{\text{net}}=I\alpha$; rotational kinetic energy; angular momentum and conservation; rolling without slipping; inertia integrals]{Rotational Motion}
+\Unit[Angular motion and torque; static balance; angular momentum and its conservation; rolling without slipping; computing moments of inertia {\Extension}]{Rotational Motion}
 \label{unit:rotation}
 
-\begin{KnowledgePoint}{Angular Kinematics and Dynamics \Core}
+\begin{KnowledgePoint}{Angular Kinematics and Dynamics}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept description:} Rotational motion is analog to linear motion: torque is the rotational analog to force, and moment of inertia of mass.
+  \Idea Push a door near the hinge and it barely moves; push at the handle and it swings easily. Turning depends on how hard you push and on how far from the axis you push. That combination is torque. Mass far from the axis is harder to spin up, and moment of inertia measures this.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \fill (0,0) circle (1.6pt) node[left] {axis}; \draw[strong] (0,0) -- (3,0); \node[below] at (1.5,0) {$r$};
+    \draw[->,strong] (3,0) -- (4,1.2) node[right] {$F$};
+    \draw[faint,dashed] (3,0) -- (4.1,0); \draw (3.5,0) arc (0:50.2:0.5); \node at (3.72,0.28) {$\theta$};
+    \draw[->] (3,0) -- (3,1.2) node[left] {$F\sin\theta$}; \draw[faint,dashed] (3,1.2) -- (4,1.2);
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\omega=\frac{d\theta}{dt},\quad \alpha=\frac{d\omega}{dt},\ \text{with constant-}\alpha\ \text{kinematics}.\\
-&\boldsymbol{\tau}=\vec r\times\vec F,\quad |\boldsymbol{\tau}|=r_\perp F=rF\sin\theta,\quad \sum \tau=I\alpha,\\
-    &K_r=\tfrac12 I\omega^2,\quad P=\tau\,\omega.
+    &\tau=rF\sin\theta=r_\perp F,\quad \sum \tau=I\alpha,\quad I=\sum m_ir_i^2,\\
+    &K_{\text{rot}}=\tfrac12 I\omega^2,\quad P=\tau\omega,\\
+    &\omega=\omega_0+\alpha t,\quad \Delta\theta=\omega_0t+\tfrac12\alpha t^2,\quad \omega^2=\omega_0^2+2\alpha\,\Delta\theta\ (\text{constant }\alpha).
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $\theta,\omega,\alpha$ angular position/velocity/acceleration; $\tau$ torque; $I$ moment of inertia.
+  \Vars $\theta$ (in the torque formula) angle between $\vec r$ and $\vec F$; $r_\perp$ distance from the axis to the line of the force; $\Delta\theta,\omega,\alpha$ angle turned, angular velocity, angular acceleration; $I$ moment of inertia.
 
-  
-  
-  \textbf{Prerequisites \& scope:} Rigid body about a fixed axis; $I$ constant in time.
+  \Scope Rigid body turning about a fixed axis, or about an axis of fixed direction through its center of mass. Angles in radians. A point at distance $r$ has $v=\omega r$, $a_t=\alpha r$ and $a_c=\omega^2r$.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Use the perpendicular lever arm $r_\perp$ for torques; sum about convenient pivots to kill unknown forces.
-    \item Prefer energy when forces are complicated but conservative; otherwise use $\sum \tau=I\alpha$ about the COM or a fixed axis.
+    \item Every straight-line formula has a rotating twin: $x\to\theta$, $v\to\omega$, $a\to\alpha$, $F\to\tau$, $m\to I$.
+    \item For something that must not move, use both $\sum\vec F=0$ and $\sum\tau=0$. Put the pivot where an unknown force acts, and that force drops out.
+    \item A block tips over when the vertical line through its center of mass falls outside its base.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Mixing signs of torques from different reference senses. Fix: choose a positive rotation sense and stick with it.
+    \item Mixing clockwise and counterclockwise torques with the same sign. Fix: choose one sense as positive at the start.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
 \begin{cheatproblem}
-  A disk of radius $r=0.5\,\text{m}$ and moment of inertia $I=2\,\text{kg·m}^2$ experiences a net torque $\tau=10\,\text{N·m}$. Find its angular acceleration.
+  A disk of radius $r=0.5\,\text{m}$ and moment of inertia $I=2\,\text{kg}\cdot\text{m}^2$ experiences a net torque $\tau=10\,\text{N}\cdot\text{m}$. Find its angular acceleration.
 \begin{solutionbox}
-  $\alpha=\dfrac{\tau}{I}=\dfrac{10}{2}=5\,\text{rad/s}^2$.
+  $\alpha=\dfrac{\tau}{I}=\dfrac{10}{2}=5\,\text{rad/s}^2$. The radius is not needed, since the torque is given.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A flywheel rotating at $\omega=20\,\text{rad/s}$ has $I=5\,\text{kg·m}^2$. Find its rotational kinetic energy.
+  A flywheel rotating at $\omega=20\,\text{rad/s}$ has $I=5\,\text{kg}\cdot\text{m}^2$. Find its rotational kinetic energy.
 \begin{solutionbox}
-  $K_r=\tfrac12 I\omega^2=\tfrac12\cdot5\cdot400=1000\,\text{J}$.
+  $K_{\text{rot}}=\tfrac12 I\omega^2=\tfrac12\cdot5\cdot400=1000\,\text{J}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Angular Momentum and Conservation \Core}
+\begin{KnowledgePoint}{Angular Momentum and Conservation}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Explanation of concept:} Angular momentum is conserved when no external torque is applied.
+  \Idea A spinning skater pulls in her arms and spins faster. Nobody pushed her. Her mass moved closer to the axis, so $I$ dropped, and $\omega$ had to rise to keep the product $I\omega$ the same.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[faint] (0,-0.9) -- (0,0.9); \draw[strong] (-1.5,0) -- (1.5,0);
+    \draw[body] (-1.5,0) circle (0.17) (1.5,0) circle (0.17);
+    \draw[->] (0.35,0.62) arc (20:320:0.37 and 0.12); \node[below] at (0,-0.9) {large $I$, small $\omega$};
+    \begin{scope}[shift={(5,0)}]
+      \draw[faint] (0,-0.9) -- (0,0.9); \draw[strong] (-0.6,0) -- (0.6,0);
+      \draw[body] (-0.6,0) circle (0.17) (0.6,0) circle (0.17);
+      \draw[->,line width=1.6pt] (0.35,0.62) arc (20:320:0.37 and 0.12);
+      \node[below] at (0,-0.9) {small $I$, large $\omega$};
+    \end{scope}
+    \draw[->] (2.1,0) -- (3.6,0) node[midway,above] {pull in};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &L_{\rm axis}=I\omega\ (\text{about a fixed axis}),\quad \sum\vec\tau_{\text{ext}}=\frac{d\vec L}{dt}.\\
-    &\text{If }\sum \tau_{\text{ext}}=0,\ \vec L\ \text{conserved}.
+    &L=I\omega\ (\text{rigid body, fixed axis}),\qquad L=mvr_\perp\ (\text{moving particle}),\\
+    &\sum\tau_{\text{ext}}=\frac{dL}{dt};\qquad \sum\tau_{\text{ext}}=0\ \Rightarrow\ I_i\omega_i=I_f\omega_f.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $\vec L$ angular momentum; $I$ moment of inertia.
+  \Vars $L$ angular momentum about the chosen axis; $r_\perp$ distance from the axis to the particle's line of motion; $\tau_{\text{ext}}$ torque from outside the system.
 
-  \textbf{Prerequisites \& scope:} Axis and point of reference must be specified; rolling applies at instantaneous point of contact.
+  \Scope Use the same axis for every $L$ and $\tau$. $L$ is conserved about an axis when the outside torques \emph{about that axis} add to zero, even if outside forces exist.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item For isolated systems with negligible external torques, apply $\vec L$ conservation about a fixed axis.
-    \item Choose the reference point wisely to eliminate unknown torques.
+    \item When something lands on, or lets go of, a turntable, take the axle as the axis. The axle's force has no lever arm, so $L$ is conserved.
+    \item A particle moving in a straight line also has angular momentum about an axis: $mv$ times how far off-center its line passes.
+    \item Gravity points straight at the Sun, so it exerts no torque on a comet about the Sun. At the closest and farthest points $r_1v_1=r_2v_2$: closer means faster.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Forgetting that static friction can act either way in rolling. Fix: determine its direction from torque/acceleration requirements.
+    \item Assuming that kinetic energy is conserved too. With $L$ fixed, $K=L^2/(2I)$, so $K$ changes whenever $I$ does.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
 \begin{cheatproblem}
-  A disk of radius $R$ rolls without slipping at $v_{cm}=5\,\text{m/s}$. Find $\omega$.
+  A skater spins at $2.0\,\text{rad/s}$ with arms out, $I_i=4.0\,\text{kg}\cdot\text{m}^2$. She pulls her arms in so that $I_f=1.6\,\text{kg}\cdot\text{m}^2$. Ignore friction with the ice. Find her new angular speed and the change in kinetic energy.
 \begin{solutionbox}
-  $v_{cm}=\omega R\Rightarrow\omega=\dfrac{v_{cm}}{R}=\dfrac{5}{R}\,\text{rad/s}$.
+  $I_i\omega_i=I_f\omega_f$ gives $\omega_f=\dfrac{4.0\cdot2.0}{1.6}=5.0\,\text{rad/s}$.
+
+  $K$ goes from $\tfrac12\cdot4.0\cdot2.0^2=8.0\,\text{J}$ to $\tfrac12\cdot1.6\cdot5.0^2=20\,\text{J}$. The extra $12\,\text{J}$ comes from her muscles, which do work pulling the arms inward.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A solid sphere ($I=\tfrac25 mR^2$) rolls without slipping at $\omega=10\,\text{rad/s}$ and $v_{cm}=2\,\text{m/s}$. Find its total kinetic energy if $m=3\,\text{kg}$.
+  A $25\,\text{kg}$ child runs at $4.0\,\text{m/s}$ along a line tangent to the rim of a playground platform that is at rest, and jumps on at the rim. The platform is a uniform disk of mass $100\,\text{kg}$ and radius $2.0\,\text{m}$ on a frictionless axle. Find the angular speed afterward.
 \begin{solutionbox}
-  Using no-slip $v_{cm}=\omega R$, we have $I\omega^2=\tfrac25 mR^2\omega^2=\tfrac25 m v_{cm}^2$. Thus
-  $K=\tfrac12 m v_{cm}^2+\tfrac12 I\omega^2=\Big(\tfrac12+\tfrac15\Big)m v_{cm}^2=\tfrac{7}{10}\,m v_{cm}^2=\tfrac{7}{10}\cdot3\cdot4=8.4\,\text{J}$.
+  About the axle, only the child has angular momentum at first: $L=mvR=25\cdot4.0\cdot2.0=200\,\text{kg}\cdot\text{m}^2/\text{s}$.
+
+  Afterward they turn together: $I=\tfrac12MR^2+mR^2=200+100=300\,\text{kg}\cdot\text{m}^2$. So $\omega=200/300\approx0.67\,\text{rad/s}$.
+
+  Kinetic energy drops from $200\,\text{J}$ to about $67\,\text{J}$, because jumping on is an inelastic collision. Ordinary momentum is not conserved either, since the axle pushes on the platform. Angular momentum about the axle is.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
@@ -98,88 +123,127 @@
 \begin{KnowledgePoint}{Moments of Inertia \Extension}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept description:} Moment of inertia is a measure of resistance to angular acceleration; composition rules and standard shapes allow for rapid calculation.
-  
-  \textbf{Core formulas:}
+  \Idea Hold a broom in the middle and twist it; then hold it at one end and swing it. The same broom feels much heavier the second time, because more of its mass is far away and distance counts squared.
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &I=\int r^2\,dm\ (\text{axis distance }r),\\
+    &I=\sum m_ir_i^2=\int r^2\,dm,\\
     &\text{Parallel axis: } I=I_{\text{cm}}+Md^2,\\
-    &\text{Perpendicular axis (planar lamina): } I_z=I_x+I_y.
+    &\text{Perpendicular axis (flat sheet in the }xy\text{ plane): } I_z=I_x+I_y.
   \end{aligned}\right.
   \]
-  
-  \textbf{Variable definitions:} $I_{\text{cm}}$ about COM axis; $d$ offset; $M$ total mass.
-  
-  
-  \textbf{Prerequisites \& scope:} Perpendicular-axis requires lamina in the plane; parallel-axis requires fixed, parallel axes.
+
+  \begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lll@{}}
+    Shape & Axis & $I$\\ \hline
+    Hoop or thin cylinder shell & through the center, along its axis & $MR^2$\\
+    Solid disk or cylinder & through the center, along its axis & $\tfrac12MR^2$\\
+    Solid sphere & through the center & $\tfrac25MR^2$\\
+    Thin spherical shell & through the center & $\tfrac23MR^2$\\
+    Thin rod & through the middle, across the rod & $\tfrac1{12}ML^2$
+  \end{tabular}\end{center}
+
+  \Vars $r$ distance from the axis (not from the center); $I_{\text{cm}}$ value for the parallel axis through the center of mass; $d$ distance between the two axes; $M$ total mass.
+
+  \Scope The table is for uniform bodies. In the parallel-axis rule one axis must pass through the center of mass. The perpendicular-axis rule is only for flat, thin shapes.
   \end{formulabox}
-  
+
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Decompose into standard shapes and sum moments about the same axis.
-    \item Use symmetry to eliminate products of inertia; choose axes through COM when possible.
+    \item Break a body into standard shapes, find each $I$ about the \emph{same} axis, and add.
+    \item The axis through the center of mass gives the smallest $I$ among parallel axes.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Applying perpendicular-axis to 3D bodies. Fix: valid only for planar laminae.
+    \item Using the parallel-axis rule between two axes when neither passes through the center of mass. Fix: go through the center of mass in two steps.
   \end{itemize}
   \end{heuristicsbox}
-  
+
   \KPProblems
 \begin{cheatproblem}
-  A thin rod of mass $m$ and length $L$ rotates about one end. Find its moment of inertia.
+  A thin uniform rod of mass $m$ and length $L$ rotates about an axis through one end, perpendicular to the rod. Find its moment of inertia.
 \begin{solutionbox}
-  $I=\int_0^L x^2\,dm=\int_0^L x^2\dfrac{m}{L}\,dx=\dfrac{m}{L}\dfrac{L^3}{3}=\dfrac{mL^2}{3}$.
+  A slice $dx$ at distance $x$ has mass $\dfrac{m}{L}\,dx$, so $I=\int_0^L x^2\dfrac{m}{L}\,dx=\dfrac{m}{L}\dfrac{L^3}{3}=\dfrac{mL^2}{3}$.
+
+  The parallel-axis rule agrees: $\tfrac1{12}mL^2+m(L/2)^2=\tfrac13mL^2$.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  A disk of mass $M$ and radius $R$ has $I_{cm}=\tfrac12 MR^2$. Using the parallel-axis theorem, find $I$ about a point on its rim.
+  A uniform disk of mass $M$ and radius $R$ has $I_{\text{cm}}=\tfrac12 MR^2$ about its central axis. Find $I$ about a parallel axis through a point on its rim.
 \begin{solutionbox}
-  $I=I_{cm}+MR^2=\tfrac12 MR^2+MR^2=\tfrac32 MR^2$.
+  $I=I_{\text{cm}}+MR^2=\tfrac12 MR^2+MR^2=\tfrac32 MR^2$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Rolling Without Slipping \Core}
+\begin{KnowledgePoint}{Rolling Without Slipping}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept description:} Rolling is a mixture of translation of the center of mass and rotation; the no-slip condition ties them together.
+  \Idea A rolling wheel moves forward and spins at once. If it does not slip, one turn carries it forward by exactly one circumference. The point touching the ground is momentarily at rest, and the top moves twice as fast as the center.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[faint] (-1.8,-0.9) -- (2.6,-0.9); \draw (0,0) circle (0.9); \fill (0,0) circle (1.2pt);
+    \draw[->,strong] (0,0) -- (0.85,0); \node[right] at (0.9,0) {$v_{\text{cm}}$};
+    \draw[->,strong] (0,0.9) -- (1.7,0.9) node[right] {$2v_{\text{cm}}$};
+    \fill (0,-0.9) circle (1.6pt); \node[below] at (0,-0.92) {at rest for an instant};
+    \draw[->] (-1.1,-0.3) arc (195:160:1.15); \node[left] at (-1.15,0) {$\omega$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &v_{\text{cm}}=\omega R,\\
-    &K=\tfrac12 M v_{\text{cm}}^2+\tfrac12 I\omega^2.\\
+    &v_{\text{cm}}=\omega R,\quad a_{\text{cm}}=\alpha R,\quad K=\tfrac12 M v_{\text{cm}}^2+\tfrac12 I_{\text{cm}}\omega^2,\\
+    &\text{Released from rest, down a height }h\text{: }v_{\text{cm}}=\sqrt{\frac{2gh}{1+I_{\text{cm}}/(MR^2)}}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $R$ radius; $M$ mass; $I$ moment of inertia; $v_{\text{cm}}$ center-of-mass speed.
+  \Vars $R$ radius; $M$ mass; $I_{\text{cm}}$ moment of inertia about the center; $v_{\text{cm}}$ speed of the center.
+
+  \Scope Rigid round body, no slipping, surface at rest. Static friction then does no work, so mechanical energy is conserved on a ramp.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Static friction can accelerate or decelerate a rolling body. For a rigid body rolling without slipping on a stationary surface, the contact point is instantaneously at rest and static friction does no work on the body.
-    \item Use energy for ramp problems; use $\sum \tau=I\alpha$ when forces/accelerations are requested.
+    \item In a race down a ramp, only the shape counts, not mass or radius: solid sphere first, then solid cylinder, then hoop. The hoop puts the largest share of its energy into spinning.
+    \item Use energy for speeds. Use $\sum F=Ma$ together with $\sum\tau=I\alpha$ for accelerations and friction.
+    \item To find which way static friction points, ask what the bottom would do on ice. Friction opposes that slip.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Assuming that static friction always points backward, or that it equals $\mu_sN$. Fix: solve for it.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
+\begin{cheatproblem}
+  A disk of radius $R$ rolls without slipping at $v_{\text{cm}}=5\,\text{m/s}$. Find $\omega$.
+\begin{solutionbox}
+  $v_{\text{cm}}=\omega R\Rightarrow\omega=\dfrac{v_{\text{cm}}}{R}=\dfrac{5\,\text{m/s}}{R}$.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  A solid sphere ($I=\tfrac25 mR^2$) of mass $m=3\,\text{kg}$ rolls without slipping at $\omega=10\,\text{rad/s}$ and $v_{\text{cm}}=2\,\text{m/s}$. Find its total kinetic energy.
+\begin{solutionbox}
+  No slipping gives $I\omega^2=\tfrac25 mR^2\omega^2=\tfrac25 m v_{\text{cm}}^2$.
+
+  $K=\tfrac12 m v_{\text{cm}}^2+\tfrac12 I\omega^2=\Big(\tfrac12+\tfrac15\Big)m v_{\text{cm}}^2=\tfrac{7}{10}\cdot3\cdot4=8.4\,\text{J}$.
+\end{solutionbox}
+\end{cheatproblem}
   \begin{cheatproblem}
-  A solid cylinder of mass $m$ and radius $R$ is released from rest to roll without slipping down an incline of height $h$. Find its speed at the bottom.
+  A solid cylinder of mass $m$ and radius $R$ is released from rest and rolls without slipping down an incline of height $h$. Find its speed at the bottom.
   \begin{solutionbox}
-  Energy: $mgh=\tfrac12 m v_{cm}^2+\tfrac12 I\omega^2=\tfrac12 m v_{cm}^2+\tfrac12(\tfrac12 mR^2)(v_{cm}^2/R^2)=\tfrac12 m v_{cm}^2+\tfrac14 m v_{cm}^2=\tfrac34 m v_{cm}^2$, so $v_{cm}=\sqrt{\tfrac{4}{3}gh}$.
+  Energy: $mgh=\tfrac12 m v_{\text{cm}}^2+\tfrac12(\tfrac12 mR^2)\dfrac{v_{\text{cm}}^2}{R^2}=\tfrac34 m v_{\text{cm}}^2$, so $v_{\text{cm}}=\sqrt{\tfrac{4}{3}gh}$. A frictionless slide would give $\sqrt{2gh}$, which is faster, because none of the energy goes into spinning.
   \end{solutionbox}
   \end{cheatproblem}
   \begin{cheatproblem}
   A solid sphere rolls without slipping down a rough incline under gravity. Determine the direction of static friction on the sphere.
   \begin{solutionbox}
-  Gravity acts through the center, so static friction supplies the torque needed for rolling. It points up the incline, producing rotation in the direction of motion. In a different driven-rolling situation the friction direction can differ; velocity alone does not determine it.
+  Up the incline. On ice the sphere would slide down without spinning, so the bottom would slip downhill; friction opposes that. It is also the only force with a torque about the center, and pointing uphill it turns the sphere in the direction it rolls.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
-
 
 \UnitProblemLinks{rotation}

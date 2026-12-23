@@ -1,34 +1,43 @@
-\Unit[Vectors vs scalars; constant-acceleration (SUVAT); projectile motion (same-level range/time/height); uniform circular motion ($a_c=v^2/r$, $T=2\pi r/v$); relative motion; calculus forms $v=dx/dt$, $a=dv/dt$ {\Extension}; areas under $v$--$t$ and $a$--$t$ graphs {\Extension}]{Kinematics}
+\Unit[Vectors and components; constant acceleration (SUVAT); projectiles; uniform circular motion; relative motion; calculus forms and graph areas {\Extension}]{Kinematics}
 \label{unit:kinematics}
 
-\begin{KnowledgePoint}{Vectors \& Components \Core}
+\begin{KnowledgePoint}{Vectors \& Components}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Vectors have both magnitude and direction. The decomposition of a vector into orthogonal components translates geometric relations into algebraic relations such that calculations are simple component arithmetic.
+  \Idea An arrow pointing up and to the right is just a walk to the right followed by a walk up. Once you know the two walks, geometry turns into ordinary addition.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \coordinate (O) at (0,0); \coordinate (X) at (2.6,0); \coordinate (V) at (2.6,1.7);
+    \draw[->] (O) -- node[below] {$v_x$} (X);
+    \draw[->] (X) -- node[right] {$v_y$} (V);
+    \draw[->,strong] (O) -- node[above left] {$\vec v$} (V);
+    \pic[draw,angle radius=17pt,"$\theta$",angle eccentricity=1.4] {angle=X--O--V};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &\vec v=(v_x,v_y)\ (\text{2D}),\quad v=\|\vec v\|=\sqrt{v_x^2+v_y^2},\\
+    &v_x=v\cos\theta,\quad v_y=v\sin\theta,\quad v=\lVert\vec v\rVert=\sqrt{v_x^2+v_y^2},\quad \tan\theta=\frac{v_y}{v_x},\\
     &\text{Unit vectors: }\hat\imath=(1,0),\ \hat\jmath=(0,1),\ \vec v=v_x\hat\imath+v_y\hat\jmath.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $v_x,v_y$ scalar components; $v$ speed (magnitude of velocity); $\hat\imath,\hat\jmath$ orthonormal basis.
+  \Vars $v_x,v_y$ components, which can be negative; $v$ length of the arrow; $\theta$ angle from the $+x$ axis.
 
-
-  \textbf{Prerequisites \& scope:} Axes must be orthogonal for Pythagorean magnitude; extend to 3D with $\hat k$ and $v=\sqrt{v_x^2+v_y^2+v_z^2}$.
+  \Scope The two axes must be perpendicular. In 3D add a third walk: $v=\sqrt{v_x^2+v_y^2+v_z^2}$.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Align axes with directions of steepest slopes and launch angles to reduce components.
-    \item Separate vectors before writing equations (Newton's laws, kinematics) to prevent late trigonometry.
+    \item Point one axis along the motion or along the slope, so that most vectors have only one component.
+    \item Split every vector into components first, then write one equation for $x$ and one for $y$.
+    \item To add vectors, add the $x$ parts and the $y$ parts separately.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistakes
   \begin{itemize}[leftmargin=*]
-    \item Mixing magnitude and component equations. Solution: write separate equations for $x$ and $y$ and add if applicable.
+    \item Adding lengths instead of components: $3$ east plus $4$ north is $5$, not $7$.
+    \item Trusting $\arctan(v_y/v_x)$ when $v_x<0$. The calculator returns the opposite direction, so add $180^\circ$.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -42,87 +51,108 @@
 \begin{cheatproblem}
   A force of $100\,\text{N}$ acts at $30^\circ$ above the positive horizontal axis. Find its horizontal and vertical components.
 \begin{solutionbox}
-  $F_x=100\cos30^\circ=50\sqrt3\,\text{N}$, $F_y=100\sin30^\circ=50\,\text{N}$.
+  $F_x=100\cos30^\circ=50\sqrt3\approx86.6\,\text{N}$, $F_y=100\sin30^\circ=50\,\text{N}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Constant Acceleration (SUVAT) \Core}
+\begin{KnowledgePoint}{Constant Acceleration (SUVAT)}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Position and velocity are quadratic/linear in time with constant acceleration, providing closed-form relations (SUVAT equations).
+  \Idea Constant acceleration means the speedometer climbs by the same amount every second. The graph of $v$ against $t$ is a straight line, and the area under it is how far you went.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \fill[black!7] (0,0) rectangle (3,0.7);
+    \fill[black!14] (0,0.7) -- (3,1.9) -- (3,0.7) -- cycle;
+    \draw[->] (0,0) -- (3.7,0) node[right] {$t$};
+    \draw[->] (0,0) -- (0,2.3) node[left] {$v$};
+    \draw[strong] (0,0.7) -- (3,1.9);
+    \draw[faint] (3,0) -- (3,1.9);
+    \node[left] at (0,0.7) {$v_0$};
+    \node at (1.5,0.35) {$v_0t$};
+    \node at (2.25,1.05) {$\tfrac12at^2$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &x=x_0+v_0 t+\tfrac12 a t^2,\\
     &v=v_0+at,\\
+    &x=x_0+v_0 t+\tfrac12 a t^2=x_0+\tfrac12(v_0+v)\,t,\\
     &v^2=v_0^2+2a\,(x-x_0).
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $x$ position; $v$ velocity; $a$ constant acceleration; subscript $0$ initial value; $t$ time; $\Delta x=x-x_0$.
+  \Vars $x$ position; $v$ velocity; $a$ acceleration; $t$ time; subscript $0$ marks the starting value.
 
-
-  \textbf{Prerequisites \& scope:} Acceleration must be constant over the interval; otherwise use calculus forms.
+  \Scope Motion along a line with $a$ constant for the whole interval. If $a$ changes, split the motion into pieces or use the calculus forms.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Choose the equation that excludes the unknown you lack (e.g., use $v^2$-form when time is absent).
-    \item Work symbolically until the end to avoid compounding rounding errors.
+    \item List what you know and what you want. Pick the equation that leaves out the quantity you neither know nor want.
+    \item Choose a positive direction once. With up positive, a thrown ball has $a=-9.8\,\text{m/s}^2$ on the way up, at the top and on the way down.
+    \item Keep letters until the last line, then put in numbers.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Applying constant-$a$ formulas when $a=a(t)$ or $a=a(v)$. Fix: switch to calculus forms or energy methods.
+    \item Using one SUVAT equation across a change of acceleration, such as speeding up and then braking. Fix: one set of equations per stage; the end of one stage is the start of the next.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
   \begin{cheatproblem}
-  The velocity of a cart is given by the piecewise function $v(t)=\begin{cases} a t, & 0\le t\le T/2,\\ aT/2, & T/2< t\le T,\end{cases}$ with constant $a>0$. Find the total displacement in time $T$.
+  The velocity of a cart is $v(t)=at$ for $0\le t\le T/2$ and $v(t)=aT/2$ for $T/2<t\le T$, with constant $a>0$. Find the total displacement in time $T$.
   \begin{solutionbox}
-  Area under $v$--$t$: first triangle area $\tfrac12(a\,T/2)(T/2)=\tfrac{aT^2}{8}$; second rectangle area $(aT/2)(T/2)=\tfrac{aT^2}{4}$. Total $\Delta x=\tfrac{3aT^2}{8}$.
+  Area under $v$--$t$: the triangle gives $\tfrac12(a\,T/2)(T/2)=\tfrac{aT^2}{8}$ and the rectangle gives $(aT/2)(T/2)=\tfrac{aT^2}{4}$. Total $\Delta x=\tfrac{3aT^2}{8}$.
   \end{solutionbox}
   \end{cheatproblem}
 \begin{cheatproblem}
   A car accelerates uniformly from rest to $20\,\text{m/s}$ in $4\,\text{s}$. Find the acceleration and distance traveled.
 \begin{solutionbox}
   $a=\dfrac{v-v_0}{t}=\dfrac{20-0}{4}=5\,\text{m/s}^2$. Distance $\Delta x=v_0 t+\tfrac12 a t^2=0+\tfrac12\cdot5\cdot16=40\,\text{m}$.
-  \end{solutionbox}
+\end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Projectile (Equal Heights) \Core}
+\begin{KnowledgePoint}{Projectile (Equal Heights)}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Horizontal and vertical motions independent in uniform gravity. Decomposition into components provides closed-form solutions for flight time, range, and peak height at the same launch/landing height.
+  \Idea Drop one ball and throw another sideways from the same height: they land together. Sideways motion and falling do not know about each other, so solve them separately and let the clock connect them.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[->] (-0.2,0) -- (5.8,0) node[right] {$x$};
+    \draw[strong] plot[domain=0:5,samples=60] (\x,{1.12*\x-0.224*\x*\x});
+    \draw[->] (0,0) -- (0.9,1.008) node[left] {$\vec v_0$};
+    \draw (0.45,0) arc (0:48.2:0.45); \node at (0.68,0.26) {$\theta$};
+    \fill (2.5,1.4) circle (1.4pt); \draw[->] (2.5,1.4) -- (3.4,1.4) node[right] {$v_y=0$ here};
+    \draw[<->,faint] (2.5,0.03) -- (2.5,1.35); \node[right] at (2.5,0.65) {$H$};
+    \draw[<->,faint] (0,-0.22) -- (5,-0.22); \node[below] at (2.5,-0.22) {$R$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &T=\frac{2v_0\sin\theta}{g},\\
-    &R=\frac{v_0^2\sin2\theta}{g},\\
-    &H=\frac{v_0^2\sin^2\theta}{2g}.
+    &x=v_0\cos\theta\;t,\quad y=v_0\sin\theta\;t-\tfrac12gt^2,\\
+    &T=\frac{2v_0\sin\theta}{g},\quad R=\frac{v_0^2\sin2\theta}{g},\quad H=\frac{v_0^2\sin^2\theta}{2g}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $v_0$ launch speed; $\theta$ launch angle; $g$ gravitational acceleration; $T$ flight time; $R$ range; $H$ apex height.
+  \Vars $v_0$ launch speed; $\theta$ launch angle; $T$ flight time; $R$ range; $H$ peak height above the launch point.
 
-  \textbf{Prerequisites \& scope:} Launch/landing at equal heights; neglect air resistance; for unequal heights, solve quadratic in $t$.
+  \Scope No air resistance, constant $g$. The formulas for $T$ and $R$ also need landing at the launch height. For other heights, solve $y(t)=y_{\text{land}}$ for $t$ first.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
-  % (title removed per style unification)
   \begin{itemize}[leftmargin=*]
-    \item Separate $x$ and $y$ equations; eliminate $t$ or use symmetry about the apex for time splits.
-    \item For maximum range at equal heights, use $\theta=45^\circ$.
+    \item Find the time from the vertical motion, then use it in the horizontal motion.
+    \item At equal heights the path is symmetric: half the time up, half the time down, and it lands at the launch speed.
+    \item At equal heights the range is largest at $45^\circ$, and $\theta$ and $90^\circ-\theta$ give the same range.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using $R$ formula when launch and landing heights differ. Fix: solve general quadratic and then compute $x(T)$.
+    \item Using the range formula for a ball thrown off a cliff. Fix: use $x(t)$ and $y(t)$ directly.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -130,7 +160,11 @@
   \begin{cheatproblem}
   A projectile is launched at speed $v_0$ and angle $\theta$ from flat ground and lands at the same height. Express the time of flight $T$, the maximum height $H$, and the range $R$ in terms of $v_0,\theta,g$.
   \begin{solutionbox}
-  $T=\dfrac{2v_0\sin\theta}{g}$, $H=\dfrac{v_0^2\sin^2\theta}{2g}$, $R=\dfrac{v_0^2\sin2\theta}{g}$, by separating vertical and horizontal components and using constant-$g$ kinematics.
+  Vertically the velocity drops from $v_0\sin\theta$ to $0$ in time $v_0\sin\theta/g$, and the way down takes equally long: $T=\dfrac{2v_0\sin\theta}{g}$.
+
+  At the top $(v_0\sin\theta)^2-2gH=0$, so $H=\dfrac{v_0^2\sin^2\theta}{2g}$.
+
+  Horizontally $R=v_0\cos\theta\;T=\dfrac{2v_0^2\sin\theta\cos\theta}{g}=\dfrac{v_0^2\sin2\theta}{g}$.
   \end{solutionbox}
   \end{cheatproblem}
 
@@ -142,72 +176,84 @@
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Uniform Circular Motion \Core}
+\begin{KnowledgePoint}{Uniform Circular Motion}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept description:} In uniform speed circular motion, the acceleration is centripetal (centerwards) with magnitude $v^2/r$; period and speed are related by circumference.
+  \Idea Swing a ball on a string. If you let go, it leaves in a straight line, so the string must keep pulling it inward just to make it turn. Turning is acceleration even when the speed never changes.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw (0,0) circle (1.05); \fill (0,0) circle (1pt);
+    \coordinate (P) at (35:1.05); \draw[faint] (0,0) -- node[above,black] {$r$} (200:1.05);
+    \fill (P) circle (2pt);
+    \draw[->] (P) -- ++(125:1.05) node[above] {$\vec v$ (along the tangent)};
+    \draw[->,strong] (P) -- ($(P)!0.62!(0,0)$); \node at (0.62,-0.02) {$\vec a_c$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &a_c=\frac{v^2}{r}=\frac{4\pi^2 r}{T^2},\\
-    &T=\frac{2\pi r}{v}.
-  \end{aligned}\right.
+    a_c=\frac{v^2}{r}=\omega^2r=\frac{4\pi^2 r}{T^2},\qquad v=\frac{2\pi r}{T}=\omega r.
   \]
 
-  \textbf{Variable definitions:} $r$ radius; $v$ speed; $T$ period; $a_c$ centripetal acceleration.
+  \Vars $r$ radius; $v$ speed; $T$ period (time for one lap); $\omega=2\pi/T$ angular speed; $a_c$ acceleration toward the center.
 
-  \textbf{Prerequisites \& scope:} Speed constant; acceleration direction changes; for non-uniform circular motion add tangential component.
+  \Scope Constant speed. If the speed also changes, $a_c=v^2/r$ still holds at each instant, and there is an extra component $a_t$ along the tangent.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
-  % (title removed per style unification)
   \begin{itemize}[leftmargin=*]
-    \item Draw radial/tangential components explicitly; set $a_t=0$ for UCM.
-    \item Vertical circle normals: at the top, $T+mg=mv^2/r$; at the bottom, $T-mg=mv^2/r$.
-    \item At the top, a taut-string circular path requires $v_{\text{top}}\ge \sqrt{gr}$; equality is the limiting case $T=0$. Below this speed the string cannot supply the required inward force.
+    \item Draw the real forces, then set (inward forces) $-$ (outward forces) $=mv^2/r$.
+    \item Ball on a string in a vertical circle, with string tension $F_T$: at the top $F_T+mg=mv^2/r$; at the bottom $F_T-mg=mv^2/r$.
+    \item At the top the string stays taut only if $v_{\text{top}}\ge\sqrt{gr}$. At exactly this speed $F_T=0$ and gravity alone does the turning.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Treating centripetal force as an extra force. Fix: centripetal is the net radial component of existing forces.
+    \item Drawing a separate ``centripetal force'' on the diagram. It is only a name for the net inward force made by tension, gravity, friction or the normal force.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
   \begin{cheatproblem}
-  A bead moves in a circle of radius $r$ with period $T$. Compute its speed and centripetal acceleration.
+  A bead moves at constant speed in a circle of radius $r$ with period $T$. Compute its speed and centripetal acceleration.
   \begin{solutionbox}
-  $v=\dfrac{2\pi r}{T}$ and $a_c=\dfrac{v^2}{r}=\dfrac{4\pi^2 r}{T^2}$.
+  One lap is $2\pi r$, so $v=\dfrac{2\pi r}{T}$ and $a_c=\dfrac{v^2}{r}=\dfrac{4\pi^2 r}{T^2}$.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Relative Motion \Core}
+\begin{KnowledgePoint}{Relative Motion}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Relative velocity cancels observer motion: the velocity of $A$ relative to $B$ is $\vec v_A-\vec v_B$.
+  \Idea From a moving car, a parked tree slides backward. To see the world as $B$ sees it, subtract $B$'s velocity from everything.
 
-  \textbf{Core formula:}
+  \begin{sketch}
+    \draw[faint] (-2.6,0) -- (2.6,0) (-2.6,1.75) -- (2.6,1.75);
+    \draw[->] (0,0) -- (-1.2,1.6) node[pos=0.55,left] {$v$ (boat in water)};
+    \draw[->] (-1.2,1.6) -- (0,1.6); \node[above] at (-0.6,1.75) {$u$ (current)};
+    \draw[->,strong] (0,0) -- (0,1.6); \node[right] at (0.05,0.85) {actual path};
+    \draw (-0.5,0) arc (180:126.87:0.5); \node at (-0.72,0.3) {$\alpha$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \vec v_{A/B}=\vec v_A-\vec v_B.
+  \vec v_{A/B}=\vec v_A-\vec v_B,\qquad \vec v_{A/C}=\vec v_{A/B}+\vec v_{B/C}.
   \]
 
-  \textbf{Variable definitions:} $\vec v_{A/B}$ velocity of $A$ relative to $B$; $\vec v_A,\vec v_B$ velocities in an inertial frame.
+  \Vars $\vec v_{A/B}$ velocity of $A$ seen from $B$; $\vec v_A,\vec v_B$ velocities measured in one common frame, usually the ground.
 
-  \textbf{Prerequisites \& scope:} Within Galilean (non-relativistic) regime; in 2D/3D apply component-wise.
+  \Scope Speeds much smaller than the speed of light. Apply the rule to each component.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Move to the target's rest frame to align directions and simplify timing.
-    \item For winds/rivers, remove drift by aiming to oppose the current component.
-    \item For boat speed $v$ relative to the water and current speed $u$, direct crossing requires $v>u$. If $v=u$, canceling the current leaves no speed across the river; if $v<u$, the current cannot be canceled.
+    \item For chasing and meeting problems, sit on one object. The other one then moves at the relative velocity and the first stands still.
+    \item For wind and rivers, write ``velocity over ground $=$ velocity through water $+$ velocity of water'' and draw the triangle.
+    \item To go straight across a river, aim upstream just enough to cancel the current. This needs $v>u$. If $v\le u$, some drift is unavoidable.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Superposing speeds scalarly when directions are different. Remedy: take difference of vectors component-wise.
+    \item Adding or subtracting speeds that point in different directions. Fix: subtract components, not speeds.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -215,7 +261,9 @@
   \begin{cheatproblem}
   A river of width $W$ flows east at speed $u$. A boat of speed $v$ relative to water aims at angle $\alpha$ north of west to land directly across. Find $\alpha$ and the crossing time, assuming $v>u$.
   \begin{solutionbox}
-  Require zero east drift: west component equals current, so $v\cos\alpha=u$ and $\alpha=\arccos(u/v)$. North component is $v\sin\alpha=\sqrt{v^2-u^2}$, so time $t=\dfrac{W}{\sqrt{v^2-u^2}}$.
+  No eastward drift means the westward part of the boat's velocity cancels the current: $v\cos\alpha=u$, so $\alpha=\arccos(u/v)$.
+
+  The northward part is $v\sin\alpha=\sqrt{v^2-u^2}$, which gives the crossing time $t=\dfrac{W}{\sqrt{v^2-u^2}}$.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
@@ -223,34 +271,43 @@
 \begin{KnowledgePoint}{Calculus Forms \& Graph Areas \Extension}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} With acceleration varying, kinematics is found by integrating velocity and acceleration; graph areas are summaries of change.
+  \Idea In a tiny time $dt$ you move $v\,dt$, a thin strip under the $v$--$t$ graph. Add up all the strips and you have the displacement, whatever shape the graph has.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \begin{scope}
+      \clip plot[domain=0:3.6,samples=50] (\x,{0.75+0.55*sin(70*\x)+0.12*\x}) -- (3.6,0) -- (0,0) -- cycle;
+      \fill[black!7] (0,0) rectangle (3.6,2.2);
+      \fill[black!28] (1.5,0) rectangle (1.68,2.2);
+    \end{scope}
+    \draw[->] (0,0) -- (4.1,0) node[right] {$t$};
+    \draw[->] (0,0) -- (0,1.9) node[left] {$v$};
+    \draw[strong] plot[domain=0:3.6,samples=50] (\x,{0.75+0.55*sin(70*\x)+0.12*\x});
+    \node[below] at (1.59,0) {$dt$}; \node[anchor=west] at (1.75,0.4) {strip area $v\,dt$};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-    &v=\frac{dx}{dt},\quad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}.\\
-    &v(t)=v(t_0)+\int_{t_0}^t a(\tau)\,d\tau,\quad x(t)=x(t_0)+\int_{t_0}^t v(\tau)\,d\tau.\\
-    &\Delta x=\int v\,dt\ (\text{area under }v\text{--}t),\quad \Delta v=\int a\,dt\ (\text{area under }a\text{--}t).\\
-    &\text{Chain rule: } a=\frac{dv}{dt}=\frac{dv}{dx}\,v\ \Rightarrow\ v\,dv=a(x)\,dx.\\
-    &\text{If }a=\text{const: } v^2=v_0^2+2a\,(x-x_0).
+    &v=\frac{dx}{dt},\quad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}\quad(\text{slopes}),\\
+    &\Delta x=\int v\,dt,\quad \Delta v=\int a\,dt\quad(\text{signed areas}),\\
+    &a=\frac{dv}{dx}\,v\ \Rightarrow\ v\,dv=a(x)\,dx\quad(\text{when }a\text{ depends on position}).
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $x,v,a$ position/velocity/acceleration; $t$ time; integrals are definite over the time interval.
+  \Vars $x,v,a$ position, velocity, acceleration; every integral runs over the time or distance interval you care about.
 
-  \textbf{Prerequisites \& scope:} Differentiability over interval; interpret signed areas for direction-sensitive quantities.
+  \Scope Areas below the axis count as negative. For constant $a$ these reduce to the SUVAT equations.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Read slopes of $x$--$t$ as $v$ and slopes of $v$--$t$ as $a$; use areas for accumulated change.
-    \item When $a=a(v)$ or $a=a(x)$, separate variables via $v\,dv=a\,dx$ to avoid time explicitly.
-    \item If motion crosses turning points where $v=0$, integrate piecewise and track signs to avoid taking an incorrect branch.
+    \item Slope of $x$--$t$ is $v$; slope of $v$--$t$ is $a$; area under $v$--$t$ is displacement; area under $a$--$t$ is change in velocity.
+    \item If $a$ is given as a function of $x$, use $v\,dv=a\,dx$ and time never appears. If $a$ is given as a function of $v$, separate variables in $dv/a(v)=dt$.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Confusing displacement with distance on $v$--$t$ when $v$ changes sign. Fix: integrate absolute value for distance.
+    \item Reporting displacement when the question asks for distance. Fix: if $v$ changes sign, split there and add the sizes of the pieces.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -258,25 +315,23 @@
   \begin{cheatproblem}
   An object has acceleration $a(t)=a_0+bt$ with constants $a_0,b$. If $x(0)=0$ and $v(0)=v_0$, find $x(t)$.
   \begin{solutionbox}
-  Integrate: $v(t)=v_0+\int_0^t(a_0+b\tau)\,d\tau=v_0+a_0 t+\tfrac12 b t^2$. Then $x(t)=\int_0^t v(\tau)\,d\tau=v_0 t+\tfrac12 a_0 t^2+\tfrac16 b t^3$.
+  Integrate once: $v(t)=v_0+\int_0^t(a_0+b\tau)\,d\tau=v_0+a_0 t+\tfrac12 b t^2$.
+
+  Integrate again: $x(t)=\int_0^t v(\tau)\,d\tau=v_0 t+\tfrac12 a_0 t^2+\tfrac16 b t^3$.
   \end{solutionbox}
   \end{cheatproblem}
 
-  \Needspace{18\baselineskip}
   \begin{cheatproblem}
   A particle obeys $\dfrac{dx}{dt}=k\sqrt{x}$ with $k>0$ and $x(0)=0$. Find all solutions for $t\ge0$.
   \begin{solutionbox}
-  Separation is valid only where $x>0$. The particle can remain at $x=0$ until any $t_0\ge0$ and then move:
+  Separating variables divides by $\sqrt x$, so it is valid only where $x>0$. The particle can sit at $x=0$ until any time $t_0\ge0$ and then move:
   \[
   x(t)=\begin{cases}0,&0\le t\le t_0,\\
   \dfrac{k^2}{4}(t-t_0)^2,&t>t_0.\end{cases}
   \]
-  The identically zero solution also works. The initial value alone does not select a unique solution.
+  Staying at $x=0$ forever is also a solution. The starting value alone does not pick out one motion.
   \end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
-
-
-% -------- Placeholders for remaining Mechanics Units (skeletons only) --------
 
 \UnitProblemLinks{kinematics}

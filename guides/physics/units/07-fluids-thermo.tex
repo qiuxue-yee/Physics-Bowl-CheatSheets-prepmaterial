@@ -1,39 +1,40 @@
-\Unit[Hydrostatics (pressure/buoyancy); continuity; Bernoulli; ideal gas; First Law and engines; entropy]{Fluids \& Thermodynamics}
+\Unit[Pressure and buoyancy; continuity and Bernoulli; heat and phase changes; ideal gas and the First Law; heat engines; entropy and the Carnot limit]{Fluids \& Thermodynamics}
 \label{unit:fluids-thermo}
 
-\begin{KnowledgePoint}{Hydrostatics and Buoyancy \Core}
+\begin{KnowledgePoint}{Hydrostatics and Buoyancy}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} Static fluids exert pressure that increases with depth; the buoyant force equals the weight of displaced fluid (Archimedes).
+  \Idea At the bottom of a pool your ears hurt because the water above you has weight. Deeper means more water above, so more pressure. An object under water is pushed harder from below than from above. That difference is buoyancy, and it equals the weight of the water the object pushes aside.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \fill[black!6] (0,0) rectangle (5.4,2); \draw (0,2.35) -- (0,0) -- (5.4,0) -- (5.4,2.35); \draw (0,2) -- (5.4,2);
+    \draw[body,fill=white] (1.6,0.6) rectangle (2.8,1.4);
+    \draw[->] (2.2,1.8) -- (2.2,1.42); \draw[->,strong] (2.2,0.05) -- (2.2,0.58);
+    \node[right] at (2.22,1.62) {small push down}; \node[right] at (2.24,0.3) {big push up};
+    \draw[<->] (0.7,0.6) -- (0.7,1.98); \node[left] at (0.7,1.25) {$h$}; \draw[faint,dashed] (0.7,0.6) -- (1.6,0.6);
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &P=P_0+\rho g h\ (\text{hydrostatic pressure}),\\
-    &F_b=\rho g V_{\text{disp}}\ (\text{buoyancy}).
-  \end{aligned}\right.
+    P=P_0+\rho g h,\qquad F_b=\rho_{\text{fluid}}\, g\, V_{\text{disp}}.
   \]
 
-  \textbf{Variable definitions:} $P_0$ reference pressure (often atmospheric at $h=0$); $\rho$ fluid density; $h$ depth; $V_{\text{disp}}$ displaced volume.
+  \Vars $P_0$ pressure at the surface, often atmospheric; $\rho$ density of the fluid; $h$ depth below the surface; $V_{\text{disp}}$ volume of fluid pushed aside.
 
-  
-
-  \textbf{Prerequisites \& scope:} Fluid at rest (no flow), constant $\rho$ with depth (or integrate if varying); neglect surface tension unless specified.
+  \Scope Fluid at rest with the same density everywhere. $P$ is the absolute pressure; $\rho gh$ alone is the gauge pressure, the extra above $P_0$.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Draw free-body diagrams (FBD) of floating/sinking bodies: set $F_b$ vs weight vs any tension to solve equilibrium.
-    \item Choose a definite reference level for $h$ and keep $P_0$ the same when comparing points.
-    \item Submerged fraction for floating: $\dfrac{V_{sub}}{V}=\dfrac{\rho_b}{\rho}$ (with $0<\rho_b\le\rho$).
-    \item If $\rho_b>\rho$ and the object is released freely, the initial net force is downward: $mg-F_b>0$.
-    \item If later supported from below or by upward tension, static equilibrium requires $N+T+F_b=mg$, omitting forces that are absent.
-    \item Gauge vs absolute pressure: $\Delta P=\rho g h$ is a \emph{gauge} difference; absolute pressure is $P= P_{\text{atm}}+\rho g h$ when the surface is open to atmosphere.
+    \item Points at the same depth in the same connected fluid have the same pressure, whatever the shape of the container.
+    \item Floating: $F_b=mg$, so the fraction under water is $\rho_{\text{object}}/\rho_{\text{fluid}}$.
+    \item Fully under water and held by a string or resting on the bottom: add the tension or normal force, then balance.
+    \item A scale reading under water is $mg-F_b$.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using object's volume instead of displaced volume for $F_b$. Fix: use actual displaced fluid volume (submerged part only).
+    \item Using the density or the whole volume of the object in $F_b$. Fix: use the fluid's density and only the part under water.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -41,42 +42,43 @@
 \begin{cheatproblem}
   A block of volume $V$ and density $\rho_b$ floats in a liquid of density $\rho$. What fraction of its volume is submerged?
   \begin{solutionbox}
-  At equilibrium $\rho g V_{sub}=\rho_b g V$, so $V_{sub}/V=\rho_b/\rho$.
+  At equilibrium $\rho g V_{\text{sub}}=\rho_b g V$, so $V_{\text{sub}}/V=\rho_b/\rho$. Ice in fresh water: $917/1000\approx92\%$ under the surface.
   \end{solutionbox}
   \end{cheatproblem}
-% (duplicate problem removed)
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Continuity and Bernoulli \Core}
+\begin{KnowledgePoint}{Continuity and Bernoulli}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} In steady incompressible flow, mass conservation gives $Av=\text{const}$; along a streamline with negligible viscosity, mechanical energy per volume is constant (Bernoulli).
+  \Idea Put your thumb over the end of a hose and the water shoots out. The same amount of water has to get through a smaller opening, so it goes faster. To speed the water up, the pressure behind must be larger than the pressure ahead. So in a level pipe, fast flow goes with \emph{low} pressure.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \fill[black!6] (0,0) -- (2,0) -- (2.8,0.35) -- (4.8,0.35) -- (4.8,0.95) -- (2.8,0.95) -- (2,1.3) -- (0,1.3) -- cycle;
+    \draw (0,0) -- (2,0) -- (2.8,0.35) -- (4.8,0.35) (0,1.3) -- (2,1.3) -- (2.8,0.95) -- (4.8,0.95);
+    \draw[->] (0.4,0.65) -- (0.9,0.65) node[right] {$v_1$}; \draw[->,strong] (3.05,0.65) -- (4.1,0.65) node[right] {$v_2$};
+    \node[below] at (0.7,0) {wide: slow, high $P$}; \node[below] at (4.3,0.35) {narrow: fast, low $P$};
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\text{Continuity: } A_1 v_1=A_2 v_2\ (\rho \ \text{constant}).\\
-    &\text{Bernoulli: } P+\tfrac12\rho v^2+\rho g y=\text{const}\ (\text{along a streamline}).
-  \end{aligned}\right.
+    A_1 v_1=A_2 v_2,\qquad P+\tfrac12\rho v^2+\rho g y=\text{const along a streamline}.
   \]
 
-  \textbf{Variable definitions:} $A$ cross-sectional area; $v$ speed; $P$ pressure; $y$ elevation; $\rho$ density.
+  \Vars $A$ cross-section area; $v$ flow speed; $P$ pressure; $y$ height; $\rho$ density. The product $Av$ is the volume passing per second.
 
-  
-
-  \textbf{Prerequisites \& scope:} Steady, incompressible, non-viscous flow; apply Bernoulli along a streamline, not across shocks or with pumps/turbines unaccounted.
+  \Scope Steady flow of an incompressible fluid with negligible friction, and no pump or turbine between the two points.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Along a streamline, check steady, incompressible, inviscid flow before using Bernoulli. An irrotational flow also permits the same constant across streamlines.
-    \item Combine continuity with Bernoulli to eliminate speeds or pressures efficiently.
-  \item Use stagnation points: where $v=0$, the total (stagnation) pressure is $P_0=P+\tfrac12\rho v^2$ upstream along a streamline.
+    \item Use continuity first to get the speeds, then Bernoulli to get the pressures.
+    \item Water leaving a small hole a depth $h$ below the open surface of a large tank has $v=\sqrt{2gh}$, the same speed as a stone dropped from that height.
+    \item Where the flow is brought to rest, the pressure rises to $P+\tfrac12\rho v^2$. A pitot tube measures speed this way.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using Bernoulli across different streamlines where viscous losses or pumps exist. Fix: apply along a single streamline and include head gains/losses when needed.
+    \item Thinking that a narrow pipe means high pressure. In steady frictionless flow at one level, it is the other way around.
   \end{itemize}
   \end{heuristicsbox}
 
@@ -84,129 +86,241 @@
 \begin{cheatproblem}
   Water flows through a horizontal pipe from diameter $D_1=0.1\,\text{m}$ to $D_2=0.05\,\text{m}$. If $v_1=2\,\text{m/s}$, find $v_2$ using continuity.
 \begin{solutionbox}
-  $A_1v_1=A_2v_2\Rightarrow\pi(D_1/2)^2v_1=\pi(D_2/2)^2v_2\Rightarrow v_2=v_1\dfrac{D_1^2}{D_2^2}=2\dfrac{0.01}{0.0025}=8\,\text{m/s}$.
+  Area goes as diameter squared: $v_2=v_1\dfrac{D_1^2}{D_2^2}=2\cdot\dfrac{0.01}{0.0025}=8\,\text{m/s}$. Half the diameter means four times the speed.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
   At point 1 in a pipe, $P_1=1.0\times10^5\,\text{Pa}$, $v_1=2\,\text{m/s}$, $y_1=0$. At point 2, $v_2=5\,\text{m/s}$, $y_2=3\,\text{m}$. Find $P_2$ for water ($\rho=1000\,\text{kg/m}^3$).
 \begin{solutionbox}
-  Bernoulli: $P_1+\tfrac12\rho v_1^2+\rho gy_1=P_2+\tfrac12\rho v_2^2+\rho gy_2$.
-  Compute in SI with scientific notation:
-  $\tfrac12\rho(v_1^2-v_2^2)=0.5\times10^3\,(4-25)=-1.05\times10^4\,\text{Pa}$ and
-  $\rho g(y_2-y_1)=10^3\times9.8\times3=2.94\times10^4\,\text{Pa}$.
+  Bernoulli gives $P_2=P_1+\tfrac12\rho(v_1^2-v_2^2)-\rho g(y_2-y_1)$.
+
+  Speeding up costs $\tfrac12\cdot10^3\,(25-4)=1.05\times10^4\,\text{Pa}$ and climbing costs $10^3\cdot9.8\cdot3=2.94\times10^4\,\text{Pa}$.
+
   Hence $P_2=1.00\times10^5-1.05\times10^4-2.94\times10^4=6.01\times10^4\,\text{Pa}$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Ideal Gas and First Law \Core}
+\begin{KnowledgePoint}{Heat and Phase Changes}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} $PV=nRT$ holds for ideal gases; the First Law links changes in internal energy to heat and work with clear sign conventions.
+  \Idea Heat a pot of ice water and the thermometer stays at $0\,^\circ\text{C}$ until the last piece of ice is gone. During melting, the energy goes into pulling molecules apart, not into making them move faster. That hidden energy is the latent heat.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[->] (0,0) -- (7.6,0) node[right] {heat added}; \draw[->] (0,-0.55) -- (0,2.2) node[left] {$T$};
+    \draw[strong] (0,-0.4) -- (0.6,0.25) -- (2.2,0.25) -- (3.6,1.5) -- (6.2,1.5) -- (6.9,2.05);
+    \draw[faint,dashed] (0,0.25) -- (0.6,0.25) (0,1.5) -- (3.6,1.5);
+    \node[left] at (0,0.25) {$0\,^\circ\text{C}$}; \node[left] at (0,1.5) {$100\,^\circ\text{C}$};
+    \node[above] at (1.4,0.25) {melting}; \node[above] at (4.9,1.5) {boiling}; \node[right] at (2.95,0.85) {water warms};
+  \end{sketch}
+
+  \Formulas
   \[
   \left\{\begin{aligned}
-      &PV=nRT,\quad U=\tfrac{f}{2}nRT,\\
-      &\text{where } f\ \text{is dof (e.g., }f=3\ \text{monatomic},\ 5\ \text{diatomic at room T)},\\
-    &\Delta U=Q+W_{\text{on}}\ \ (W_{\text{on}}=\text{work done on the system}),\\
-    &W_{\text{on}}=-\int P_{\rm ext}\,dV,\quad W_{\text{by}}=-W_{\text{on}}.
+    &\text{Temperature changes: } Q=mc\,\Delta T,\qquad \text{phase changes: } Q=mL\ (T\text{ constant}),\\
+    &\text{Mixing in an insulated cup: heat lost by the hot part}=\text{heat gained by the cold part}.
   \end{aligned}\right.
   \]
 
-  \textbf{Variable definitions:} $P,V,T$ pressure/volume/temperature; $n$ moles; $R$ gas constant; $Q$ heat into system; $W_{\text{on}}$ work on system; $W_{\text{by}}$ work done by the gas; $U$ internal energy.
+  \Vars $c$ specific heat; $L$ latent heat, called $L_f$ for melting or freezing and $L_v$ for boiling or condensing. Water: $c=4190$ and ice: $c=2100\,\mathrm{J/(kg\,K)}$; $L_f=3.34\times10^5$ and $L_v=2.26\times10^6\,\mathrm{J/kg}$.
 
-  
-
-  \textbf{Prerequisites \& scope:} Ideal gas approximation; $U$ depends only on $T$ for ideal gases. The stated $f$ values use classical equipartition. For quasistatic expansion $P_{\rm ext}=P$; in general use the external pressure for boundary work.
+  \Scope Constant pressure, no heat lost to the surroundings, $c$ nearly constant over the range. The sketch is for water at $1\,\text{atm}$ and is not to scale.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Identify process (isochoric/isobaric/isothermal/adiabatic) to pick $W,\,Q,\,\Delta U$ quickly.
-    \item Draw $P$–$V$ diagrams: areas give work; direction indicates sign.
+    \item Go one stage at a time: warm the solid, melt it, warm the liquid, boil it. Add the heats.
+    \item For ice in water, first check whether there is enough heat to melt all of the ice. If not, the final state is a mix at $0\,^\circ\text{C}$.
+    \item Heat flowing through a wall: rate $=kA\,\Delta T/d$, with conductivity $k$, area $A$ and thickness $d$.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Mixing sign conventions for work. Fix: adopt $\Delta U=Q+W_{\text{on}}$ (work on system positive) consistently; then $W_{\text{by}}=-W_{\text{on}}$.
+    \item Using $mc\,\Delta T$ straight across a melting point. Fix: add $mL$ for the phase change.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
 \begin{cheatproblem}
-  An ideal gas undergoes an isothermal expansion from volume $V_1$ to $V_2$ at temperature $T$. Find the work done by the gas.
+  How much heat turns $0.10\,\text{kg}$ of ice at $-10\,^\circ\text{C}$ into water at $20\,^\circ\text{C}$?
+\begin{solutionbox}
+  Warm the ice: $0.10\cdot2100\cdot10=2.1\,\text{kJ}$. Melt it: $0.10\cdot3.34\times10^5=33.4\,\text{kJ}$. Warm the water: $0.10\cdot4190\cdot20=8.4\,\text{kJ}$.
+
+  The total is $43.9\,\text{kJ}$, and about three quarters of it is spent on melting.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  A $0.050\,\text{kg}$ piece of ice at $0\,^\circ\text{C}$ is dropped into $0.20\,\text{kg}$ of water at $25\,^\circ\text{C}$ in an insulated cup. Find the final temperature.
+\begin{solutionbox}
+  Is there enough heat to melt the ice? Cooling the water to $0\,^\circ\text{C}$ would release $0.20\cdot4190\cdot25=20.95\,\text{kJ}$. Melting needs $0.050\cdot3.34\times10^5=16.7\,\text{kJ}$. Yes, with $4.25\,\text{kJ}$ to spare.
+
+  That remainder warms all $0.25\,\text{kg}$ of water: $T=\dfrac{4250}{0.25\cdot4190}\approx4.1\,^\circ\text{C}$.
+\end{solutionbox}
+\end{cheatproblem}
+\end{KnowledgePoint}
+
+\begin{KnowledgePoint}{Ideal Gas and First Law}
+  \KPFormulas
+  \begin{formulabox}
+  \Idea A gas is a crowd of tiny balls bouncing off the walls. Hotter means faster balls; squeezing the box means more hits. The First Law is just bookkeeping: the energy inside goes up by the heat you put in, minus the work the gas does pushing outward.
+
+  \begin{sketch}
+    \fill[black!10] plot[domain=0.9:3,samples=40] (\x,{1.75/\x}) -- (3,0) -- (0.9,0) -- cycle;
+    \draw[->] (0,0) -- (3.9,0) node[right] {$V$}; \draw[->] (0,0) -- (0,2.3) node[left] {$P$};
+    \draw[strong] plot[domain=0.85:3.5,samples=50] (\x,{1.75/\x});
+    \fill (0.9,1.944) circle (1.6pt) (3,0.583) circle (1.6pt); \node[below] at (0.9,0) {$V_1$}; \node[below] at (3,0) {$V_2$};
+    \node at (1.75,0.45) {$W_{\text{by}}$}; \node[right] at (1.3,1.55) {constant $T$: $P\propto1/V$};
+  \end{sketch}
+
+  \Formulas
+  \[
+  \left\{\begin{aligned}
+    &PV=nRT,\quad U=\tfrac{f}{2}nRT,\quad f=3\ (\text{monatomic}),\ f=5\ (\text{diatomic near room }T),\\
+    &\Delta U=Q+W_{\text{on}}=Q-W_{\text{by}},\qquad W_{\text{by}}=\int P\,dV.
+  \end{aligned}\right.
+  \]
+
+  \Vars $n$ moles; $T$ temperature in kelvins; $Q$ heat put into the gas; $W_{\text{by}}$ work done by the gas; $W_{\text{on}}=-W_{\text{by}}$; $U$ internal energy, which for an ideal gas depends only on $T$.
+
+  \Scope Dilute gas. $W_{\text{by}}=\int P\,dV$ uses the gas pressure when the change is slow (quasistatic). In a sudden change use the outside pressure.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item Constant volume: $W=0$, so $Q=\Delta U$.
+    \item Constant pressure: $W_{\text{by}}=P\,\Delta V$.
+    \item Constant temperature: $\Delta U=0$, so $Q=W_{\text{by}}$.
+    \item No heat (adiabatic): $\Delta U=-W_{\text{by}}$. For slow changes $PV^\gamma$ is constant, with $\gamma=(f+2)/f$.
+    \item On a $P$--$V$ graph the area under the path is $W_{\text{by}}$: positive when the volume grows, negative when it shrinks.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Mixing sign conventions for work. Fix: say in words who pushes. If the gas expands, it does work and loses energy.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  An ideal gas ($n$ moles) undergoes a slow isothermal expansion from volume $V_1$ to $V_2$ at temperature $T$. Find the work done by the gas.
   \begin{solutionbox}
-  $W=\int_{V_1}^{V_2} \frac{nRT}{V}\,dV=nRT\ln\!\frac{V_2}{V_1}$.
+  $W_{\text{by}}=\int_{V_1}^{V_2} \dfrac{nRT}{V}\,dV=nRT\ln\dfrac{V_2}{V_1}$.
   \end{solutionbox}
   \end{cheatproblem}
 \begin{cheatproblem}
-  An ideal gas at $P=2\times10^5\,\text{Pa}$ and $V=0.01\,\text{m}^3$ has $n=1\,\text{mol}$. Find the temperature $T$ using $PV=nRT$ with $R=8.314\,\text{J/(mol·K)}$.
+  An ideal gas at $P=2.00\times10^5\,\text{Pa}$ and $V=0.0100\,\text{m}^3$ has $n=1.00\,\text{mol}$. Find the temperature $T$ using $PV=nRT$ with $R=8.314\,\text{J/(mol}\cdot\text{K)}$.
 \begin{solutionbox}
-  $T=\dfrac{PV}{nR}=\dfrac{2\times10^5\cdot0.01}{1\cdot8.314}\approx240\,\text{K}$.
-  \end{solutionbox}
+  $T=\dfrac{PV}{nR}=\dfrac{2.00\times10^5\cdot0.0100}{1.00\cdot8.314}\approx241\,\text{K}$.
+\end{solutionbox}
   \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Entropy and Carnot \Core}
+\begin{KnowledgePoint}{Heat Engines and Efficiency}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Concept explanation:} The total entropy of an isolated system increases in an irreversible process; the entropy of a subsystem can decrease. Carnot gives the maximum efficiency of engines operating between two reservoirs.
+  \Idea An engine is like a water wheel placed in a stream of heat. Heat flows from hot to cold, and the engine turns part of it into work on the way. The rest must be thrown away on the cold side, or the engine cannot return to its start and run again.
 
-  \textbf{Core formulas:}
+  \begin{sketch}
+    \draw[body] (0,2.35) rectangle (2.4,2.85); \node at (1.2,2.6) {hot, $T_h$};
+    \draw[body] (0,-0.35) rectangle (2.4,0.15); \node at (1.2,-0.1) {cold, $T_c$};
+    \draw (1.2,1.25) circle (0.6); \node at (1.2,1.25) {engine};
+    \draw[->,line width=2pt] (1.2,2.35) -- (1.2,1.87); \node[right] at (1.25,2.12) {$Q_h$};
+    \draw[->,line width=1.3pt] (1.2,0.65) -- (1.2,0.17); \node[right] at (1.25,0.42) {$Q_c$};
+    \draw[->,line width=1pt] (1.8,1.25) -- (2.7,1.25) node[right] {$W=Q_h-Q_c$};
+    \begin{scope}[shift={(6.3,0)}]
+      \draw[->] (0,0) -- (2.8,0) node[right] {$V$}; \draw[->] (0,0) -- (0,2.4) node[left] {$P$};
+      \draw[strong,fill=black!10] (0.8,0.8) rectangle (2.1,1.8); \node at (1.45,1.3) {$W$};
+      \draw[->,strong] (0.8,1.2) -- (0.8,1.45); \draw[->,strong] (1.3,1.8) -- (1.6,1.8);
+      \draw[->,strong] (2.1,1.4) -- (2.1,1.15); \draw[->,strong] (1.6,0.8) -- (1.3,0.8);
+      \draw[faint,dashed] (0,0.8) -- (0.8,0.8) -- (0.8,0) (0,1.8) -- (0.8,1.8) (2.1,0.8) -- (2.1,0);
+      \node[left] at (0,0.8) {$P_0$}; \node[left] at (0,1.8) {$2P_0$}; \node[below] at (0.8,0) {$V_0$}; \node[below] at (2.1,0) {$2V_0$};
+    \end{scope}
+  \end{sketch}
+
+  \Formulas
   \[
-  \left\{\begin{aligned}
-    &\Delta S=\int_{\text{rev}} \frac{\delta Q}{T},\\
-    &\text{Carnot bound: } \eta_{\max}=1-\frac{T_c}{T_h}.
-  \end{aligned}\right.
+    W_{\text{net}}=Q_h-Q_c,\qquad \eta=\frac{W_{\text{net}}}{Q_h}=1-\frac{Q_c}{Q_h},\qquad W_{\text{net}}=\text{area enclosed on the }P\text{--}V\text{ graph}.
   \]
 
-  \textbf{Variable definitions:} $S$ entropy; $T_h,T_c$ hot/cold absolute temperatures; $\delta Q$ infinitesimal heat (reversible path).
+  \Vars $Q_h$ all heat taken in during one cycle; $Q_c$ heat given out, as a positive number; $W_{\text{net}}$ net work done by the gas per cycle; $\eta$ efficiency.
 
-  
-
-  \textbf{Prerequisites \& scope:} Absolute temperatures (Kelvin); reversible paths for definition; real engines achieve less than Carnot due to irreversibilities.
+  \Scope A complete cycle, so $\Delta U=0$. Clockwise on the graph is an engine; counterclockwise is a refrigerator, which uses work to move heat from cold to hot.
   \end{formulabox}
 
   \KPHeuristics
   \begin{heuristicsbox}
   \begin{itemize}[leftmargin=*]
-    \item Compute $\Delta S$ along a convenient reversible path (e.g., isothermal + isochoric steps).
-    \item For engine limits, compare cycle temperatures to $T_h,T_c$ to bound $\eta$ quickly.
+    \item Go around the cycle step by step and find $Q$ for each. The positive ones add up to $Q_h$, the negative ones to $-Q_c$.
+    \item Check with $W_{\text{net}}=Q_h-Q_c$ and with the enclosed area.
   \end{itemize}
-  \vspace{0.4em}
+  \Mistake
   \begin{itemize}[leftmargin=*]
-    \item Using Celsius in $\eta=1-T_c/T_h$. Fix: convert to Kelvin.
+    \item Dividing by the net heat instead of the heat taken in. Over a cycle the net heat equals $W_{\text{net}}$, so that would always give $100\%$.
   \end{itemize}
   \end{heuristicsbox}
 
   \KPProblems
 \begin{cheatproblem}
-  A Carnot engine operates between $T_h=500\,\text{K}$ and $T_c=300\,\text{K}$. Find its maximum efficiency.
+  Each cycle, an engine takes $800\,\text{J}$ from a reservoir at $600\,\text{K}$ and gives $600\,\text{J}$ to one at $300\,\text{K}$. Find its work per cycle and its efficiency.
 \begin{solutionbox}
-  $\eta_{\max}=1-\dfrac{T_c}{T_h}=1-\dfrac{300}{500}=0.4=40\%$.
+  $W_{\text{net}}=800-600=200\,\text{J}$ and $\eta=\dfrac{200}{800}=25\%$. The best possible between these temperatures is $1-300/600=50\%$ (next section), so this engine is allowed.
 \end{solutionbox}
 \end{cheatproblem}
 \begin{cheatproblem}
-  An ideal gas expands reversibly at constant $T=400\,\text{K}$ from $V_1=1\,\text{m}^3$ to $V_2=2\,\text{m}^3$. Find the entropy change if $n=1\,\text{mol}$.
+  A monatomic ideal gas goes slowly around the rectangle in the sketch, clockwise from $(V_0,P_0)$. Find the efficiency.
 \begin{solutionbox}
-  $\Delta S=\dfrac{Q_{rev}}{T}=\dfrac{nRT\ln(V_2/V_1)}{T}=nR\ln2=8.314\ln2\approx5.76\,\text{J/K}$.
+  The enclosed area is $W_{\text{net}}=P_0V_0$. With $U=\tfrac32PV$, heat enters on two sides:
+
+  Left side, constant $V$: $Q=\Delta U=\tfrac32(2P_0V_0-P_0V_0)=\tfrac32P_0V_0$.
+
+  Top, constant $P=2P_0$: $Q=\Delta U+W_{\text{by}}=\tfrac32(4P_0V_0-2P_0V_0)+2P_0V_0=5P_0V_0$.
+
+  On the other two sides heat leaves. So $Q_h=\tfrac{13}{2}P_0V_0$ and $\eta=\dfrac{1}{13/2}=\dfrac{2}{13}\approx15\%$.
 \end{solutionbox}
 \end{cheatproblem}
 \end{KnowledgePoint}
 
-\begin{KnowledgePoint}{Heat Engines and Efficiency \Core}
+\begin{KnowledgePoint}{Entropy and Carnot}
   \KPFormulas
   \begin{formulabox}
-  \textbf{Core formulas:}
-  \[
-  \left\{\begin{aligned}
-    &W_{\text{by}}=\int P_{\rm ext}\,dV,\quad W_{\text{on}}=-W_{\text{by}},\quad \eta=\frac{W_{\text{net,by}}}{Q_h}.
-  \end{aligned}\right.
-  \]
-  \textbf{Variable definitions:} $Q_h$ is heat absorbed from the hot reservoir; $W_{\text{net,by}}$ is net work per cycle. The Carnot bound is given in the preceding section. For quasistatic steps, $P_{\rm ext}=P$.
-  \end{formulabox}
-\end{KnowledgePoint}
+  \Idea A drop of ink spreads through a glass of water and never gathers itself back into a drop. There are vastly more ways to be spread out than to be in one drop. Entropy counts those ways. For everything together, it never goes down, and that puts a ceiling on every engine.
 
+  \Formulas
+  \[
+    \Delta S=\int \frac{dQ_{\text{rev}}}{T},\qquad \Delta S_{\text{total}}\ge0,\qquad \eta_{\max}=1-\frac{T_c}{T_h}\ (\text{Carnot}).
+  \]
+
+  \Vars $S$ entropy; $dQ_{\text{rev}}$ small amount of heat added along a reversible path; $T_h,T_c$ temperatures of the hot and cold reservoirs in kelvins.
+
+  \Scope $\Delta S_{\text{total}}$ is for an isolated system, or a system plus its surroundings. One part alone can lose entropy, as water does when it freezes. The Carnot limit is for engines working between two reservoirs; real engines do worse.
+  \end{formulabox}
+
+  \KPHeuristics
+  \begin{heuristicsbox}
+  \begin{itemize}[leftmargin=*]
+    \item $S$ depends only on the state. Even if the real process was sudden, compute $\Delta S$ along any slow path between the same end points.
+    \item At constant temperature, including melting and boiling, $\Delta S=Q/T$.
+    \item If a claimed engine beats $1-T_c/T_h$, the claim is wrong.
+  \end{itemize}
+  \Mistake
+  \begin{itemize}[leftmargin=*]
+    \item Using degrees Celsius in $1-T_c/T_h$ or in $Q/T$. Fix: convert to kelvins first.
+  \end{itemize}
+  \end{heuristicsbox}
+
+  \KPProblems
+\begin{cheatproblem}
+  A Carnot engine operates between $T_h=500\,\text{K}$ and $T_c=300\,\text{K}$. Find its efficiency.
+\begin{solutionbox}
+  $\eta=1-\dfrac{T_c}{T_h}=1-\dfrac{300}{500}=0.4=40\%$. No engine between these reservoirs can do better.
+\end{solutionbox}
+\end{cheatproblem}
+\begin{cheatproblem}
+  An ideal gas expands reversibly at constant $T=400\,\text{K}$ from $V_1=1\,\text{m}^3$ to $V_2=2\,\text{m}^3$. Find the entropy change of the gas if $n=1\,\text{mol}$.
+\begin{solutionbox}
+  $\Delta S=\dfrac{Q_{\text{rev}}}{T}=\dfrac{nRT\ln(V_2/V_1)}{T}=nR\ln2=8.314\ln2\approx5.76\,\text{J/K}$.
+\end{solutionbox}
+\end{cheatproblem}
+\end{KnowledgePoint}
 
 \UnitProblemLinks{fluids-thermo}

@@ -9,7 +9,10 @@
 % xr-hyper must precede hyperref so external labels carry PDF destinations.
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{linktoc=all}
+% The PDF title is the book name set by \renewcommand{\bookheader}{...}.
+\hypersetup{linktoc=all, pdfauthor={Ray Zhou}, pdfdisplaydoctitle=true,
+  bookmarksnumbered=true, bookmarksopen=true, bookmarksopenlevel=1}
+\AtBeginDocument{\hypersetup{pdftitle={\bookheader}}}
 \usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage{needspace}
@@ -19,7 +22,7 @@
 \usepackage{siunitx}
 \usepackage{etoolbox}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns,decorations.pathmorphing}
 \setlength{\headheight}{14.5pt}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
@@ -31,44 +34,36 @@
 \fancyhead[R]{\bookheader}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{%
-  \fancyhf{}
-  \fancyfoot[C]{\thepage}
-  \renewcommand{\headrulewidth}{0pt}
-}
+% The "plain" style is left as LaTeX defines it (page number only). Redefining it
+% through fancyhdr would empty the header fields above and hide the running header.
 
-\colorlet{ThemeFrame}{black!20}
-\colorlet{ThemeTitle}{gray!15}
-\newcommand{\setcheattheme}[2]{\colorlet{ThemeFrame}{#1}\colorlet{ThemeTitle}{#2}}
-\newcommand{\parttheme}[1]{%
-  \IfStrEqCase{#1}{%
-    {mech}{\setcheattheme{teal!30}{teal!12}}%
-    {waves}{\setcheattheme{yellow!35}{yellow!12}}%
-    {em}{\setcheattheme{magenta!30}{magenta!12}}%
-    {optics}{\setcheattheme{cyan!35}{cyan!12}}%
-  }[\setcheattheme{black!20}{gray!15}]}
-\tcbset{colback=white, boxrule=0.5pt, coltitle=black}
-\newtcolorbox{formulabox}{enhanced, breakable, colframe=ThemeFrame,
-  colbacktitle=ThemeTitle, title=\textbf{Concepts and Formulas},
-  fonttitle=\bfseries, left=10pt, right=10pt, top=7pt, bottom=8pt,
-  before skip=8pt, after skip=8pt}
-\newtcolorbox{heuristicsbox}{enhanced, breakable, colframe=ThemeFrame,
-  colbacktitle=ThemeTitle, title=\textbf{Methods and Pitfalls},
-  fonttitle=\bfseries, left=10pt, right=10pt, top=7pt, bottom=8pt,
-  before skip=8pt, after skip=8pt}
-\newtcolorbox{solutionbox}{enhanced, breakable, colframe=black!25,
-  colbacktitle=gray!12, title=\textbf{Solution}, fonttitle=\bfseries,
-  left=10pt, right=10pt, top=7pt, bottom=8pt, before skip=6pt, after skip=8pt}
-\newtcolorbox{insightbox}{enhanced, breakable, colback=blue!2,
-  colframe=blue!35, colbacktitle=blue!12, title=\textbf{Key Insight},
-  fonttitle=\bfseries, left=8pt, right=8pt, top=5pt, bottom=6pt,
-  before skip=6pt, after skip=6pt}
+% One light grey for every part and both books.
+\colorlet{ThemeFrame}{black!25}
+\colorlet{ThemeTitle}{black!5}
+% Kept so that older sources compile; the parts no longer have separate colours.
+\newcommand{\setcheattheme}[2]{}
+\newcommand{\parttheme}[1]{}
+
+% A box may break between paragraphs or list items, never inside a sentence.
+% The line-skip settings keep tall fractions off the lines above and below.
+\newcommand{\boxtext}{\setlength{\parskip}{5pt plus 1pt}%
+  \setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}%
+  \interlinepenalty=10000 \clubpenalty=10000 \widowpenalty=10000 }
+\tcbset{
+  bookbox/.style={enhanced, breakable, sharp corners, colback=white,
+    colframe=ThemeFrame, colbacktitle=ThemeTitle, coltitle=black,
+    boxrule=0.5pt, titlerule=0.5pt, fonttitle=\bfseries,
+    left=12pt, right=12pt, top=9pt, bottom=9pt, toptitle=2pt, bottomtitle=2pt,
+    pad at break*=8pt, lines before break=4, shrink break goal=14pt,
+    before upper={\boxtext}, before skip balanced=10pt, after skip balanced=12pt}}
+\newtcolorbox{formulabox}{bookbox, title={Concepts and Formulas}}
+\newtcolorbox{heuristicsbox}{bookbox, title={Methods and Pitfalls}}
+\newtcolorbox{solutionbox}{bookbox, title={Solution}}
+\newtcolorbox{insightbox}{bookbox, title={Key Insight}}
 \newtcolorbox{answerbox}{colback=white, colframe=white, boxrule=0pt,
   left=0pt, right=0pt, top=0pt, bottom=0pt, boxsep=0pt,
   before skip=2pt, after skip=4pt}
-\newtcolorbox{disclaimerbox}{enhanced, breakable, colback=gray!6,
-  colframe=gray!45, left=10pt, right=10pt, top=7pt, bottom=7pt,
-  before skip=6pt, after skip=8pt, fontupper=\small}
+\newtcolorbox{disclaimerbox}{bookbox, fontupper=\small}
 \newcommand{\finalanswer}[1]{\textbf{Answer:}~#1}
 
 % Internal learning labels; these are not official competition divisions.
