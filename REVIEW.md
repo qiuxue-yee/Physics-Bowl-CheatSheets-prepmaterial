@@ -72,44 +72,133 @@ What was found and changed:
 
 ## Selected problems
 
-data/problem-sources.json records each source paper, original question number,
-PDF page, official answer, and official solutions URL. The printed problem set
-links directly to the source paper, and the automated integrity test compares
-every selected answer to the recorded official key.
+The problem book was rebuilt in December 2026. It now has 120 problems, ten
+for each unit, ordered by year and question number. The question part comes
+first and the solution part second.
 
-Corrections that required more than a formatting change:
+- The 39 earlier problems keep their text, figures and solutions. A script
+  compared all 39 with the previous edition and found no difference except
+  the new numbers and figure file names.
+- The 81 new problems give the year, the question number and one line in our
+  own words. The question itself stays in the official exam. Each has a key
+  insight, a solution and a common mistake.
 
-- **9:** The short bypasses bulb 4. Bulb 2 dims rather than going out; the
-  corrected branch currents still give the official answer, bulbs 1 and 3.
-- **12:** The capacitance is 5.0 F as shown in the source figure; its value is
-  not needed for the voltage calculation at the specified current.
-- **22, 23, 28, 29, 36:** Reconnected the appropriate original figures to the
-  questions. The repository's previous image filenames did not match question
-  numbers.
-- **23:** The three equal force magnitudes imply an incline angle of 60 degrees;
-  the original explanation did not state this constraint.
-- **26:** Restored the original 2015 scenario: vertical rain, a descending car,
-  and a 29-degree apparent angle. Correct relative-velocity calculation gives
-  5.93 m/s.
-- **27:** Replaced an unrelated incline image with a new conical-pendulum
-  diagram and corrected the numerical substitution.
-- **28:** Corrected the sign in the work–energy balance.
-- **30, 33, 39:** Made the original exam's g = 10 m/s² convention explicit;
-  problem 39's substitution now retains the required cosine factor.
-- **38–39:** Moved the answers into the same answer-box format used elsewhere.
+Each new problem was solved before its answer was compared with the official
+one. All 81 answers agree with the official letters. For the exams from 2018
+on, the short official solutions had been seen earlier, while the answer keys
+were read, so for those years the check was less independent. Two answers
+agree only after rounding: 2022 Question 28 (0.225, printed 0.230) and 2024
+Question 44 (2096 N, printed 2090 N).
 
-All remaining selected problems were read against their statements and
-solutions; their listed answer letters match the official keys. A source may
-have appeared in more than one exam; the reference records one verified
-occurrence.
+`tests/test_calculations.py` recalculates 27 of the new answers. No teacher
+or other outside reader has reviewed the new solutions.
+
+### New numbers of the 39 earlier problems
+
+Old number → new number: 1→1, 2→11, 3→51, 4→61, 5→12, 6→62, 7→81, 8→92, 9→83, 10→2, 11→63, 12→84, 13→3, 14→24, 15→42, 16→43, 17→44, 18→64, 19→65, 20→45, 21→105, 22→85, 23→15, 24→54, 25→108, 26→5, 27→16, 28→17, 29→38, 30→8, 31→57, 32→118, 33→39, 34→110, 35→9, 36→19, 37→69, 38→50, 39→7.
+
+### Earlier corrections
+
+The new numbers are used here.
+
+- **5** (2015 Question 36): Restored the original scenario: vertical rain, a
+  descending car, and a 29-degree apparent angle. The correct relative-velocity
+  calculation gives 5.93 m/s.
+- **7, 8, 39** (2017 Question 32, 2018 Question 28, 2019 Question 16): Made the
+  original exam's g = 10 m/s² convention explicit. The substitution in 7 now
+  keeps the required cosine factor.
+- **15** (2015 Question 24): The three equal force magnitudes imply an incline
+  angle of 60 degrees; the original explanation did not state this.
+- **16** (2015 Question 40): Replaced an unrelated incline image with a new
+  conical-pendulum diagram and corrected the numerical substitution.
+- **17** (2017 Question 25): Corrected the sign in the work–energy balance.
+- **83** (2009 Question 26): The short bypasses bulb 4. Bulb 2 dims rather than
+  going out; the corrected currents still give the official answer, bulbs 1
+  and 3.
+- **84** (2009 Question 36): The capacitance is 5.0 F, as in the source figure.
+  Its value is not needed.
+- **15, 17, 19, 38, 85**: Reconnected the right figures. All 19 figures were
+  compared again with the exam pages in December 2026, and all match.
+
+## Question index
+
+`data/questions.json` lists every question of the 19 exams that AAPT offers
+from 2007 to 2026, 50 per year and 950 in total. AAPT lists no exam for
+2020. Every exam page was read, and each question was sorted by hand. The
+rules for units and levels are in the file.
+
+| Unit | Questions | Level 1 / 2 / 3 | In the problem book |
+| --- | ---: | ---: | ---: |
+| 1. Kinematics | 193 | 124 / 50 / 19 | 1–10 |
+| 2. Newtonian Dynamics | 111 | 57 / 44 / 10 | 11–20 |
+| 3. Work, Energy, Power | 51 | 31 / 17 / 3 | 21–30 |
+| 4. Momentum and Collisions | 40 | 15 / 17 / 8 | 31–40 |
+| 5. Rotational Motion | 59 | 20 / 23 / 16 | 41–50 |
+| 6. Oscillations and Waves | 71 | 43 / 24 / 4 | 51–60 |
+| 7. Fluids and Thermodynamics | 105 | 57 / 36 / 12 | 61–70 |
+| 8. Electrostatics | 48 | 19 / 23 / 6 | 71–80 |
+| 9. DC Circuits | 60 | 17 / 29 / 14 | 81–90 |
+| 10. Magnetism and Induction | 56 | 17 / 29 / 10 | 91–100 |
+| 11. Optics | 62 | 26 / 30 / 6 | 101–110 |
+| 12. Modern Physics | 94 | 61 / 23 / 10 | 111–120 |
+| Total | 950 | 487 / 345 / 118 | 120 |
+
+### Checks
+
+- All 38 official PDFs (exam and solutions for each year) were downloaded from
+  the addresses in the file on 22 December 2026. Page numbers refer to these
+  files.
+- For 2007 to 2017 the official letters appear twice, in a table and in the
+  solution text. The two agree for all 550 questions. For 2018 to 2026 they
+  appear once and were read from the text of the PDF.
+- A random sample of 120 questions, ten per unit, was sorted a second time
+  from the original pages without looking at the first result. The unit differed
+  for 5 of 120 (4.2%). Two were errors and were corrected (2012 Question 23
+  and 2026 Question 13), and three were borderline. No page number or topic was
+  wrong. The level differed by one for 27 of 120 (22%) and never by two, so a
+  level is only a rough guide. Both readings were done by the same reviewer.
+- A search for the same two errors in the other questions found none.
+
+### Official corrections
+
+| Year | Question | Official answer | Remark |
+| ---: | ---: | --- | --- |
+| 2019 | 6 | B or C | Officially two answers: a conversion printed in the question is wrong, which makes B valid as well as the intended C. |
+| 2019 | 26 | D | Officially voided on paper: choice D was misprinted in the PDF, so everyone who used the PDF received credit. |
+| 2024 | 9 | A or C | Officially two answers: A if the normal force is taken into account, C if it is not. |
+| 2026 | 23 | B or D | Officially two answers: B and D are the same amount written in two ways. |
+| 2026 | 44 | C or D | Officially two answers: C and D are both true. |
+| 2026 | 49 | C | Official remark: C was intended, but the two pressures are switched in the printed choice. |
+
+### Doubtful questions and keys
+
+These are our own findings. AAPT has not confirmed them. The index keeps the
+official letter.
+
+| Year | Question | Official answer | Our note |
+| ---: | ---: | --- | --- |
+| 2007 | 50 | A | Choice A is printed as 0.405 time constants, but the official solution finds 0.313. The 2024 exam repeats the question with 0.313. |
+| 2019 | 30 | C | The official solution spins the wheel as if its axle were fixed. For a wheel that really rolls along the ground, the question does not say how the axle is held, so the speed is not determined. |
+| 2019 | 44 | A | Choice E can also be defended, because the allowed standing-wave frequencies depend on the length. |
+| 2021 | 33 | A | The letter is right, but the official reason (equal length) is not sufficient. The two pin positions happen to give equal periods. |
+| 2022 | 9 | B | The key says B, a decrease in potential energy, but the truck climbs. The official explanation (energy goes into height, heat and work) supports D. |
+| 2022 | 15 | D | Direct calculation gives about 64 s. The printed choice is 62.4 s, probably because the two periods were rounded first. |
+| 2022 | 36 | A | The key says all colors leave together. In glass red light is faster, and for slanted light it leaves first, which is choice B. |
+| 2022 | 50 | C | The size is right, but the work done on a gas that is compressed is positive. The printed choices are all negative. |
+| 2023 | 22 | A | With the data given, the point of equal pulls is about 2.6 x 10^5 km from Earth, which is not a choice. The key gives the distance of the real Lagrange point, which has a different definition. |
+| 2023 | 24 | C | Three seconds of sound travel is about 1030 m. The printed choice is 1080 m. |
+| 2024 | 15 | C | The letter is right, but the official reason is not: a smaller restoring torque alone would make the period longer. |
+| 2025 | 49 | E | The letter is right, but the official explanation says the fields cancel. They add up. |
+| 2026 | 47 | A | With a vertical field, only its part perpendicular to the rails counts, and the terminal speed is about 2.7 m/s. The key gives 2.3 m/s. |
+| 2026 | 48 | B | If Q means charge, choice A is also correct. |
 
 ## Outstanding items
 
-- Original figure files are kept in `problems/figures/`. Two are not used in
-  the current problem set; they are retained rather than discarded.
-- The question statements and several figures originate with AAPT. The
-  repository documents their provenance but does not claim ownership or grant
-  a license for AAPT material.
+- Problem 85 (2012 Question 39): choice (C) was misprinted as 18.0 Ω. It now reads 16.0 Ω, as in the exam. The answer did not change.
+- Problem 108 (2015 Question 34): the book leaves out the middle column of the
+  answer table in the exam.
+- The question statements and 19 figures originate with AAPT. No permission is
+  recorded; see `THIRD_PARTY.md`.
 - This review does not establish real-world learning outcomes, readership or
   endorsement. Collect feedback and report only results that can be verified.
 - Recheck altered examples, source references and page links after future
