@@ -148,7 +148,7 @@ official letter.
 | Year | Question | Official answer | Our note |
 | ---: | ---: | --- | --- |
 | 2007 | 50 | A | Choice A is printed as 0.405 time constants, but the official solution finds 0.313. The 2024 exam repeats the question with 0.313. |
-| 2019 | 30 | C | The official solution spins the wheel as if its axle were fixed. A ring that really speeds up along the ground gains speed more slowly. |
+| 2019 | 30 | C | The official solution spins the wheel as if its axle were fixed. For a wheel that really rolls along the ground, the question does not say how the axle is held, so the speed is not determined. |
 | 2019 | 44 | A | Choice E can also be defended, because the allowed standing-wave frequencies depend on the length. |
 | 2021 | 33 | A | The letter is right, but the official reason (equal length) is not sufficient. The two pin positions happen to give equal periods. |
 | 2022 | 9 | B | The key says B, a decrease in potential energy, but the truck climbs. The official explanation (energy goes into height, heat and work) supports D. |
@@ -164,9 +164,7 @@ official letter.
 
 ## Outstanding items
 
-- Problem 85 (2012 Question 39): the book prints choice (C) as 18.0 Ω, but the
-  exam has 16.0 Ω. The answer, 9.0 Ω, is not affected. The earlier text was
-  kept unchanged in this edition.
+- Problem 85 (2012 Question 39): choice (C) was misprinted as 18.0 Ω. It now reads 16.0 Ω, as in the exam. The answer did not change.
 - Problem 108 (2015 Question 34): the book leaves out the middle column of the
   answer table in the exam.
 - The question statements and 19 figures originate with AAPT. No permission is
