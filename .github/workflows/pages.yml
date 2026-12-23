@@ -44,7 +44,7 @@ jobs:
           name: physics-guides
           path: |
             docs/CheatSheets.pdf
-            docs/Physics_Bowl_Initial_Version.pdf
+            docs/SelectedProblems.pdf
             docs/PhysicsBowl_Study_Collection.zip
       - name: Configure Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

@@ -86,6 +86,9 @@ def main() -> None:
     args = parser.parse_args()
     subprocess.run([sys.executable, "scripts/generate_crossrefs.py", "--check"],
                    cwd=ROOT, check=True)
+    if (ROOT / "scripts/build_question_page.py").is_file():
+        subprocess.run([sys.executable, "scripts/build_question_page.py", "--check"],
+                       cwd=ROOT, check=True)
     BUILD.mkdir(parents=True, exist_ok=True)
     if not shutil.which("pdflatex"):
         raise SystemExit("pdflatex was not found. Install TeX Live and retry.")

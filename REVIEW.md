@@ -22,23 +22,53 @@ images and link destinations.
 
 ## Study guide examples
 
-Example numbers restart in each unit. The ranges below cover every example;
-the source is in guides/physics/units/.
+Second review, 2026-12-22. The guide now has **89 worked examples** in 53 topics. The October review above
+covered the 71 examples of that edition. In December all 71 were solved again in two groups, and 18
+examples were added. In the second group each answer was worked out before the printed solution was read.
+**No printed answer to the 71 examples was wrong.** The review did find wrong or missing conditions, which
+are listed below. This was a self-check, not a review by a physics teacher.
 
-| Unit | Examples reviewed | Notable edits or checks |
-| --- | --- | --- |
-| 1. Kinematics | 1–10 | Clarified the force angle, the limiting vertical-circle and river-crossing cases; example 10 now includes the zero and delayed solutions of the differential equation. |
-| 2. Newtonian dynamics | 1–8 | Added force definitions and corrected the spring-force sign explanation. |
-| 3. Work, energy, power | 1–6 | Fixed the printed conservative-force formula and clarified work and system boundaries. |
-| 4. Momentum and collisions | 1–8 | Specified negligible external impulse and corrected the rocket vector sign. |
-| 5. Rotational motion | 1–8 | Added the missing no-slip condition, specified the conditions for friction doing no work, and replaced an underdetermined friction example with a specified incline case. |
-| 6. Oscillations and waves | 1–5 | Checked period, standing-wave, Doppler and initial-condition examples. |
-| 7. Fluids and thermodynamics | 1–7 | Clarified support forces, Bernoulli's assumptions, external pressure in work, and entropy for an isolated system. |
-| 8. Electrostatics | 1–4 | Distinguished signed radial field from field magnitude for negative charge. |
-| 9. DC circuits | 1–4 | Removed the repeated charging example; stated initial conditions and added a discharge example. |
-| 10. Magnetism and induction | 1–5 | Used charge magnitude for radius and period; specified loop geometry and emf magnitude; corrected wave-speed and radiation-source notes. |
-| 11. Optics | 1–4 | Checked refraction, critical angle, lens signs and interference. |
-| 12. Modern physics | 1–2 | Added the photoelectric threshold condition. |
+Example numbers restart in each unit. The numbers below are those of the present edition.
+
+| Unit | Solved again, first group (25) | Solved again, second group (46) | New (18) |
+| --- | --- | --- | --- |
+| 1. Kinematics | 1, 3, 6, 8, 9, 10 | 2, 4, 5, 7 | |
+| 2. Newtonian dynamics | | 1, 2, 3, 4, 7, 8, 10, 11 | 5, 6, 9 |
+| 3. Work, energy, power | 2 | 1, 3, 4, 5, 6 | |
+| 4. Momentum and collisions | 3, 4, 7 | 1, 2, 5, 6, 8 | |
+| 5. Rotational motion | 5, 8, 9 | 1, 2, 6, 7, 10 | 3, 4 |
+| 6. Oscillations and waves | 1, 4, 5 | 2, 3 | |
+| 7. Fluids and thermodynamics | 3, 7, 11 | 1, 2, 6, 10 | 4, 5, 8, 9 |
+| 8. Electrostatics | 1 | 2, 3, 4 | |
+| 9. DC circuits | | 1, 2, 3, 4 | |
+| 10. Magnetism and induction | 1 | 2, 3, 6, 7 | 4, 5 |
+| 11. Optics | 1, 2, 5 | 6 | 3, 4 |
+| 12. Modern physics | 1 | 2 | 3, 4, 5, 6, 7 |
+
+In the second group the work was also checked with a computer where that made sense: projectile motion by
+time steps, the isothermal work and the moments of inertia by numerical integration, and the RC circuit by
+solving its equation numerically. `tests/test_guide_examples.py` calculates the numbers of the old and new
+examples again, in 57 of the 89 examples, and compares them with the printed text.
+
+What was found and changed:
+
+- **6.4 Doppler effect.** The guide said that the speeds must be small. The formula for sound is exact along
+  the line of motion as long as the source is slower than sound. An observer moving away must also be slower
+  than sound. The explanation of the formula stood one section too early and was moved.
+- **6.5 Driven oscillations.** The peak at $\omega_0\sqrt{1-2\zeta^2}$ is exact for
+  $\zeta<1/\sqrt2$, not an approximation for light damping. For larger $\zeta$ there is no peak.
+- **6.1 Pendulum.** The small-angle formula is good to 0.2% at 10 degrees and to 1% at 23 degrees. The guide
+  had claimed only 1% at 10 degrees.
+- **Unit 7, Example 7.** The answer 240.6 K was printed as about 240 K. The data now have three significant
+  figures and the answer is 241 K.
+- **Unit 5, Example 6.** The axis must be parallel to the central axis of the disk. This is now stated.
+- **Unit 11, Example 6.** A bright fringe of order $m$ exists only if $|m|\lambda\le d$. This is now stated.
+- **2.6 Impulse** now names the net force, and **8.1** says that $V=0$ is taken far away from a point charge.
+- **5.2 Angular momentum** had two examples about rolling. They moved to 5.4, and 5.2 has two examples of
+  conservation.
+- **Unit 12** promised atomic spectra but did not cover them. Section 12.3 was added.
+- Topics that the selected problems use but the guide did not explain were added: pulleys, circular orbits,
+  latent heat and mirrors. Heat engines, Ampere's law and nuclear decay now have examples.
 
 ## Selected problems
 

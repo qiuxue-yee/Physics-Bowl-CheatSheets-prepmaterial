@@ -2,23 +2,25 @@
 
 | Path | What it contains |
 | :--- | :--- |
-| `guides/physics/CheatSheets.tex` | Study-guide entry point |
+| `guides/physics/CheatSheets.tex` | Study guide: entry point and its layout macros |
 | `guides/physics/units/` | One source file per unit |
-| `problems/Physics_Bowl_Initial_Version.tex` | Problem-set entry point |
-| `problems/01-10.tex`, etc. | Selected questions and solutions, grouped by number |
-| `problems/figures/` | Original question figures; see the folder's notes |
-| `Physics_Bowl_Initial_Version.tex` | Compatibility entry point for the previous source path |
-| `tex/` and `data/` | Shared styles, conventions, topic map and source records |
-| `docs/` | Download page, previews and the two PDFs |
-| `scripts/` and `tests/` | Build, integrity, calculation and PDF checks |
+| `problems/` | Problem book: questions, solutions and figures |
+| `tex/common.tex` | Preamble shared by both books |
+| `tex/crossrefs.tex` | Links between the books, written by `scripts/generate_crossrefs.py` |
+| `data/` | Topic map, sources and the question index |
+| `docs/` | The website: home page, question index, PDFs and previews |
+| `scripts/` and `tests/` | Build and checks |
+
+`docs/SelectedProblems.pdf` is the current problem book. `docs/Physics_Bowl_Initial_Version.pdf` is a copy
+of it, kept because earlier links use that name. The build writes both.
 
 Install Python 3 and TeX Live with pdfLaTeX, TikZ, tcolorbox and siunitx. From
 the repository root:
 
 ```sh
 python -m pip install PyMuPDF
-python -m unittest discover -s tests -v
 python scripts/build.py --write-docs
+python -m unittest discover -s tests
 python scripts/inspect_pdfs.py
 python scripts/inspect_pdfs.py --pdf-dir docs --link-mode online --compare-dir .build/online
 ```
